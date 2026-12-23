@@ -1,0 +1,57 @@
+# SentinelOps full 模式编排
+#
+# 项目一容器由其自身 compose 启动，本文件通过 external 网络接入；
+# 本项目负责 Agent 服务层与前端工作台。
+#
+# 首次启动：
+#   1. 在项目一目录执行 docker compose up -d
+#   2. cp .env.example .env 并填写模型密钥
+#   3. make full
+#
+# full 模式的分析指标/异常/合同联动都走项目一；这里的 ../data 挂载供本地联调。
+# 生产部署应把运行时数据放到不含 data/snapshot.db 的独立卷，镜像本身不拷业务快照。
+
+name: sentinel-ops
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: sentinel-ops-backend
+    env_file:
+      - ../.env
+    environment:
+      SENTINEL_MODE: full
+      SENTINEL_HOST: 0.0.0.0
+      SENTINEL_DATA_SOURCE: project_one
+      SENTINEL_AUTH_REQUIRED: "true"
+      SENTINEL_PROJECT_ONE_BASE_URL: http://enterprise-ops-platform-api-gateway:8080
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+      - ../corpus:/app/corpus
+      - ../eval:/app/eval
+    networks:
+      - project-one
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: sentinel-ops-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - project-one
+    restart: unless-stopped
+
+networks:
+  project-one:
+    # 项目一 compose 的 name 是 enterprise-ops-platform，其默认网络即此名称
+    name: enterprise-ops-platform_default
+    external: true

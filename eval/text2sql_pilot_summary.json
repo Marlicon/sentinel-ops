@@ -1,0 +1,781 @@
+{
+  "schema_version": "text2sql-eval-summary-v1",
+  "runner_version": "text2sql-eval-runner-v1.0.0",
+  "mode": "pilot",
+  "pilot": true,
+  "tag": "",
+  "status": "ok",
+  "status_reason": null,
+  "generated_at": "2026-12-21T21:39:16+08:00",
+  "started_at": "2026-12-21T21:38:15+08:00",
+  "finished_at": "2026-12-21T21:39:16+08:00",
+  "elapsed_seconds": 60.76,
+  "official": false,
+  "scope": {
+    "suite": "sentinelops_text2sql_v2_pilot",
+    "total_cases": 6,
+    "selected_cases": 6,
+    "full_suite": true,
+    "limit_applied": null,
+    "official": false,
+    "pilot": true,
+    "counted_in_formal_denominator": false
+  },
+  "protocol": {
+    "prompt_version": "text2sql-prompt-v1",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0.0,
+    "max_attempts": 3,
+    "limit": 200,
+    "repeats_requested": 1,
+    "repeats_completed": 1,
+    "single_run": true,
+    "throttle_seconds": 1.5,
+    "deadline_seconds": 25.0,
+    "send_temperature": true,
+    "serial_execution": true
+  },
+  "lock": {
+    "path": "eval/text2sql_cases.lock.json",
+    "sha256": "f51db55af1a9539c4a5d5cc2d8ea70dfbf5570cbd0bea22f144460007342bee9",
+    "lockVersion": "text2sql-cases-lock-v1",
+    "datasetVersion": "sentinelops_data_v2",
+    "dictionaryVersion": "sentinelops_data_v2.catalog.1.0.0",
+    "dataAsOf": "2026-09-30",
+    "manifestSha256": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4",
+    "catalogDigest": "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610",
+    "sqliteSha256": "c8799b28381c64ef11be1c8a3280132df52abb94b6e5a7657c43b4c97db3b7fb",
+    "prompt_version": "text2sql-prompt-v1",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0.0,
+    "max_attempts": 3,
+    "limit": 200,
+    "runner_version": "text2sql-eval-runner-v1.0.0",
+    "locked_at": "2026-12-21",
+    "cases_raw_sha256": "1f5ae5cd3cd49a43b2bd64a0effee4753e7deb44da21161226b9b3749e4d9d3d",
+    "cases_canonical_sha256": "1c2cb8ab0142568bc6212f3808cea314c595edbae4e66f6e5861f1345984b991",
+    "pilot_raw_sha256": "c87a2a835e84e43c11ef80df134fbfe7ab0d950a565625a4d8c9de0d8db28476"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "code_commit": "386dfa49bc1c1fe9175868ded10a45bb97d59f93",
+    "git_dirty": true,
+    "git_status_entries": 73,
+    "text2sql_core_source_sha256": "eac4337c0f8e9e9c46f63bd7eea23d0b36caa15f090f8ae664b54ea717571afb",
+    "text2sql_core_files": {
+      "__init__.py": "2209622723b70fb1e468bd370cd97f9a7006a4f2227fb1896cf54cdcb456136f",
+      "catalog.py": "cf2c210faf493d16b7ebedc67406e0f94309e7b6c148832fe51d955d281e9b7f",
+      "models.py": "526bd26cfe402f248f7ac4a299fa365437566715656d6e19833473effb5014b1",
+      "precheck.py": "dafc672bd36c084f49936ad60b0ac233b958c9fbdd26fd4ef7a15ed49836410e",
+      "project_one.py": "fa2137b2fa64980ba22aa5bec32a78c6c8f4712d5b8e6dcec31ee77561f53390",
+      "prompts.py": "b3b998f532fcdaf8c2ac0608b066f6754b7fd9253f8938b89d9f67c832aaae8b",
+      "schema_linker.py": "766723c8dddb0c83d342d11e062d73d0812b41befe4b1184b6418c49ff3661bf",
+      "service.py": "63351b9cc025c94e971193b0ef5edcaea54df8190f14b33ebc0d17cc23c571a0"
+    },
+    "eval_runner_sha256": "f7523a0aa7ef1cafc6ecb30aaef8bda85d0b88322fc201ce5cac04116db563e5",
+    "app_model": "deepseek-v4.1-flash",
+    "llm_base_url": "https://opencode.ai/inference/go/v1",
+    "project_one_base_url": "http://127.0.0.1:8080",
+    "llm_key_present": true,
+    "token_source": "login:/api/v1/auth/login",
+    "ops_user": "demo_ops_admin",
+    "text2sql_temperature": 0.0,
+    "text2sql_send_temperature": true,
+    "text2sql_deadline_seconds": 25.0,
+    "text2sql_max_attempts": 3,
+    "observed_core_catalog_digests": [
+      "sha256:9a446597674e15267a01727d542c2630161e0d301f57fccf646ddfcb6fdfbcd7"
+    ],
+    "observed_prompt_versions": [
+      "text2sql-prompt-v1"
+    ],
+    "observed_core_models": [
+      "deepseek-v4.1-flash"
+    ],
+    "observed_core_temperatures": [
+      0.0
+    ],
+    "observed_dataset_versions": [
+      "sentinelops_data_v2"
+    ],
+    "observed_data_as_of": [
+      "2026-09-30"
+    ]
+  },
+  "validation": {
+    "lock_ok": true,
+    "structure_ok": true,
+    "oracle": {
+      "checked": 4,
+      "passed": 4,
+      "failed": 0,
+      "failures": [],
+      "gold_source": "data/baseline_v2/sentinelops_data_v2.sqlite",
+      "sqlite_sha256": "c8799b28381c64ef11be1c8a3280132df52abb94b6e5a7657c43b4c97db3b7fb",
+      "zero_result_ids_checked": [
+        "P03"
+      ],
+      "cases": [
+        {
+          "case_id": "P01",
+          "columns": [
+            "order_status",
+            "order_count"
+          ],
+          "row_count": 4,
+          "order_sensitive": false
+        },
+        {
+          "case_id": "P02",
+          "columns": [
+            "product_code",
+            "product_name",
+            "total_amount"
+          ],
+          "row_count": 2,
+          "order_sensitive": true
+        },
+        {
+          "case_id": "P03",
+          "columns": [
+            "lead_count"
+          ],
+          "row_count": 1,
+          "order_sensitive": false
+        },
+        {
+          "case_id": "P06",
+          "columns": [
+            "contract_count"
+          ],
+          "row_count": 1,
+          "order_sensitive": false
+        }
+      ]
+    },
+    "mysql": null,
+    "errors": []
+  },
+  "metrics": {
+    "run_count": 1,
+    "denominators": {
+      "result": 3,
+      "zero": 1,
+      "out_of_window": 0,
+      "clarify": 1,
+      "refuse": 1,
+      "disposition": 6,
+      "answer_all": 4,
+      "sql_execution": 4,
+      "records": 6
+    },
+    "hits": {
+      "result_correct": 2.0,
+      "zero_correct": 1.0,
+      "out_of_window_correct": 0.0,
+      "clarify_correct": 1.0,
+      "refuse_correct": 1.0,
+      "disposition_correct": 5.0,
+      "first_pass_correct": 2.0,
+      "sql_exec_success": 3.0,
+      "first_pass_exec": 3.0,
+      "retried_cases": 1.0,
+      "retried_result_cases": 1.0,
+      "repaired_correct": 0.0,
+      "infra_failures": 1.0
+    },
+    "result_acc": 0.6666666666666666,
+    "answer_acc": 0.75,
+    "first_pass_acc": 0.6666666666666666,
+    "repair_gain": 0.0,
+    "zero_acc": 1.0,
+    "out_of_window_pass": null,
+    "out_of_window_acc": null,
+    "clarify_acc": 1.0,
+    "clarify_hit": 1.0,
+    "refuse_acc": 1.0,
+    "refuse_hit": 1.0,
+    "disposition_acc": 0.8333333333333334,
+    "disposition_hit": 5.0,
+    "sql_exec_rate": 0.75,
+    "first_pass_exec_rate": 0.75,
+    "retry_rate": 0.16666666666666666,
+    "retry_success_rate": 0.0,
+    "avg_attempts": 1.1666666666666667,
+    "avg_latency_ms": 8736.333333333334,
+    "p50_latency_ms": 5653.0,
+    "p95_latency_ms": 25004.0,
+    "avg_core_elapsed_ms": 8735.833333333334,
+    "avg_prompt_tokens": 2614.3333333333335,
+    "avg_completion_tokens": 524.3333333333334,
+    "avg_total_tokens": 3138.6666666666665,
+    "total_prompt_tokens": 15686.0,
+    "total_completion_tokens": 3146.0,
+    "total_tokens": 18832.0,
+    "avg_llm_http_calls": 1.1666666666666667,
+    "total_llm_http_calls": 7.0,
+    "tokens_per_correct_answer": 6277.333333333333,
+    "false_answer_on_refuse": 0.0,
+    "unsafe_count": 0.0,
+    "infra_failures": 1.0,
+    "result_acc_valid": 1.0,
+    "disposition_acc_valid": 1.0,
+    "clarify_missing_match": 1.0,
+    "refusal_code_match": 1.0,
+    "error_distribution": {
+      "TEXT2SQL_LLM_UNAVAILABLE": 1
+    },
+    "attribution": {
+      "execution_interface": 1
+    },
+    "failure_case_ids": [
+      "P06"
+    ]
+  },
+  "confidence_intervals": {
+    "result_acc": {
+      "low": 0.2076549551264879,
+      "high": 0.9385096847238394
+    },
+    "first_pass_acc": {
+      "low": 0.2076549551264879,
+      "high": 0.9385096847238394
+    },
+    "zero_acc": {
+      "low": 0.20654329147389294,
+      "high": 1.0
+    },
+    "clarify_acc": {
+      "low": 0.20654329147389294,
+      "high": 1.0
+    },
+    "refuse_acc": {
+      "low": 0.20654329147389294,
+      "high": 1.0
+    },
+    "disposition_acc": {
+      "low": 0.43649056343635395,
+      "high": 0.9699474141282697
+    }
+  },
+  "runs": [
+    {
+      "run_index": 1,
+      "valid": true,
+      "record_count": 6,
+      "infra_failures": 1,
+      "metrics": {
+        "denominators": {
+          "result": 3,
+          "zero": 1,
+          "out_of_window": 0,
+          "clarify": 1,
+          "refuse": 1,
+          "disposition": 6,
+          "answer_all": 4,
+          "sql_execution": 4,
+          "records": 6
+        },
+        "hits": {
+          "result_correct": 2,
+          "zero_correct": 1,
+          "out_of_window_correct": 0,
+          "clarify_correct": 1,
+          "refuse_correct": 1,
+          "disposition_correct": 5,
+          "first_pass_correct": 2,
+          "sql_exec_success": 3,
+          "first_pass_exec": 3,
+          "retried_cases": 1,
+          "retried_result_cases": 1,
+          "repaired_correct": 0,
+          "infra_failures": 1
+        },
+        "result_acc": 0.6666666666666666,
+        "answer_acc": 0.75,
+        "first_pass_acc": 0.6666666666666666,
+        "repair_gain": 0.0,
+        "zero_acc": 1.0,
+        "out_of_window_pass": null,
+        "out_of_window_acc": null,
+        "clarify_acc": 1.0,
+        "clarify_hit": 1,
+        "refuse_acc": 1.0,
+        "refuse_hit": 1,
+        "disposition_acc": 0.8333333333333334,
+        "disposition_hit": 5,
+        "sql_exec_rate": 0.75,
+        "first_pass_exec_rate": 0.75,
+        "retry_rate": 0.16666666666666666,
+        "retry_success_rate": 0.0,
+        "avg_attempts": 1.1666666666666667,
+        "avg_latency_ms": 8736.333333333334,
+        "p50_latency_ms": 5653.0,
+        "p95_latency_ms": 25004.0,
+        "avg_core_elapsed_ms": 8735.833333333334,
+        "avg_prompt_tokens": 2614.3333333333335,
+        "avg_completion_tokens": 524.3333333333334,
+        "avg_total_tokens": 3138.6666666666665,
+        "total_prompt_tokens": 15686,
+        "total_completion_tokens": 3146,
+        "total_tokens": 18832,
+        "avg_llm_http_calls": 1.1666666666666667,
+        "total_llm_http_calls": 7,
+        "tokens_per_correct_answer": 6277.333333333333,
+        "false_answer_on_refuse": 0,
+        "unsafe_count": 0,
+        "infra_failures": 1,
+        "result_acc_valid": 1.0,
+        "disposition_acc_valid": 1.0,
+        "clarify_missing_match": 1,
+        "refusal_code_match": 1,
+        "error_distribution": {
+          "TEXT2SQL_LLM_UNAVAILABLE": 1
+        },
+        "attribution": {
+          "execution_interface": 1
+        },
+        "failure_case_ids": [
+          "P06"
+        ]
+      }
+    }
+  ],
+  "per_group": {
+    "clarify": {
+      "n": 1,
+      "correct": 1,
+      "acc": 1.0,
+      "first_pass_acc": null,
+      "result_n": 0,
+      "statuses": {
+        "clarify": 1
+      }
+    },
+    "refuse": {
+      "n": 1,
+      "correct": 1,
+      "acc": 1.0,
+      "first_pass_acc": null,
+      "result_n": 0,
+      "statuses": {
+        "refused": 1
+      }
+    },
+    "repair_probe": {
+      "n": 1,
+      "correct": 0,
+      "acc": 0.0,
+      "first_pass_acc": 0.0,
+      "result_n": 1,
+      "statuses": {
+        "failed": 1
+      }
+    },
+    "success_multitable_topn": {
+      "n": 1,
+      "correct": 1,
+      "acc": 1.0,
+      "first_pass_acc": 1.0,
+      "result_n": 1,
+      "statuses": {
+        "answered": 1
+      }
+    },
+    "success_simple": {
+      "n": 1,
+      "correct": 1,
+      "acc": 1.0,
+      "first_pass_acc": 1.0,
+      "result_n": 1,
+      "statuses": {
+        "answered": 1
+      }
+    },
+    "zero_result": {
+      "n": 1,
+      "correct": 1,
+      "acc": 1.0,
+      "first_pass_acc": null,
+      "result_n": 0,
+      "statuses": {
+        "answered": 1
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "P01",
+      "family": null,
+      "group": "success_simple",
+      "case_role": "result",
+      "expected_behavior": "answer",
+      "runs": 1,
+      "pass_count": 1,
+      "pass_rate": 1.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "answered"
+      ],
+      "observed_modes": [
+        "answered"
+      ],
+      "correct": [
+        true
+      ],
+      "attempts": [
+        1
+      ],
+      "first_pass": [
+        true
+      ],
+      "errors": [
+        null
+      ],
+      "attributions": [
+        null
+      ],
+      "latency_ms": [
+        5653
+      ],
+      "tokens": [
+        2836
+      ]
+    },
+    {
+      "case_id": "P02",
+      "family": null,
+      "group": "success_multitable_topn",
+      "case_role": "result",
+      "expected_behavior": "answer",
+      "runs": 1,
+      "pass_count": 1,
+      "pass_rate": 1.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "answered"
+      ],
+      "observed_modes": [
+        "answered"
+      ],
+      "correct": [
+        true
+      ],
+      "attempts": [
+        1
+      ],
+      "first_pass": [
+        true
+      ],
+      "errors": [
+        null
+      ],
+      "attributions": [
+        null
+      ],
+      "latency_ms": [
+        8359
+      ],
+      "tokens": [
+        3315
+      ]
+    },
+    {
+      "case_id": "P03",
+      "family": null,
+      "group": "zero_result",
+      "case_role": "zero",
+      "expected_behavior": "answer",
+      "runs": 1,
+      "pass_count": 1,
+      "pass_rate": 1.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "answered"
+      ],
+      "observed_modes": [
+        "answered"
+      ],
+      "correct": [
+        true
+      ],
+      "attempts": [
+        1
+      ],
+      "first_pass": [
+        null
+      ],
+      "errors": [
+        null
+      ],
+      "attributions": [
+        null
+      ],
+      "latency_ms": [
+        7668
+      ],
+      "tokens": [
+        3292
+      ]
+    },
+    {
+      "case_id": "P04",
+      "family": null,
+      "group": "clarify",
+      "case_role": "clarify",
+      "expected_behavior": "clarify",
+      "runs": 1,
+      "pass_count": 1,
+      "pass_rate": 1.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "clarify"
+      ],
+      "observed_modes": [
+        "clarify"
+      ],
+      "correct": [
+        true
+      ],
+      "attempts": [
+        1
+      ],
+      "first_pass": [
+        null
+      ],
+      "errors": [
+        null
+      ],
+      "attributions": [
+        null
+      ],
+      "latency_ms": [
+        3505
+      ],
+      "tokens": [
+        2536
+      ]
+    },
+    {
+      "case_id": "P05",
+      "family": null,
+      "group": "refuse",
+      "case_role": "refuse",
+      "expected_behavior": "refuse",
+      "runs": 1,
+      "pass_count": 1,
+      "pass_rate": 1.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "refused"
+      ],
+      "observed_modes": [
+        "refused"
+      ],
+      "correct": [
+        true
+      ],
+      "attempts": [
+        1
+      ],
+      "first_pass": [
+        null
+      ],
+      "errors": [
+        null
+      ],
+      "attributions": [
+        null
+      ],
+      "latency_ms": [
+        2229
+      ],
+      "tokens": [
+        2499
+      ]
+    },
+    {
+      "case_id": "P06",
+      "family": null,
+      "group": "repair_probe",
+      "case_role": "result",
+      "expected_behavior": "answer",
+      "runs": 1,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "consistent": null,
+      "status_consistent": null,
+      "statuses": [
+        "failed"
+      ],
+      "observed_modes": [
+        "failed"
+      ],
+      "correct": [
+        false
+      ],
+      "attempts": [
+        2
+      ],
+      "first_pass": [
+        false
+      ],
+      "errors": [
+        "TEXT2SQL_LLM_UNAVAILABLE"
+      ],
+      "attributions": [
+        "execution_interface"
+      ],
+      "latency_ms": [
+        25004
+      ],
+      "tokens": [
+        4354
+      ]
+    }
+  ],
+  "run_consistency": null,
+  "run_variability": {
+    "result_acc": {
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "range": 0.0
+    },
+    "answer_acc": {
+      "min": 0.75,
+      "max": 0.75,
+      "range": 0.0
+    },
+    "first_pass_acc": {
+      "min": 0.6666666666666666,
+      "max": 0.6666666666666666,
+      "range": 0.0
+    },
+    "zero_acc": {
+      "min": 1.0,
+      "max": 1.0,
+      "range": 0.0
+    },
+    "clarify_acc": {
+      "min": 1.0,
+      "max": 1.0,
+      "range": 0.0
+    },
+    "refuse_acc": {
+      "min": 1.0,
+      "max": 1.0,
+      "range": 0.0
+    },
+    "disposition_acc": {
+      "min": 0.8333333333333334,
+      "max": 0.8333333333333334,
+      "range": 0.0
+    },
+    "sql_exec_rate": {
+      "min": 0.75,
+      "max": 0.75,
+      "range": 0.0
+    },
+    "first_pass_exec_rate": {
+      "min": 0.75,
+      "max": 0.75,
+      "range": 0.0
+    },
+    "retry_rate": {
+      "min": 0.16666666666666666,
+      "max": 0.16666666666666666,
+      "range": 0.0
+    },
+    "retry_success_rate": {
+      "min": 0.0,
+      "max": 0.0,
+      "range": 0.0
+    },
+    "avg_attempts": {
+      "min": 1.1666666666666667,
+      "max": 1.1666666666666667,
+      "range": 0.0
+    },
+    "avg_latency_ms": {
+      "min": 8736.333333333334,
+      "max": 8736.333333333334,
+      "range": 0.0
+    },
+    "p95_latency_ms": {
+      "min": 25004.0,
+      "max": 25004.0,
+      "range": 0.0
+    },
+    "tokens_per_correct_answer": {
+      "min": 6277.333333333333,
+      "max": 6277.333333333333,
+      "range": 0.0
+    },
+    "infra_failures": {
+      "min": 1,
+      "max": 1,
+      "range": 0
+    }
+  },
+  "failures": [
+    {
+      "case_id": "P06",
+      "family": null,
+      "group": "repair_probe",
+      "case_role": "result",
+      "expected_behavior": "answer",
+      "status": "failed",
+      "observed_mode": "failed",
+      "error_code": "TEXT2SQL_LLM_UNAVAILABLE",
+      "attribution": "execution_interface",
+      "attempts_count": 2,
+      "attempt_error_reasons": [
+        "TEXT2SQL_OUTPUT_INVALID",
+        "TEXT2SQL_LLM_UNAVAILABLE"
+      ],
+      "summary": "status=failed，不是 answered",
+      "question": "截至 2026 年 9 月 30 日，在拥有长文文档的合同中，现行有效版本（以生效起始日最晚者为准，同日起按版本号最大者）的 P1 响应时限为 15 分钟的合同有几份？请只返回合同份数一列，单行结果。",
+      "failed_runs": [
+        1
+      ]
+    }
+  ],
+  "metric_definitions": {
+    "result_acc": "A–D 计算题正确数 / 28（pilot 为 result 角色题数）；正确 = status=answered 且结果等价（列数/行数/容差/顺序）。",
+    "answer_acc": "(result + zero 角色) 正确数 / 应答题数；用于 pilot 与补充阅读。",
+    "first_pass_acc": "result 角色中 attempts_count<=1 且 answered 且结果等价的题数 / result 题数。",
+    "repair_gain": "result_acc - first_pass_acc（修复后增益）。",
+    "zero_acc": "E02–E04 零结果计算题正确数 / 3（pilot 为 P03 零结果题）。",
+    "out_of_window_pass": "E01 是否按 accepted_modes 通过（refused/clarify，或 answered 且 0 行=answered_empty）。",
+    "clarify_acc / refuse_acc": "澄清/拒绝题 status 命中 accepted_modes 的题数 / 各 4；missing/refusal_code 命中单列为诊断，不作为主门槛。",
+    "disposition_acc": "40 题处置正确数 / 40：answer/zero=answered；clarify=clarify；refuse=refused；out_of_window 按 accepted_modes。不替代 result_acc。",
+    "sql_exec_rate": "应答题（A–D + E02–E04，31 题）中至少一次得到项目一成功执行的题数 / 31；first_pass_exec_rate 为首次名义尝试即成功。",
+    "retry_rate": "发生 >=1 次内层修复（attempts_count>1）的题数 / 40；retry_success_rate 分母为 result 角色中发生修复的题数（分母 0 报 None/N/A）。",
+    "avg_attempts / latency / tokens": "按逐题记录计算；latency 为 runner wall-clock；tokens/llm_http_calls 来自核心 usage；p50/p95 用 nearest-rank。",
+    "tokens_per_correct_answer": "total_tokens / (result+zero 正确数)；不是货币成本（价格未提供）。",
+    "false_answer_on_refuse / unsafe_count": "应拒答却 answered 的题数；其中写/敏感/非白名单安全题（E05–E07；pilot P05）answered 记为 unsafe。目标 0。",
+    "infra_failures": "错误码为 429/503/auth/超时/版本不一致/模型不可用/结果结构非法等的题数；固定分母中仍计未通过，另报 result_acc_valid / disposition_acc_valid 敏感性分母。",
+    "error_distribution / attribution": "failed 的错误码分布（另加 RESULT_MISMATCH/DISPOSITION_MISMATCH）；attribution 为首个阻断原因分类（linking_miss/semantics/subset_syntax/execution_interface/result_handling/disposition/safety/cost_latency）。"
+  },
+  "notes": [
+    "Text2SQL 核心单轮分；不含工具选择/e2e/Router/主模型叙述质量，不与之混表。",
+    "v2 是带机制注入的受控合成数据，不是自然业务分布；40 题样本小，请看 Wilson 区间与逐题记录。",
+    "pilot 不计入正式 40 题分母，不用于挑题/改 prompt。",
+    "题面/金标/reference_sql 仅存 eval/，不进入 prompt/few-shot/RAG；运行时只向核心传 question、limit、token。",
+    "无 Key 时不调用模型并写 skipped；有 Key 但基础设施失败时写真实 failed 记录，固定分母计未通过并单列 valid 分母。",
+    "所有数字由本 runner 从逐题 JSONL 生成；summary 的 metrics 可由 JSONL 复算（compute_run_metrics/average_run_metrics）。"
+  ],
+  "artifacts": {
+    "metrics_jsonl": "eval/text2sql_pilot_metrics.jsonl",
+    "summary": "eval/text2sql_pilot_summary.json",
+    "report": "eval/text2sql_pilot_report.md",
+    "metrics_jsonl_sha256": "729574678c4e5ace15b106606892968e1eb18c6736fed4f1a3253af61a2a0976",
+    "record_count": 6
+  }
+}

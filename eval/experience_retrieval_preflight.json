@@ -1,0 +1,843 @@
+{
+  "generated_at": "2026-12-21T23:51:56",
+  "kind": "offline_retrieval_preflight_not_model_score",
+  "dataset_version": "sentinelops_data_v2",
+  "split": "locked_test",
+  "n": 60,
+  "active_cards": [
+    {
+      "card_id": "FW_RELEASE_REGRESSION",
+      "mechanism_id": "FW_RELEASE_REGRESSION",
+      "version": 1
+    },
+    {
+      "card_id": "ONBOARDING_WAVE",
+      "mechanism_id": "ONBOARDING_WAVE",
+      "version": 1
+    },
+    {
+      "card_id": "CARE_CALLBACK_WAVE",
+      "mechanism_id": "CARE_CALLBACK_WAVE",
+      "version": 1
+    },
+    {
+      "card_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "version": 1
+    },
+    {
+      "card_id": "PRIORITY_MIX_SHIFT",
+      "mechanism_id": "PRIORITY_MIX_SHIFT",
+      "version": 1
+    },
+    {
+      "card_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "version": 1
+    },
+    {
+      "card_id": "RESOLUTION_QUALITY_DECLINE",
+      "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+      "version": 1
+    },
+    {
+      "card_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "version": 1
+    },
+    {
+      "card_id": "BACKLOG_WAIT_PENALTY",
+      "mechanism_id": "BACKLOG_WAIT_PENALTY",
+      "version": 1
+    },
+    {
+      "card_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "version": 1
+    },
+    {
+      "card_id": "PROMO_TRAFFIC_SPILLOVER",
+      "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+      "version": 1
+    },
+    {
+      "card_id": "LEAD_CHANNEL_DROUGHT",
+      "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+      "version": 1
+    },
+    {
+      "card_id": "CONTRACT_EXPIRY_WAVE",
+      "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+      "version": 1
+    },
+    {
+      "card_id": "NON_RENEWAL_AT_RISK",
+      "mechanism_id": "NON_RENEWAL_AT_RISK",
+      "version": 1
+    },
+    {
+      "card_id": "CONTRACT_TERMINATION_WAVE",
+      "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+      "version": 1
+    }
+  ],
+  "prompt_sha256": "ea68c6572510cb455665e736a45fc0b20866d495396b4a89b63b56010c3f010d",
+  "prompt_version": "diagnose-v2-contract-1",
+  "top_k": 3,
+  "evaluations": [
+    {
+      "query_mode": "symptom",
+      "use_metric": true,
+      "n": 60,
+      "top1_hit": 21,
+      "top1_rate": 0.35,
+      "top3_hit": 56,
+      "top3_rate": 0.9333,
+      "top1_secondary": 10,
+      "mechanisms_with_zero_top1": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "CARE_CALLBACK_WAVE",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "CONTRACT_TERMINATION_WAVE",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "FW_RELEASE_REGRESSION",
+        "PRIORITY_MIX_SHIFT",
+        "PROMO_TRAFFIC_SPILLOVER",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "per_mechanism": {
+        "ASSIGNEE_CAPACITY_OVERFLOW": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "BACKLOG_WAIT_PENALTY": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CAMPAIGN_END_WITHOUT_RENEWAL": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CARE_CALLBACK_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CATEGORY_PROCESS_BOTTLENECK": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CONTRACT_EXPIRY_WAVE": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CONTRACT_TERMINATION_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "EXPECTATION_GAP_AFTER_CHANGE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "FW_RELEASE_REGRESSION": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "LEAD_CHANNEL_DROUGHT": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "NON_RENEWAL_AT_RISK": {
+          "n": 4,
+          "top1": 2,
+          "top3": 4
+        },
+        "ONBOARDING_WAVE": {
+          "n": 4,
+          "top1": 3,
+          "top3": 4
+        },
+        "PRIORITY_MIX_SHIFT": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "PROMO_TRAFFIC_SPILLOVER": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "RESOLUTION_QUALITY_DECLINE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        }
+      },
+      "top3_misses": [
+        {
+          "case_id": "CASE-251",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        },
+        {
+          "case_id": "CASE-388",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        },
+        {
+          "case_id": "CASE-409",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        },
+        {
+          "case_id": "CASE-427",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "CARE_CALLBACK_WAVE",
+            "ONBOARDING_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        }
+      ]
+    },
+    {
+      "query_mode": "symptom80",
+      "use_metric": true,
+      "n": 60,
+      "top1_hit": 22,
+      "top1_rate": 0.3667,
+      "top3_hit": 56,
+      "top3_rate": 0.9333,
+      "top1_secondary": 10,
+      "mechanisms_with_zero_top1": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "CARE_CALLBACK_WAVE",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "CONTRACT_TERMINATION_WAVE",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "FW_RELEASE_REGRESSION",
+        "PRIORITY_MIX_SHIFT",
+        "PROMO_TRAFFIC_SPILLOVER",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "per_mechanism": {
+        "ASSIGNEE_CAPACITY_OVERFLOW": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "BACKLOG_WAIT_PENALTY": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CAMPAIGN_END_WITHOUT_RENEWAL": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CARE_CALLBACK_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CATEGORY_PROCESS_BOTTLENECK": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "CONTRACT_EXPIRY_WAVE": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CONTRACT_TERMINATION_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "EXPECTATION_GAP_AFTER_CHANGE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "FW_RELEASE_REGRESSION": {
+          "n": 4,
+          "top1": 0,
+          "top3": 1
+        },
+        "LEAD_CHANNEL_DROUGHT": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "NON_RENEWAL_AT_RISK": {
+          "n": 4,
+          "top1": 2,
+          "top3": 4
+        },
+        "ONBOARDING_WAVE": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "PRIORITY_MIX_SHIFT": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "PROMO_TRAFFIC_SPILLOVER": {
+          "n": 4,
+          "top1": 0,
+          "top3": 3
+        },
+        "RESOLUTION_QUALITY_DECLINE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        }
+      },
+      "top3_misses": [
+        {
+          "case_id": "CASE-251",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        },
+        {
+          "case_id": "CASE-388",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        },
+        {
+          "case_id": "CASE-415",
+          "expected": "PROMO_TRAFFIC_SPILLOVER",
+          "top3": [
+            "CARE_CALLBACK_WAVE",
+            "ONBOARDING_WAVE",
+            "FW_RELEASE_REGRESSION"
+          ]
+        },
+        {
+          "case_id": "CASE-427",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "ONBOARDING_WAVE",
+            "CARE_CALLBACK_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ]
+        }
+      ]
+    },
+    {
+      "query_mode": "symptom",
+      "use_metric": false,
+      "n": 60,
+      "top1_hit": 11,
+      "top1_rate": 0.1833,
+      "top3_hit": 18,
+      "top3_rate": 0.3,
+      "top1_secondary": 5,
+      "mechanisms_with_zero_top1": [
+        "ASSIGNEE_CAPACITY_OVERFLOW",
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "CARE_CALLBACK_WAVE",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "CONTRACT_TERMINATION_WAVE",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "FW_RELEASE_REGRESSION",
+        "NON_RENEWAL_AT_RISK",
+        "ONBOARDING_WAVE",
+        "PRIORITY_MIX_SHIFT",
+        "PROMO_TRAFFIC_SPILLOVER",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "per_mechanism": {
+        "ASSIGNEE_CAPACITY_OVERFLOW": {
+          "n": 4,
+          "top1": 0,
+          "top3": 2
+        },
+        "BACKLOG_WAIT_PENALTY": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CAMPAIGN_END_WITHOUT_RENEWAL": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "CARE_CALLBACK_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "CATEGORY_PROCESS_BOTTLENECK": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "CONTRACT_EXPIRY_WAVE": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "CONTRACT_TERMINATION_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "EXPECTATION_GAP_AFTER_CHANGE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "FW_RELEASE_REGRESSION": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "LEAD_CHANNEL_DROUGHT": {
+          "n": 4,
+          "top1": 3,
+          "top3": 4
+        },
+        "NON_RENEWAL_AT_RISK": {
+          "n": 4,
+          "top1": 0,
+          "top3": 4
+        },
+        "ONBOARDING_WAVE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "PRIORITY_MIX_SHIFT": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "PROMO_TRAFFIC_SPILLOVER": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "RESOLUTION_QUALITY_DECLINE": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        }
+      },
+      "top3_misses": [
+        {
+          "case_id": "CASE-211",
+          "expected": "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-213",
+          "expected": "CONTRACT_TERMINATION_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "ONBOARDING_WAVE"
+          ]
+        },
+        {
+          "case_id": "CASE-214",
+          "expected": "PRIORITY_MIX_SHIFT",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-223",
+          "expected": "RESOLUTION_QUALITY_DECLINE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "CONTRACT_EXPIRY_WAVE"
+          ]
+        },
+        {
+          "case_id": "CASE-227",
+          "expected": "PRIORITY_MIX_SHIFT",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "ASSIGNEE_CAPACITY_OVERFLOW"
+          ]
+        },
+        {
+          "case_id": "CASE-229",
+          "expected": "RESOLUTION_QUALITY_DECLINE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-243",
+          "expected": "RESOLUTION_QUALITY_DECLINE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-244",
+          "expected": "ONBOARDING_WAVE",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-251",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-265",
+          "expected": "ASSIGNEE_CAPACITY_OVERFLOW",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-266",
+          "expected": "CARE_CALLBACK_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-268",
+          "expected": "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-279",
+          "expected": "PROMO_TRAFFIC_SPILLOVER",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-282",
+          "expected": "EXPECTATION_GAP_AFTER_CHANGE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "CONTRACT_EXPIRY_WAVE"
+          ]
+        },
+        {
+          "case_id": "CASE-296",
+          "expected": "PRIORITY_MIX_SHIFT",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CONTRACT_EXPIRY_WAVE",
+            "ASSIGNEE_CAPACITY_OVERFLOW"
+          ]
+        },
+        {
+          "case_id": "CASE-309",
+          "expected": "ONBOARDING_WAVE",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-312",
+          "expected": "CARE_CALLBACK_WAVE",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-314",
+          "expected": "CATEGORY_PROCESS_BOTTLENECK",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CONTRACT_EXPIRY_WAVE",
+            "ASSIGNEE_CAPACITY_OVERFLOW"
+          ]
+        },
+        {
+          "case_id": "CASE-323",
+          "expected": "CARE_CALLBACK_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-335",
+          "expected": "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-343",
+          "expected": "CONTRACT_TERMINATION_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-350",
+          "expected": "CONTRACT_TERMINATION_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "ONBOARDING_WAVE"
+          ]
+        },
+        {
+          "case_id": "CASE-354",
+          "expected": "RESOLUTION_QUALITY_DECLINE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "CONTRACT_EXPIRY_WAVE"
+          ]
+        },
+        {
+          "case_id": "CASE-366",
+          "expected": "EXPECTATION_GAP_AFTER_CHANGE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CONTRACT_EXPIRY_WAVE",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-368",
+          "expected": "PROMO_TRAFFIC_SPILLOVER",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-375",
+          "expected": "CARE_CALLBACK_WAVE",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-378",
+          "expected": "CATEGORY_PROCESS_BOTTLENECK",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-379",
+          "expected": "ASSIGNEE_CAPACITY_OVERFLOW",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-385",
+          "expected": "EXPECTATION_GAP_AFTER_CHANGE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-388",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-399",
+          "expected": "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-409",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-410",
+          "expected": "CATEGORY_PROCESS_BOTTLENECK",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CONTRACT_EXPIRY_WAVE",
+            "ASSIGNEE_CAPACITY_OVERFLOW"
+          ]
+        },
+        {
+          "case_id": "CASE-414",
+          "expected": "ONBOARDING_WAVE",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-415",
+          "expected": "PROMO_TRAFFIC_SPILLOVER",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-426",
+          "expected": "EXPECTATION_GAP_AFTER_CHANGE",
+          "top3": [
+            "BACKLOG_WAIT_PENALTY",
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK"
+          ]
+        },
+        {
+          "case_id": "CASE-427",
+          "expected": "FW_RELEASE_REGRESSION",
+          "top3": [
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-429",
+          "expected": "PROMO_TRAFFIC_SPILLOVER",
+          "top3": [
+            "LEAD_CHANNEL_DROUGHT",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ]
+        },
+        {
+          "case_id": "CASE-432",
+          "expected": "PRIORITY_MIX_SHIFT",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "ASSIGNEE_CAPACITY_OVERFLOW"
+          ]
+        },
+        {
+          "case_id": "CASE-433",
+          "expected": "CATEGORY_PROCESS_BOTTLENECK",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "LEAD_CHANNEL_DROUGHT",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        {
+          "case_id": "CASE-435",
+          "expected": "ONBOARDING_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        },
+        {
+          "case_id": "CASE-439",
+          "expected": "CONTRACT_TERMINATION_WAVE",
+          "top3": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK",
+            "LEAD_CHANNEL_DROUGHT"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "仅测初始 query 的检索排名；若模型在调查后换词再次检索，结果可能不同。top1_secondary 是 dual-cause 的次因，不一定是错误答案。"
+}

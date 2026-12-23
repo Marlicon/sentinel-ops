@@ -1,0 +1,2565 @@
+{
+  "schema_version": 2,
+  "dataset_version": "sentinelops_data_v2",
+  "random_seed": 20261221,
+  "split_names": [
+    "experience_source",
+    "dev",
+    "locked_test",
+    "test_robustness"
+  ],
+  "total_main": 240,
+  "total_robustness": 20,
+  "split_counts": {
+    "experience_source": 120,
+    "dev": 60,
+    "locked_test": 60,
+    "test_robustness": 20
+  },
+  "key_case_lists": {
+    "experience_source_case_ids": [
+      "CASE-201",
+      "CASE-202",
+      "CASE-203",
+      "CASE-204",
+      "CASE-205",
+      "CASE-206",
+      "CASE-207",
+      "CASE-210",
+      "CASE-212",
+      "CASE-217",
+      "CASE-219",
+      "CASE-220",
+      "CASE-221",
+      "CASE-222",
+      "CASE-225",
+      "CASE-226",
+      "CASE-228",
+      "CASE-232",
+      "CASE-234",
+      "CASE-236",
+      "CASE-237",
+      "CASE-239",
+      "CASE-240",
+      "CASE-241",
+      "CASE-242",
+      "CASE-245",
+      "CASE-246",
+      "CASE-247",
+      "CASE-248",
+      "CASE-249",
+      "CASE-253",
+      "CASE-254",
+      "CASE-256",
+      "CASE-258",
+      "CASE-260",
+      "CASE-262",
+      "CASE-264",
+      "CASE-267",
+      "CASE-272",
+      "CASE-273",
+      "CASE-275",
+      "CASE-276",
+      "CASE-277",
+      "CASE-278",
+      "CASE-284",
+      "CASE-285",
+      "CASE-287",
+      "CASE-288",
+      "CASE-290",
+      "CASE-292",
+      "CASE-293",
+      "CASE-294",
+      "CASE-298",
+      "CASE-300",
+      "CASE-302",
+      "CASE-305",
+      "CASE-308",
+      "CASE-310",
+      "CASE-311",
+      "CASE-315",
+      "CASE-319",
+      "CASE-320",
+      "CASE-321",
+      "CASE-324",
+      "CASE-326",
+      "CASE-328",
+      "CASE-332",
+      "CASE-336",
+      "CASE-337",
+      "CASE-338",
+      "CASE-341",
+      "CASE-342",
+      "CASE-344",
+      "CASE-345",
+      "CASE-346",
+      "CASE-347",
+      "CASE-348",
+      "CASE-349",
+      "CASE-351",
+      "CASE-352",
+      "CASE-355",
+      "CASE-357",
+      "CASE-358",
+      "CASE-359",
+      "CASE-360",
+      "CASE-370",
+      "CASE-371",
+      "CASE-372",
+      "CASE-373",
+      "CASE-376",
+      "CASE-381",
+      "CASE-382",
+      "CASE-383",
+      "CASE-384",
+      "CASE-386",
+      "CASE-389",
+      "CASE-391",
+      "CASE-393",
+      "CASE-396",
+      "CASE-397",
+      "CASE-398",
+      "CASE-401",
+      "CASE-402",
+      "CASE-406",
+      "CASE-407",
+      "CASE-408",
+      "CASE-411",
+      "CASE-413",
+      "CASE-416",
+      "CASE-417",
+      "CASE-418",
+      "CASE-419",
+      "CASE-422",
+      "CASE-424",
+      "CASE-425",
+      "CASE-430",
+      "CASE-431",
+      "CASE-436",
+      "CASE-437",
+      "CASE-440"
+    ],
+    "dev_case_ids": [
+      "CASE-208",
+      "CASE-209",
+      "CASE-215",
+      "CASE-216",
+      "CASE-224",
+      "CASE-230",
+      "CASE-231",
+      "CASE-233",
+      "CASE-235",
+      "CASE-238",
+      "CASE-250",
+      "CASE-252",
+      "CASE-255",
+      "CASE-257",
+      "CASE-259",
+      "CASE-269",
+      "CASE-270",
+      "CASE-271",
+      "CASE-274",
+      "CASE-280",
+      "CASE-283",
+      "CASE-286",
+      "CASE-289",
+      "CASE-295",
+      "CASE-297",
+      "CASE-299",
+      "CASE-303",
+      "CASE-304",
+      "CASE-306",
+      "CASE-307",
+      "CASE-317",
+      "CASE-318",
+      "CASE-322",
+      "CASE-329",
+      "CASE-330",
+      "CASE-331",
+      "CASE-333",
+      "CASE-334",
+      "CASE-339",
+      "CASE-356",
+      "CASE-362",
+      "CASE-363",
+      "CASE-364",
+      "CASE-365",
+      "CASE-367",
+      "CASE-374",
+      "CASE-380",
+      "CASE-387",
+      "CASE-390",
+      "CASE-392",
+      "CASE-394",
+      "CASE-395",
+      "CASE-403",
+      "CASE-404",
+      "CASE-405",
+      "CASE-412",
+      "CASE-420",
+      "CASE-421",
+      "CASE-428",
+      "CASE-438"
+    ],
+    "locked_test_case_ids": [
+      "CASE-211",
+      "CASE-213",
+      "CASE-214",
+      "CASE-218",
+      "CASE-223",
+      "CASE-227",
+      "CASE-229",
+      "CASE-243",
+      "CASE-244",
+      "CASE-251",
+      "CASE-261",
+      "CASE-263",
+      "CASE-265",
+      "CASE-266",
+      "CASE-268",
+      "CASE-279",
+      "CASE-281",
+      "CASE-282",
+      "CASE-291",
+      "CASE-296",
+      "CASE-301",
+      "CASE-309",
+      "CASE-312",
+      "CASE-313",
+      "CASE-314",
+      "CASE-316",
+      "CASE-323",
+      "CASE-325",
+      "CASE-327",
+      "CASE-335",
+      "CASE-340",
+      "CASE-343",
+      "CASE-350",
+      "CASE-353",
+      "CASE-354",
+      "CASE-361",
+      "CASE-366",
+      "CASE-368",
+      "CASE-369",
+      "CASE-375",
+      "CASE-377",
+      "CASE-378",
+      "CASE-379",
+      "CASE-385",
+      "CASE-388",
+      "CASE-399",
+      "CASE-400",
+      "CASE-409",
+      "CASE-410",
+      "CASE-414",
+      "CASE-415",
+      "CASE-423",
+      "CASE-426",
+      "CASE-427",
+      "CASE-429",
+      "CASE-432",
+      "CASE-433",
+      "CASE-434",
+      "CASE-435",
+      "CASE-439"
+    ],
+    "robustness_case_ids": [
+      "CASE-441",
+      "CASE-442",
+      "CASE-443",
+      "CASE-444",
+      "CASE-445",
+      "CASE-446",
+      "CASE-447",
+      "CASE-448",
+      "CASE-449",
+      "CASE-450",
+      "CASE-451",
+      "CASE-452",
+      "CASE-453",
+      "CASE-454",
+      "CASE-455",
+      "CASE-456",
+      "CASE-457",
+      "CASE-458",
+      "CASE-459",
+      "CASE-460"
+    ]
+  },
+  "mechanism_split_counts": {
+    "FW_RELEASE_REGRESSION": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "ONBOARDING_WAVE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "CARE_CALLBACK_WAVE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "ASSIGNEE_CAPACITY_OVERFLOW": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "PRIORITY_MIX_SHIFT": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "CATEGORY_PROCESS_BOTTLENECK": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "RESOLUTION_QUALITY_DECLINE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "EXPECTATION_GAP_AFTER_CHANGE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "BACKLOG_WAIT_PENALTY": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "CAMPAIGN_END_WITHOUT_RENEWAL": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "PROMO_TRAFFIC_SPILLOVER": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "LEAD_CHANNEL_DROUGHT": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "CONTRACT_EXPIRY_WAVE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "NON_RENEWAL_AT_RISK": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    },
+    "CONTRACT_TERMINATION_WAVE": {
+      "experience_source": 8,
+      "dev": 4,
+      "locked_test": 4
+    }
+  },
+  "mechanism_split_case_ids": {
+    "FW_RELEASE_REGRESSION": {
+      "experience_source": [
+        "CASE-210",
+        "CASE-278",
+        "CASE-285",
+        "CASE-321",
+        "CASE-342",
+        "CASE-351",
+        "CASE-372",
+        "CASE-431"
+      ],
+      "dev": [
+        "CASE-329",
+        "CASE-339",
+        "CASE-367",
+        "CASE-420"
+      ],
+      "locked_test": [
+        "CASE-251",
+        "CASE-388",
+        "CASE-409",
+        "CASE-427"
+      ]
+    },
+    "ONBOARDING_WAVE": {
+      "experience_source": [
+        "CASE-234",
+        "CASE-246",
+        "CASE-247",
+        "CASE-262",
+        "CASE-277",
+        "CASE-292",
+        "CASE-355",
+        "CASE-389"
+      ],
+      "dev": [
+        "CASE-208",
+        "CASE-297",
+        "CASE-390",
+        "CASE-421"
+      ],
+      "locked_test": [
+        "CASE-244",
+        "CASE-309",
+        "CASE-414",
+        "CASE-435"
+      ]
+    },
+    "CARE_CALLBACK_WAVE": {
+      "experience_source": [
+        "CASE-249",
+        "CASE-275",
+        "CASE-293",
+        "CASE-341",
+        "CASE-349",
+        "CASE-406",
+        "CASE-408",
+        "CASE-418"
+      ],
+      "dev": [
+        "CASE-235",
+        "CASE-271",
+        "CASE-317",
+        "CASE-331"
+      ],
+      "locked_test": [
+        "CASE-266",
+        "CASE-312",
+        "CASE-323",
+        "CASE-375"
+      ]
+    },
+    "ASSIGNEE_CAPACITY_OVERFLOW": {
+      "experience_source": [
+        "CASE-206",
+        "CASE-240",
+        "CASE-260",
+        "CASE-288",
+        "CASE-344",
+        "CASE-360",
+        "CASE-391",
+        "CASE-430"
+      ],
+      "dev": [
+        "CASE-238",
+        "CASE-303",
+        "CASE-322",
+        "CASE-374"
+      ],
+      "locked_test": [
+        "CASE-265",
+        "CASE-313",
+        "CASE-327",
+        "CASE-379"
+      ]
+    },
+    "PRIORITY_MIX_SHIFT": {
+      "experience_source": [
+        "CASE-221",
+        "CASE-242",
+        "CASE-336",
+        "CASE-345",
+        "CASE-348",
+        "CASE-358",
+        "CASE-396",
+        "CASE-425"
+      ],
+      "dev": [
+        "CASE-216",
+        "CASE-230",
+        "CASE-252",
+        "CASE-255"
+      ],
+      "locked_test": [
+        "CASE-214",
+        "CASE-227",
+        "CASE-296",
+        "CASE-432"
+      ]
+    },
+    "CATEGORY_PROCESS_BOTTLENECK": {
+      "experience_source": [
+        "CASE-264",
+        "CASE-315",
+        "CASE-332",
+        "CASE-359",
+        "CASE-381",
+        "CASE-407",
+        "CASE-416",
+        "CASE-417"
+      ],
+      "dev": [
+        "CASE-280",
+        "CASE-307",
+        "CASE-318",
+        "CASE-404"
+      ],
+      "locked_test": [
+        "CASE-314",
+        "CASE-378",
+        "CASE-410",
+        "CASE-433"
+      ]
+    },
+    "RESOLUTION_QUALITY_DECLINE": {
+      "experience_source": [
+        "CASE-201",
+        "CASE-202",
+        "CASE-239",
+        "CASE-253",
+        "CASE-346",
+        "CASE-371",
+        "CASE-386",
+        "CASE-413"
+      ],
+      "dev": [
+        "CASE-231",
+        "CASE-250",
+        "CASE-286",
+        "CASE-428"
+      ],
+      "locked_test": [
+        "CASE-223",
+        "CASE-229",
+        "CASE-243",
+        "CASE-354"
+      ]
+    },
+    "EXPECTATION_GAP_AFTER_CHANGE": {
+      "experience_source": [
+        "CASE-236",
+        "CASE-276",
+        "CASE-287",
+        "CASE-298",
+        "CASE-310",
+        "CASE-324",
+        "CASE-337",
+        "CASE-382"
+      ],
+      "dev": [
+        "CASE-295",
+        "CASE-306",
+        "CASE-356",
+        "CASE-362"
+      ],
+      "locked_test": [
+        "CASE-282",
+        "CASE-366",
+        "CASE-385",
+        "CASE-426"
+      ]
+    },
+    "BACKLOG_WAIT_PENALTY": {
+      "experience_source": [
+        "CASE-203",
+        "CASE-204",
+        "CASE-225",
+        "CASE-248",
+        "CASE-258",
+        "CASE-302",
+        "CASE-347",
+        "CASE-419"
+      ],
+      "dev": [
+        "CASE-289",
+        "CASE-363",
+        "CASE-365",
+        "CASE-405"
+      ],
+      "locked_test": [
+        "CASE-316",
+        "CASE-340",
+        "CASE-400",
+        "CASE-423"
+      ]
+    },
+    "CAMPAIGN_END_WITHOUT_RENEWAL": {
+      "experience_source": [
+        "CASE-220",
+        "CASE-273",
+        "CASE-284",
+        "CASE-290",
+        "CASE-305",
+        "CASE-326",
+        "CASE-397",
+        "CASE-401"
+      ],
+      "dev": [
+        "CASE-270",
+        "CASE-274",
+        "CASE-304",
+        "CASE-387"
+      ],
+      "locked_test": [
+        "CASE-211",
+        "CASE-268",
+        "CASE-335",
+        "CASE-399"
+      ]
+    },
+    "PROMO_TRAFFIC_SPILLOVER": {
+      "experience_source": [
+        "CASE-308",
+        "CASE-328",
+        "CASE-338",
+        "CASE-373",
+        "CASE-376",
+        "CASE-402",
+        "CASE-436",
+        "CASE-437"
+      ],
+      "dev": [
+        "CASE-209",
+        "CASE-224",
+        "CASE-330",
+        "CASE-334"
+      ],
+      "locked_test": [
+        "CASE-279",
+        "CASE-368",
+        "CASE-415",
+        "CASE-429"
+      ]
+    },
+    "LEAD_CHANNEL_DROUGHT": {
+      "experience_source": [
+        "CASE-205",
+        "CASE-219",
+        "CASE-226",
+        "CASE-232",
+        "CASE-245",
+        "CASE-254",
+        "CASE-294",
+        "CASE-384"
+      ],
+      "dev": [
+        "CASE-269",
+        "CASE-394",
+        "CASE-403",
+        "CASE-438"
+      ],
+      "locked_test": [
+        "CASE-353",
+        "CASE-361",
+        "CASE-377",
+        "CASE-434"
+      ]
+    },
+    "CONTRACT_EXPIRY_WAVE": {
+      "experience_source": [
+        "CASE-212",
+        "CASE-222",
+        "CASE-228",
+        "CASE-241",
+        "CASE-256",
+        "CASE-352",
+        "CASE-398",
+        "CASE-411"
+      ],
+      "dev": [
+        "CASE-283",
+        "CASE-299",
+        "CASE-380",
+        "CASE-395"
+      ],
+      "locked_test": [
+        "CASE-261",
+        "CASE-281",
+        "CASE-301",
+        "CASE-325"
+      ]
+    },
+    "NON_RENEWAL_AT_RISK": {
+      "experience_source": [
+        "CASE-267",
+        "CASE-272",
+        "CASE-300",
+        "CASE-320",
+        "CASE-357",
+        "CASE-383",
+        "CASE-422",
+        "CASE-440"
+      ],
+      "dev": [
+        "CASE-215",
+        "CASE-257",
+        "CASE-333",
+        "CASE-392"
+      ],
+      "locked_test": [
+        "CASE-218",
+        "CASE-263",
+        "CASE-291",
+        "CASE-369"
+      ]
+    },
+    "CONTRACT_TERMINATION_WAVE": {
+      "experience_source": [
+        "CASE-207",
+        "CASE-217",
+        "CASE-237",
+        "CASE-311",
+        "CASE-319",
+        "CASE-370",
+        "CASE-393",
+        "CASE-424"
+      ],
+      "dev": [
+        "CASE-233",
+        "CASE-259",
+        "CASE-364",
+        "CASE-412"
+      ],
+      "locked_test": [
+        "CASE-213",
+        "CASE-343",
+        "CASE-350",
+        "CASE-439"
+      ]
+    }
+  },
+  "mechanism_single_dual_counts": {
+    "FW_RELEASE_REGRESSION": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "ONBOARDING_WAVE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "CARE_CALLBACK_WAVE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "ASSIGNEE_CAPACITY_OVERFLOW": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "PRIORITY_MIX_SHIFT": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "CATEGORY_PROCESS_BOTTLENECK": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "RESOLUTION_QUALITY_DECLINE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "EXPECTATION_GAP_AFTER_CHANGE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "BACKLOG_WAIT_PENALTY": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "CAMPAIGN_END_WITHOUT_RENEWAL": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "PROMO_TRAFFIC_SPILLOVER": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "LEAD_CHANNEL_DROUGHT": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "CONTRACT_EXPIRY_WAVE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "NON_RENEWAL_AT_RISK": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    },
+    "CONTRACT_TERMINATION_WAVE": {
+      "single_cause": 9,
+      "dual_cause": 7,
+      "single_scope": 4,
+      "compound_scope": 12
+    }
+  },
+  "single_dual_counts": {
+    "single_cause": 135,
+    "dual_cause": 105
+  },
+  "template_usage": {
+    "unique_templates": 240,
+    "templates_per_split": {
+      "experience_source": 120,
+      "dev": 60,
+      "locked_test": 60
+    },
+    "template_map": [
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl06",
+        "case_id": "CASE-201",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl02",
+        "case_id": "CASE-202",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl06",
+        "case_id": "CASE-203",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl04",
+        "case_id": "CASE-204",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl04",
+        "case_id": "CASE-205",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl00",
+        "case_id": "CASE-206",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl00",
+        "case_id": "CASE-207",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl11",
+        "case_id": "CASE-208",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl10",
+        "case_id": "CASE-209",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl06",
+        "case_id": "CASE-210",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl15",
+        "case_id": "CASE-211",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl00",
+        "case_id": "CASE-212",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl12",
+        "case_id": "CASE-213",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl12",
+        "case_id": "CASE-214",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl09",
+        "case_id": "CASE-215",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl09",
+        "case_id": "CASE-216",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl04",
+        "case_id": "CASE-217",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl12",
+        "case_id": "CASE-218",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl05",
+        "case_id": "CASE-219",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl03",
+        "case_id": "CASE-220",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl02",
+        "case_id": "CASE-221",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl02",
+        "case_id": "CASE-222",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl14",
+        "case_id": "CASE-223",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl11",
+        "case_id": "CASE-224",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl05",
+        "case_id": "CASE-225",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl07",
+        "case_id": "CASE-226",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl14",
+        "case_id": "CASE-227",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl05",
+        "case_id": "CASE-228",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl15",
+        "case_id": "CASE-229",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl11",
+        "case_id": "CASE-230",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl09",
+        "case_id": "CASE-231",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl00",
+        "case_id": "CASE-232",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl11",
+        "case_id": "CASE-233",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl05",
+        "case_id": "CASE-234",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl08",
+        "case_id": "CASE-235",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl01",
+        "case_id": "CASE-236",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl02",
+        "case_id": "CASE-237",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl08",
+        "case_id": "CASE-238",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl03",
+        "case_id": "CASE-239",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl06",
+        "case_id": "CASE-240",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl01",
+        "case_id": "CASE-241",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl05",
+        "case_id": "CASE-242",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl12",
+        "case_id": "CASE-243",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl15",
+        "case_id": "CASE-244",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl03",
+        "case_id": "CASE-245",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl00",
+        "case_id": "CASE-246",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl03",
+        "case_id": "CASE-247",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl03",
+        "case_id": "CASE-248",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl05",
+        "case_id": "CASE-249",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl11",
+        "case_id": "CASE-250",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl15",
+        "case_id": "CASE-251",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl10",
+        "case_id": "CASE-252",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl04",
+        "case_id": "CASE-253",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl02",
+        "case_id": "CASE-254",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl08",
+        "case_id": "CASE-255",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl06",
+        "case_id": "CASE-256",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl11",
+        "case_id": "CASE-257",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl07",
+        "case_id": "CASE-258",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl10",
+        "case_id": "CASE-259",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl04",
+        "case_id": "CASE-260",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl12",
+        "case_id": "CASE-261",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl07",
+        "case_id": "CASE-262",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl13",
+        "case_id": "CASE-263",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl06",
+        "case_id": "CASE-264",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl12",
+        "case_id": "CASE-265",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl15",
+        "case_id": "CASE-266",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl01",
+        "case_id": "CASE-267",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl12",
+        "case_id": "CASE-268",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl11",
+        "case_id": "CASE-269",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl11",
+        "case_id": "CASE-270",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl09",
+        "case_id": "CASE-271",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl04",
+        "case_id": "CASE-272",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl06",
+        "case_id": "CASE-273",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl09",
+        "case_id": "CASE-274",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl07",
+        "case_id": "CASE-275",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl02",
+        "case_id": "CASE-276",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl02",
+        "case_id": "CASE-277",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl01",
+        "case_id": "CASE-278",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl12",
+        "case_id": "CASE-279",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl10",
+        "case_id": "CASE-280",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl14",
+        "case_id": "CASE-281",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl14",
+        "case_id": "CASE-282",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl09",
+        "case_id": "CASE-283",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl02",
+        "case_id": "CASE-284",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl02",
+        "case_id": "CASE-285",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl08",
+        "case_id": "CASE-286",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl07",
+        "case_id": "CASE-287",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl03",
+        "case_id": "CASE-288",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl11",
+        "case_id": "CASE-289",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl05",
+        "case_id": "CASE-290",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl14",
+        "case_id": "CASE-291",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl06",
+        "case_id": "CASE-292",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl06",
+        "case_id": "CASE-293",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl01",
+        "case_id": "CASE-294",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl11",
+        "case_id": "CASE-295",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl15",
+        "case_id": "CASE-296",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl08",
+        "case_id": "CASE-297",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl00",
+        "case_id": "CASE-298",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl10",
+        "case_id": "CASE-299",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl05",
+        "case_id": "CASE-300",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl13",
+        "case_id": "CASE-301",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl00",
+        "case_id": "CASE-302",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl11",
+        "case_id": "CASE-303",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl08",
+        "case_id": "CASE-304",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl00",
+        "case_id": "CASE-305",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl08",
+        "case_id": "CASE-306",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl11",
+        "case_id": "CASE-307",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl01",
+        "case_id": "CASE-308",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl13",
+        "case_id": "CASE-309",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl03",
+        "case_id": "CASE-310",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl05",
+        "case_id": "CASE-311",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl13",
+        "case_id": "CASE-312",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl13",
+        "case_id": "CASE-313",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl14",
+        "case_id": "CASE-314",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl05",
+        "case_id": "CASE-315",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl12",
+        "case_id": "CASE-316",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl11",
+        "case_id": "CASE-317",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl08",
+        "case_id": "CASE-318",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl06",
+        "case_id": "CASE-319",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl06",
+        "case_id": "CASE-320",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl07",
+        "case_id": "CASE-321",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl09",
+        "case_id": "CASE-322",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl12",
+        "case_id": "CASE-323",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl06",
+        "case_id": "CASE-324",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl15",
+        "case_id": "CASE-325",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl07",
+        "case_id": "CASE-326",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl14",
+        "case_id": "CASE-327",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl07",
+        "case_id": "CASE-328",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl08",
+        "case_id": "CASE-329",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl08",
+        "case_id": "CASE-330",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl10",
+        "case_id": "CASE-331",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl02",
+        "case_id": "CASE-332",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl08",
+        "case_id": "CASE-333",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl09",
+        "case_id": "CASE-334",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl14",
+        "case_id": "CASE-335",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl06",
+        "case_id": "CASE-336",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl05",
+        "case_id": "CASE-337",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl02",
+        "case_id": "CASE-338",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl11",
+        "case_id": "CASE-339",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl15",
+        "case_id": "CASE-340",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl02",
+        "case_id": "CASE-341",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl04",
+        "case_id": "CASE-342",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl13",
+        "case_id": "CASE-343",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl02",
+        "case_id": "CASE-344",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl01",
+        "case_id": "CASE-345",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl00",
+        "case_id": "CASE-346",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl02",
+        "case_id": "CASE-347",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl07",
+        "case_id": "CASE-348",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl00",
+        "case_id": "CASE-349",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl15",
+        "case_id": "CASE-350",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl05",
+        "case_id": "CASE-351",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl04",
+        "case_id": "CASE-352",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl15",
+        "case_id": "CASE-353",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl13",
+        "case_id": "CASE-354",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl01",
+        "case_id": "CASE-355",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl09",
+        "case_id": "CASE-356",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl00",
+        "case_id": "CASE-357",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl00",
+        "case_id": "CASE-358",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl00",
+        "case_id": "CASE-359",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl07",
+        "case_id": "CASE-360",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl13",
+        "case_id": "CASE-361",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl10",
+        "case_id": "CASE-362",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl08",
+        "case_id": "CASE-363",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl09",
+        "case_id": "CASE-364",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl10",
+        "case_id": "CASE-365",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl13",
+        "case_id": "CASE-366",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl10",
+        "case_id": "CASE-367",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl14",
+        "case_id": "CASE-368",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl15",
+        "case_id": "CASE-369",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl03",
+        "case_id": "CASE-370",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl07",
+        "case_id": "CASE-371",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl03",
+        "case_id": "CASE-372",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl04",
+        "case_id": "CASE-373",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl10",
+        "case_id": "CASE-374",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl14",
+        "case_id": "CASE-375",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl05",
+        "case_id": "CASE-376",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl14",
+        "case_id": "CASE-377",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl12",
+        "case_id": "CASE-378",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl15",
+        "case_id": "CASE-379",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl08",
+        "case_id": "CASE-380",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl01",
+        "case_id": "CASE-381",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl04",
+        "case_id": "CASE-382",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl07",
+        "case_id": "CASE-383",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl06",
+        "case_id": "CASE-384",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl12",
+        "case_id": "CASE-385",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl01",
+        "case_id": "CASE-386",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl10",
+        "case_id": "CASE-387",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl12",
+        "case_id": "CASE-388",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl04",
+        "case_id": "CASE-389",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl09",
+        "case_id": "CASE-390",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl01",
+        "case_id": "CASE-391",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl10",
+        "case_id": "CASE-392",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl01",
+        "case_id": "CASE-393",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl09",
+        "case_id": "CASE-394",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl11",
+        "case_id": "CASE-395",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "dev",
+        "block": 11
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl04",
+        "case_id": "CASE-396",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl01",
+        "case_id": "CASE-397",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl07",
+        "case_id": "CASE-398",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl13",
+        "case_id": "CASE-399",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl13",
+        "case_id": "CASE-400",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CAMPAIGN_END_WITHOUT_RENEWAL:tpl04",
+        "case_id": "CASE-401",
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl00",
+        "case_id": "CASE-402",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl08",
+        "case_id": "CASE-403",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl09",
+        "case_id": "CASE-404",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl09",
+        "case_id": "CASE-405",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl01",
+        "case_id": "CASE-406",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl04",
+        "case_id": "CASE-407",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl03",
+        "case_id": "CASE-408",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl14",
+        "case_id": "CASE-409",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl13",
+        "case_id": "CASE-410",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CONTRACT_EXPIRY_WAVE:tpl03",
+        "case_id": "CASE-411",
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl08",
+        "case_id": "CASE-412",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "dev",
+        "block": 8
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl05",
+        "case_id": "CASE-413",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl14",
+        "case_id": "CASE-414",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl13",
+        "case_id": "CASE-415",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl03",
+        "case_id": "CASE-416",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl07",
+        "case_id": "CASE-417",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "CARE_CALLBACK_WAVE:tpl04",
+        "case_id": "CASE-418",
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "split": "experience_source",
+        "block": 4
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl01",
+        "case_id": "CASE-419",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "experience_source",
+        "block": 1
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl09",
+        "case_id": "CASE-420",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "dev",
+        "block": 9
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl10",
+        "case_id": "CASE-421",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl02",
+        "case_id": "CASE-422",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 2
+      },
+      {
+        "template_id": "BACKLOG_WAIT_PENALTY:tpl14",
+        "case_id": "CASE-423",
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl07",
+        "case_id": "CASE-424",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "experience_source",
+        "block": 7
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl03",
+        "case_id": "CASE-425",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "EXPECTATION_GAP_AFTER_CHANGE:tpl15",
+        "case_id": "CASE-426",
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl13",
+        "case_id": "CASE-427",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "RESOLUTION_QUALITY_DECLINE:tpl10",
+        "case_id": "CASE-428",
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl15",
+        "case_id": "CASE-429",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "ASSIGNEE_CAPACITY_OVERFLOW:tpl05",
+        "case_id": "CASE-430",
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "split": "experience_source",
+        "block": 5
+      },
+      {
+        "template_id": "FW_RELEASE_REGRESSION:tpl00",
+        "case_id": "CASE-431",
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "split": "experience_source",
+        "block": 0
+      },
+      {
+        "template_id": "PRIORITY_MIX_SHIFT:tpl13",
+        "case_id": "CASE-432",
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "split": "locked_test",
+        "block": 13
+      },
+      {
+        "template_id": "CATEGORY_PROCESS_BOTTLENECK:tpl15",
+        "case_id": "CASE-433",
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "split": "locked_test",
+        "block": 15
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl12",
+        "case_id": "CASE-434",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "ONBOARDING_WAVE:tpl12",
+        "case_id": "CASE-435",
+        "mechanism_id": "ONBOARDING_WAVE",
+        "split": "locked_test",
+        "block": 12
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl03",
+        "case_id": "CASE-436",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 3
+      },
+      {
+        "template_id": "PROMO_TRAFFIC_SPILLOVER:tpl06",
+        "case_id": "CASE-437",
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "split": "experience_source",
+        "block": 6
+      },
+      {
+        "template_id": "LEAD_CHANNEL_DROUGHT:tpl10",
+        "case_id": "CASE-438",
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "split": "dev",
+        "block": 10
+      },
+      {
+        "template_id": "CONTRACT_TERMINATION_WAVE:tpl14",
+        "case_id": "CASE-439",
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "split": "locked_test",
+        "block": 14
+      },
+      {
+        "template_id": "NON_RENEWAL_AT_RISK:tpl03",
+        "case_id": "CASE-440",
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "split": "experience_source",
+        "block": 3
+      }
+    ],
+    "cross_split_templates": {},
+    "cross_experience_to_locked_templates": [],
+    "risk": "zero: 每个 template_id 只被 1 条 case 使用，且 template 名以机制+block 编码，block 唯一确定 split",
+    "note": "模板按 block 分层：source blocks 0–7 / dev 8–11 / locked 12–15；每机制单因 block 9、双因 block 7。"
+  },
+  "robustness": {
+    "NO_CAUSE": [
+      "CASE-443",
+      "CASE-446",
+      "CASE-449",
+      "CASE-450",
+      "CASE-451",
+      "CASE-453",
+      "CASE-454",
+      "CASE-455"
+    ],
+    "AMBIGUOUS": [
+      "CASE-441",
+      "CASE-444",
+      "CASE-447",
+      "CASE-452",
+      "CASE-456",
+      "CASE-457"
+    ],
+    "FALSE_PREMISE": [
+      "CASE-442",
+      "CASE-445",
+      "CASE-448",
+      "CASE-458",
+      "CASE-459",
+      "CASE-460"
+    ]
+  },
+  "isolation": {
+    "experience_source_dev_locked_pairwise_disjoint": true,
+    "robustness_excluded_from_outcomes": true,
+    "templates_crossing_experience_source_to_locked": 0,
+    "case_id_does_not_encode_mechanism_or_split": true,
+    "notes": "case_id 由固定 seed 对 CASE-201..440 / CASE-441..460 全局洗牌分配，仅随机编号，不参与模板/窗口/机制。"
+  },
+  "single_scope_resolved_alt": [
+    "CASE-285",
+    "CASE-418",
+    "CASE-391",
+    "CASE-322",
+    "CASE-313",
+    "CASE-274",
+    "CASE-205",
+    "CASE-412",
+    "CASE-213"
+  ],
+  "single_scope_resolved_alt_note": "single_scope 先按 cell 的 region/industry 切片；若该切片不满足方向/幅度（邻近 block 自然波动），改选同一 cell 的另一维切片并记录在此；不改变注入 plan、cell 或 GT。"
+}

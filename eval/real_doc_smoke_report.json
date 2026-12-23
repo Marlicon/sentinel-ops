@@ -1,0 +1,714 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-17T16:50:16",
+  "elapsed_seconds": 3.2,
+  "corpus": "corpus/real_samples（自撰结构样本，不混入 136 条金标）",
+  "uploaded_count": 3,
+  "upload_created": 3,
+  "source_sha256": {
+    "RS-21001_V1.0_multilevel.docx": "548fa1abd5dc4c5c9d30660e1bcf6209e48891faa059b5e9c894e90e75e651d4",
+    "RS-21002_V2.0_article_numbering.docx": "05ade84974bc79b98a80228bb411e0cda6556df27b30a457dbf3ae3849b2c3c6",
+    "RS-21003_V1.0_section_numbering.docx": "816ae9ddb3c58234f2edd67e11ce0a783be33a325a94c10056e3de36fde41f18"
+  },
+  "index": {
+    "backend": "sqlite_vec",
+    "chunk_count": 46,
+    "sync": {
+      "backend": "sqlite_vec",
+      "index_path": "tmp/real-doc-smoke/real_sample_chunks.sqlite",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "dimension": 512,
+      "total": 46,
+      "added": 46,
+      "updated": 0,
+      "removed": 0,
+      "unchanged": 0,
+      "embedded": 46
+    }
+  },
+  "queries_total": 9,
+  "queries_passed": 9,
+  "samples": [
+    {
+      "file": "RS-21001_V1.0_multilevel.docx",
+      "contract_no": "RS-21001",
+      "version": "V1.0",
+      "customer": "星海物流有限公司",
+      "page_count": 3,
+      "clauses": 14,
+      "tables": 2,
+      "expected_clauses": 14,
+      "expected_tables": 2,
+      "numbering": "mixed",
+      "quality": 0.92,
+      "parse_ok": true,
+      "warnings": [
+        "ATTACHMENT_SECTION:交付清单与服务级别"
+      ],
+      "upload": {
+        "created": true,
+        "duplicate": false,
+        "contract_no": "RS-21001",
+        "version": "V1.0"
+      },
+      "chunk_count": 16,
+      "queries": [
+        {
+          "query": "甲方逾期付款超过多少天，乙方可以书面通知暂停服务？",
+          "expected_source_unit": "3.1",
+          "expected_phrase": "逾期付款超过 30 个自然日",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21001:V1.0:clause:3.1",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "3.1",
+              "page": 1,
+              "char_start": 414,
+              "char_end": 471,
+              "score": 0.053311,
+              "title": "RS-21001 V1.0 主合同 第3条 费用与赔付 3.1",
+              "text": "合同含税总价为人民币 386,000 元，按季度支付。甲方逾期付款超过 30 个自然日的，乙方可书面通知暂停服务。"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:clause:2.4",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "2.4",
+              "page": 1,
+              "char_start": 353,
+              "char_end": 399,
+              "score": 0.031468,
+              "title": "RS-21001 V1.0 主合同 第2条 服务范围与级别 2.4",
+              "text": "计划内维护应提前 2 个工作日书面通知甲方，单次不超过 4 小时，每月累计不超过 8 小时。"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:clause:2.3",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "2.3",
+              "page": 1,
+              "char_start": 296,
+              "char_end": 348,
+              "score": 0.029135,
+              "title": "RS-21001 V1.0 主合同 第2条 服务范围与级别 2.3",
+              "text": "甲方对月度服务报告有异议的，应在收到后 5 个工作日内书面提出，乙方应在 3 个工作日内复核并书面答复。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 16,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "甲方逾期付款超过多少天，乙方可以书面通知暂停服务？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "甲方逾期付款超过多少天，乙方可以书面通知暂停服务？",
+                "best_chunk_id": "RS-21001:V1.0:clause:3.1",
+                "best_doc_id": "RS-21001",
+                "best_version": "V1.0",
+                "best_source_unit": "3.1",
+                "best_score": 0.053311
+              }
+            ],
+            "elapsed_ms": 24.1
+          }
+        },
+        {
+          "query": "表 A 中核心服务的恢复时间目标和恢复点目标分别是多少？",
+          "expected_source_unit": "table:表 A 服务级别与响应时限",
+          "expected_phrase": "5 分钟",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21001:V1.0:table:0",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "table:表 A 服务级别与响应时限",
+              "page": 2,
+              "char_start": 803,
+              "char_end": 935,
+              "score": 0.046811,
+              "title": "RS-21001 V1.0 主合同 表 A 服务级别与响应时限",
+              "text": "表 A 服务级别与响应时限\n服务等级 | 恢复时间目标 RTO | 恢复点目标 RPO | 演练频次\n核心服务 | 1 小时 | 5 分钟 | 每季度一次\n重要服务 | 4 小时 | 30 分钟 | 每半年一次\n一般服务 | 24 小时 | 4 小时 | 每年一次"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:clause:4.2",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "4.2",
+              "page": 1,
+              "char_start": 714,
+              "char_end": 761,
+              "score": 0.033468,
+              "title": "RS-21001 V1.0 主合同 第4条 交付清单与服务级别 4.2",
+              "text": "核心服务可用性目标为 99.90%，P1 级故障响应时限为 10 分钟、恢复时限为 1 小时。"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:table:1",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "table:表 A 服务级别与响应时限（续）",
+              "page": 3,
+              "char_start": 936,
+              "char_end": 1071,
+              "score": 0.028061,
+              "title": "RS-21001 V1.0 主合同 表 A 服务级别与响应时限（续）",
+              "text": "表 A 服务级别与响应时限（续）\n响应等级 | 首次响应时限 | 进展通报频率 | 升级对象\nP1 级 | 10 分钟 | 每 30 分钟 | 乙方服务总监\nP2 级 | 30 分钟 | 每 2 小时 | 值班经理\nP3 级 | 4 小时 | 每工作日一次 | 平台主管"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 16,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "表 A 中核心服务的恢复时间目标和恢复点目标分别是多少？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "表 A 中核心服务的恢复时间目标和恢复点目标分别是多少？",
+                "best_chunk_id": "RS-21001:V1.0:table:0",
+                "best_doc_id": "RS-21001",
+                "best_version": "V1.0",
+                "best_source_unit": "table:表 A 服务级别与响应时限",
+                "best_score": 0.046811
+              }
+            ],
+            "elapsed_ms": 20.9
+          }
+        },
+        {
+          "query": "P1 级故障的首次响应时限和进展通报频率是什么？",
+          "expected_source_unit": "table:表 A 服务级别与响应时限（续）",
+          "expected_phrase": "每 30 分钟",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21001:V1.0:table:1",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "table:表 A 服务级别与响应时限（续）",
+              "page": 3,
+              "char_start": 936,
+              "char_end": 1071,
+              "score": 0.045969,
+              "title": "RS-21001 V1.0 主合同 表 A 服务级别与响应时限（续）",
+              "text": "表 A 服务级别与响应时限（续）\n响应等级 | 首次响应时限 | 进展通报频率 | 升级对象\nP1 级 | 10 分钟 | 每 30 分钟 | 乙方服务总监\nP2 级 | 30 分钟 | 每 2 小时 | 值班经理\nP3 级 | 4 小时 | 每工作日一次 | 平台主管"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:clause:4.2",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "4.2",
+              "page": 1,
+              "char_start": 714,
+              "char_end": 761,
+              "score": 0.033679,
+              "title": "RS-21001 V1.0 主合同 第4条 交付清单与服务级别 4.2",
+              "text": "核心服务可用性目标为 99.90%，P1 级故障响应时限为 10 分钟、恢复时限为 1 小时。"
+            },
+            {
+              "chunk_id": "RS-21001:V1.0:table:0",
+              "doc_id": "RS-21001",
+              "version": "V1.0",
+              "source_unit": "table:表 A 服务级别与响应时限",
+              "page": 2,
+              "char_start": 803,
+              "char_end": 935,
+              "score": 0.02853,
+              "title": "RS-21001 V1.0 主合同 表 A 服务级别与响应时限",
+              "text": "表 A 服务级别与响应时限\n服务等级 | 恢复时间目标 RTO | 恢复点目标 RPO | 演练频次\n核心服务 | 1 小时 | 5 分钟 | 每季度一次\n重要服务 | 4 小时 | 30 分钟 | 每半年一次\n一般服务 | 24 小时 | 4 小时 | 每年一次"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 16,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "P1 级故障的首次响应时限和进展通报频率是什么？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "P1 级故障的首次响应时限和进展通报频率是什么？",
+                "best_chunk_id": "RS-21001:V1.0:table:1",
+                "best_doc_id": "RS-21001",
+                "best_version": "V1.0",
+                "best_source_unit": "table:表 A 服务级别与响应时限（续）",
+                "best_score": 0.045969
+              }
+            ],
+            "elapsed_ms": 23.7
+          }
+        }
+      ]
+    },
+    {
+      "file": "RS-21002_V2.0_article_numbering.docx",
+      "contract_no": "RS-21002",
+      "version": "V2.0",
+      "customer": "北辰医疗科技有限公司",
+      "page_count": 3,
+      "clauses": 13,
+      "tables": 2,
+      "expected_clauses": 13,
+      "expected_tables": 2,
+      "numbering": "mixed",
+      "quality": 0.8,
+      "parse_ok": true,
+      "warnings": [
+        "ATTACHMENT_SECTION:数据保护与交接"
+      ],
+      "upload": {
+        "created": true,
+        "duplicate": false,
+        "contract_no": "RS-21002",
+        "version": "V2.0"
+      },
+      "chunk_count": 15,
+      "queries": [
+        {
+          "query": "乙方收到故障工单后多久内响应，多久内恢复核心功能？",
+          "expected_source_unit": "2.2",
+          "expected_phrase": "15 分钟",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21002:V2.0:clause:2.2",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "2.2",
+              "page": 1,
+              "char_start": 135,
+              "char_end": 173,
+              "score": 0.050785,
+              "title": "RS-21002 V2.0 主合同 第2条 服务要求 2.2",
+              "text": "乙方应在收到甲方故障工单后 15 分钟内响应，并在 4 小时内恢复核心功能。"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:table:0",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "table:附表 1 服务时限与赔付标准",
+              "page": 2,
+              "char_start": 558,
+              "char_end": 726,
+              "score": 0.027284,
+              "title": "RS-21002 V2.0 主合同 附表 1 服务时限与赔付标准",
+              "text": "附表 1 服务时限与赔付标准\n指标项 | 目标值 | 统计周期 | 说明\n月度可用性 | 99.95% | 自然月 | 按监控平台统计\nP1 响应时限 | 10 分钟 | 单次事件 | 自工单受理起算\nP1 恢复时限 | 1 小时 | 单次事件 | 自工单受理起算\n违约金累计上限 | 8% | 单个违约事件 | 按未交付部分服务费计算"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:clause:1.1",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "1.1",
+              "page": 1,
+              "char_start": 37,
+              "char_end": 63,
+              "score": 0.024561,
+              "title": "RS-21002 V2.0 主合同 第1条 定义 1.1",
+              "text": "服务级别：指本条后附服务时限表所列的响应与恢复目标。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "乙方收到故障工单后多久内响应，多久内恢复核心功能？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "乙方收到故障工单后多久内响应，多久内恢复核心功能？",
+                "best_chunk_id": "RS-21002:V2.0:clause:2.2",
+                "best_doc_id": "RS-21002",
+                "best_version": "V2.0",
+                "best_source_unit": "2.2",
+                "best_score": 0.050785
+              }
+            ],
+            "elapsed_ms": 20.2
+          }
+        },
+        {
+          "query": "逾期付款超过多少天乙方有权暂停服务？",
+          "expected_source_unit": "3.2",
+          "expected_phrase": "15 个自然日",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21002:V2.0:clause:3.2",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "3.2",
+              "page": 1,
+              "char_start": 269,
+              "char_end": 294,
+              "score": 0.053311,
+              "title": "RS-21002 V2.0 主合同 第3条 费用与结算 3.2",
+              "text": "逾期付款超过 15 个自然日的，乙方有权暂停服务。"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:clause:3.3",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "3.3",
+              "page": 1,
+              "char_start": 299,
+              "char_end": 350,
+              "score": 0.028968,
+              "title": "RS-21002 V2.0 主合同 第3条 费用与结算 3.3",
+              "text": "因乙方原因迟延交付超过 7 个工作日的，每日按未交付部分服务费的万分之三支付违约金，累计不超过 8%。"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:clause:2.1",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "2.1",
+              "page": 1,
+              "char_start": 103,
+              "char_end": 130,
+              "score": 0.025792,
+              "title": "RS-21002 V2.0 主合同 第2条 服务要求 2.1",
+              "text": "乙方提供医疗数据脱敏导出、设备巡检与质量指标分析服务。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "逾期付款超过多少天乙方有权暂停服务？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "逾期付款超过多少天乙方有权暂停服务？",
+                "best_chunk_id": "RS-21002:V2.0:clause:3.2",
+                "best_doc_id": "RS-21002",
+                "best_version": "V2.0",
+                "best_source_unit": "3.2",
+                "best_score": 0.053311
+              }
+            ],
+            "elapsed_ms": 20.0
+          }
+        },
+        {
+          "query": "附表 1 第三档减免适用于什么月度可用性，减免比例是多少？",
+          "expected_source_unit": "table:附表 1 服务时限与赔付标准（续）",
+          "expected_phrase": "10%",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21002:V2.0:table:1",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "table:附表 1 服务时限与赔付标准（续）",
+              "page": 3,
+              "char_start": 727,
+              "char_end": 847,
+              "score": 0.063522,
+              "title": "RS-21002 V2.0 主合同 附表 1 服务时限与赔付标准（续）",
+              "text": "附表 1 服务时限与赔付标准（续）\n减免档位 | 适用月度可用性 | 减免比例\n一档 | 99.90% 至 99.95%（不含） | 2%\n二档 | 99.50% 至 99.90%（不含） | 5%\n三档 | 低于 99.50% | 10%"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:table:0",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "table:附表 1 服务时限与赔付标准",
+              "page": 2,
+              "char_start": 558,
+              "char_end": 726,
+              "score": 0.052359,
+              "title": "RS-21002 V2.0 主合同 附表 1 服务时限与赔付标准",
+              "text": "附表 1 服务时限与赔付标准\n指标项 | 目标值 | 统计周期 | 说明\n月度可用性 | 99.95% | 自然月 | 按监控平台统计\nP1 响应时限 | 10 分钟 | 单次事件 | 自工单受理起算\nP1 恢复时限 | 1 小时 | 单次事件 | 自工单受理起算\n违约金累计上限 | 8% | 单个违约事件 | 按未交付部分服务费计算"
+            },
+            {
+              "chunk_id": "RS-21002:V2.0:clause:1.1",
+              "doc_id": "RS-21002",
+              "version": "V2.0",
+              "source_unit": "1.1",
+              "page": 1,
+              "char_start": 37,
+              "char_end": 63,
+              "score": 0.036957,
+              "title": "RS-21002 V2.0 主合同 第1条 定义 1.1",
+              "text": "服务级别：指本条后附服务时限表所列的响应与恢复目标。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "table",
+            "decomposition": "none",
+            "subqueries": [
+              "附表 1 第三档减免适用于什么月度可用性，减免比例是多少？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "附表 1 第三档减免适用于什么月度可用性，减免比例是多少？",
+                "best_chunk_id": "RS-21002:V2.0:table:1",
+                "best_doc_id": "RS-21002",
+                "best_version": "V2.0",
+                "best_source_unit": "table:附表 1 服务时限与赔付标准（续）",
+                "best_score": 0.063522
+              }
+            ],
+            "elapsed_ms": 21.0
+          }
+        }
+      ]
+    },
+    {
+      "file": "RS-21003_V1.0_section_numbering.docx",
+      "contract_no": "RS-21003",
+      "version": "V1.0",
+      "customer": "青禾教育服务有限公司",
+      "page_count": 2,
+      "clauses": 14,
+      "tables": 1,
+      "expected_clauses": 14,
+      "expected_tables": 1,
+      "numbering": "mixed",
+      "quality": 0.8,
+      "parse_ok": true,
+      "warnings": [
+        "ATTACHMENT_SECTION:数据留档清单"
+      ],
+      "upload": {
+        "created": true,
+        "duplicate": false,
+        "contract_no": "RS-21003",
+        "version": "V1.0"
+      },
+      "chunk_count": 15,
+      "queries": [
+        {
+          "query": "临时授权最长有效期不超过多久，由谁批准？",
+          "expected_source_unit": "2.2",
+          "expected_phrase": "8 小时",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21003:V1.0:clause:2.2",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "2.2",
+              "page": 1,
+              "char_start": 133,
+              "char_end": 165,
+              "score": 0.051936,
+              "title": "RS-21003 V1.0 主合同 第2条 职责与授权 2.2",
+              "text": "临时授权最长有效期不超过 8 小时，须经甲方安全负责人书面批准。"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:clause:2.3",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "2.3",
+              "page": 1,
+              "char_start": 170,
+              "char_end": 199,
+              "score": 0.024016,
+              "title": "RS-21003 V1.0 主合同 第2条 职责与授权 2.3",
+              "text": "甲方授权乙方在非生产环境使用脱敏后的学习行为数据开展测试。"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:table:0",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "table:表 1 授权矩阵",
+              "page": 2,
+              "char_start": 559,
+              "char_end": 695,
+              "score": 0.023837,
+              "title": "RS-21003 V1.0 主合同 表 1 授权矩阵",
+              "text": "表 1 授权矩阵\n事项类型 | 审批人 | 办理时限 | 是否需要书面审批\n常规运维操作 | 甲方平台主管 | 3 个工作日 | 否\n生产变更 | 甲方业务负责人与安全负责人 | 5 个工作日 | 是\n紧急授权 | 甲方安全负责人 | 即时生效，2 个工作日内补批 | 是"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "临时授权最长有效期不超过多久，由谁批准？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "临时授权最长有效期不超过多久，由谁批准？",
+                "best_chunk_id": "RS-21003:V1.0:clause:2.2",
+                "best_doc_id": "RS-21003",
+                "best_version": "V1.0",
+                "best_source_unit": "2.2",
+                "best_score": 0.051936
+              }
+            ],
+            "elapsed_ms": 18.3
+          }
+        },
+        {
+          "query": "表 1 授权矩阵中生产变更的审批人和办理时限是什么？",
+          "expected_source_unit": "table:表 1 授权矩阵",
+          "expected_phrase": "5 个工作日",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21003:V1.0:table:0",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "table:表 1 授权矩阵",
+              "page": 2,
+              "char_start": 559,
+              "char_end": 695,
+              "score": 0.082583,
+              "title": "RS-21003 V1.0 主合同 表 1 授权矩阵",
+              "text": "表 1 授权矩阵\n事项类型 | 审批人 | 办理时限 | 是否需要书面审批\n常规运维操作 | 甲方平台主管 | 3 个工作日 | 否\n生产变更 | 甲方业务负责人与安全负责人 | 5 个工作日 | 是\n紧急授权 | 甲方安全负责人 | 即时生效，2 个工作日内补批 | 是"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:clause:1.1",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "1.1",
+              "page": 1,
+              "char_start": 37,
+              "char_end": 64,
+              "score": 0.035962,
+              "title": "RS-21003 V1.0 主合同 第1条 总则 1.1",
+              "text": "为规范学习平台运维服务，明确双方权利义务，订立本合同。"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:clause:2.3",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "2.3",
+              "page": 1,
+              "char_start": 170,
+              "char_end": 199,
+              "score": 0.025177,
+              "title": "RS-21003 V1.0 主合同 第2条 职责与授权 2.3",
+              "text": "甲方授权乙方在非生产环境使用脱敏后的学习行为数据开展测试。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "table",
+            "decomposition": "none",
+            "subqueries": [
+              "表 1 授权矩阵中生产变更的审批人和办理时限是什么？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "表 1 授权矩阵中生产变更的审批人和办理时限是什么？",
+                "best_chunk_id": "RS-21003:V1.0:table:0",
+                "best_doc_id": "RS-21003",
+                "best_version": "V1.0",
+                "best_source_unit": "table:表 1 授权矩阵",
+                "best_score": 0.082583
+              }
+            ],
+            "elapsed_ms": 20.3
+          }
+        },
+        {
+          "query": "附件中的用户访问日志要保存多久？",
+          "expected_source_unit": "5.1",
+          "expected_phrase": "24 个月",
+          "top1_hit": true,
+          "localisation_ok": true,
+          "hits": [
+            {
+              "chunk_id": "RS-21003:V1.0:clause:5.1",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "5.1",
+              "page": 2,
+              "char_start": 458,
+              "char_end": 488,
+              "score": 0.038454,
+              "title": "RS-21003 V1.0 主合同 第5条 数据留档清单 5.1",
+              "text": "用户访问日志：保存不少于 24 个月，并记录查询账号与时间。"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:clause:3.1",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "3.1",
+              "page": 1,
+              "char_start": 216,
+              "char_end": 245,
+              "score": 0.026682,
+              "title": "RS-21003 V1.0 主合同 第3条 数据留存与退出 3.1",
+              "text": "操作日志、审批记录和备份文件的保存期限不少于 24 个月。"
+            },
+            {
+              "chunk_id": "RS-21003:V1.0:clause:5.2",
+              "doc_id": "RS-21003",
+              "version": "V1.0",
+              "source_unit": "5.2",
+              "page": 2,
+              "char_start": 493,
+              "char_end": 523,
+              "score": 0.023492,
+              "title": "RS-21003 V1.0 主合同 第5条 数据留档清单 5.2",
+              "text": "数据导出审批记录：保存不少于 3 年，包含申请人与审批意见。"
+            }
+          ],
+          "retrieval_metadata": {
+            "channel_count": 3,
+            "candidate_count": 15,
+            "vector": true,
+            "rerank": true,
+            "table_intent": "none",
+            "decomposition": "none",
+            "subqueries": [
+              "附件中的用户访问日志要保存多久？"
+            ],
+            "coverage_units": [
+              {
+                "subquery": "附件中的用户访问日志要保存多久？",
+                "best_chunk_id": "RS-21003:V1.0:clause:5.1",
+                "best_doc_id": "RS-21003",
+                "best_version": "V1.0",
+                "best_source_unit": "5.1",
+                "best_score": 0.038454
+              }
+            ],
+            "elapsed_ms": 16.9
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "lockVersion": "text2sql-cases-lock-v1",
+  "suite": "sentinelops_text2sql_v2",
+  "datasetVersion": "sentinelops_data_v2",
+  "dictionaryVersion": "sentinelops_data_v2.catalog.1.0.0",
+  "dataAsOf": "2026-09-30",
+  "manifestSha256": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4",
+  "catalogDigest": "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610",
+  "sqliteSha256": "c8799b28381c64ef11be1c8a3280132df52abb94b6e5a7657c43b4c97db3b7fb",
+  "prompt_version": "text2sql-prompt-v1",
+  "model": "deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "max_attempts": 3,
+  "limit": 200,
+  "repeats_default": 2,
+  "runner_version": "text2sql-eval-runner-v1.0.0",
+  "locked_at": "2026-12-21",
+  "cases": {
+    "path": "eval/text2sql_cases.yaml",
+    "count": 40,
+    "raw_sha256": "61fb60b21d39d3414df78704fed473f12c927b94fa816cb290b2b6e49e13c736",
+    "canonical_sha256": "841dc5e8a2d64281492ec57d2d98526db780b6a0ddd116d42653be3f42278fec",
+    "oracle_sha256": "69263f0491f4e90c61c6f3009ab72bf2dc80359b2fb59e4bae911e69f5c65e97",
+    "reference_sql_count": 31,
+    "canonicalization": "sha256(json.dumps(parsed_yaml_document, ensure_ascii=False, sort_keys=True, separators=(',',':')).encode('utf-8'))",
+    "oracle_canonicalization": "sha256 of canonical JSON list of {id,reference_sql,reference_expected,row_count,order_sensitive,numeric_tolerance} for cases with reference_sql"
+  },
+  "pilot": {
+    "path": "eval/text2sql_pilot.yaml",
+    "count": 6,
+    "raw_sha256": "c87a2a835e84e43c11ef80df134fbfe7ab0d950a565625a4d8c9de0d8db28476",
+    "canonical_sha256": "bf7861881453458f581a6683532476e175598db574e03757477d1b4bd380b6a8",
+    "oracle_sha256": "fb47e16d26b4cfa81d23da6f49a99a075a85f0822ad296a06c59b7481807b11c",
+    "reference_sql_count": 4,
+    "counted_in_formal_denominator": false,
+    "canonicalization": "sha256(json.dumps(parsed_yaml_document, ensure_ascii=False, sort_keys=True, separators=(',',':')).encode('utf-8'))",
+    "oracle_canonicalization": "sha256 of canonical JSON list of {id,reference_sql,reference_expected,row_count,order_sensitive,numeric_tolerance} for cases with reference_sql"
+  },
+  "revision": 2,
+  "revision_locked_at": "2026-12-21",
+  "revision_reason": "round1 后复核：D03–D06 本质是「现行版本 / 单行 top-1」查询，原 must_not_truncate=true 与项目一 SQL 自带 LIMIT 1 时的 truncated 语义冲突（round1 的 D05/D06 返回 rows 与 gold 完全一致，仅因 truncated=true 被误判）。按预注册协议修订：仅将 D03–D06 的 must_not_truncate 改为 false；题面、reference_sql、金标、分母、模型/温度/max_attempts/limit/预算均不变。",
+  "supersedes": {
+    "revision": 1,
+    "lockSha256": "f51db55af1a9539c4a5d5cc2d8ea70dfbf5570cbd0bea22f144460007342bee9",
+    "casesRawSha256": "1f5ae5cd3cd49a43b2bd64a0effee4753e7deb44da21161226b9b3749e4d9d3d",
+    "casesCanonicalSha256": "1c2cb8ab0142568bc6212f3808cea314c595edbae4e66f6e5861f1345984b991",
+    "oracleSha256": "69263f0491f4e90c61c6f3009ab72bf2dc80359b2fb59e4bae911e69f5c65e97",
+    "note": "round1 正式轮（--repeats 1，single_run，deadline=60s）使用 revision 1 lock；原始产物保留于 eval/text2sql_round1_*。"
+  }
+}

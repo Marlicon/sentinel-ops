@@ -1,0 +1,108 @@
+# 维度层级标注层（L2 §3.2）
+# 三棵子树：customer / ticket / order。drill_hint 提供跨子树跳转先验；
+# irrelevant_dimensions 供维度相关性剪枝。annotated_by 标注层必填。
+version: 1
+annotated_by: sentinel-ops-annotation
+reviewed_by: null
+
+subtrees:
+  customer:
+    - node: region
+      level: 1
+      parent: null
+      children: [industry]
+      source_column: enterprise_customer.region
+      allowed_group_by: [region]
+      typical_drill_order: [region, industry, enterprise]
+      drill_hint: []
+      irrelevant_dimensions: []
+    - node: industry
+      level: 2
+      parent: region
+      children: [enterprise]
+      source_column: enterprise_customer.industry
+      allowed_group_by: [industry]
+      typical_drill_order: [industry, enterprise]
+      drill_hint: []
+      irrelevant_dimensions: []
+    - node: enterprise
+      level: 3
+      parent: industry
+      children: []
+      source_column: enterprise_customer.enterprise_name
+      allowed_group_by: [enterprise]
+      typical_drill_order: [enterprise]
+      drill_hint: []
+      irrelevant_dimensions: []
+  ticket:
+    - node: category
+      level: 1
+      parent: null
+      children: [priority]
+      source_column: service_ticket.category
+      allowed_group_by: [category]
+      typical_drill_order: [category, priority, assignee_id]
+      drill_hint:
+        - when: SERVICE_VOLUME_SPIKE
+          priority: 1
+          reason: IOT 类工单激增多由固件版本发布叠加新客户集中上线引起，需跳到订单侧核对活动与上线批次
+          next_group_by: category
+          next_subtree: order
+        - when: SLA_BREACH
+          priority: 1
+          reason: 高优先级工单超期多为客服在手工单分配失衡，需在工单侧按 assignee_id 展开
+          next_group_by: priority
+          next_subtree: ticket
+        - when: SATISFACTION_DROP
+          priority: 1
+          reason: 满意度下滑伴随重复报障，需核对工单解决质量与客户原话
+          next_group_by: category
+          next_subtree: ticket
+      irrelevant_dimensions: [enterprise]
+    - node: priority
+      level: 2
+      parent: category
+      children: [assignee_id]
+      source_column: service_ticket.priority
+      allowed_group_by: [priority, assignee_id]
+      typical_drill_order: [priority, assignee_id]
+      drill_hint: []
+      irrelevant_dimensions: [region]
+    - node: assignee_id
+      level: 3
+      parent: priority
+      children: []
+      source_column: service_ticket.assignee_id
+      allowed_group_by: [assignee_id]
+      typical_drill_order: [assignee_id]
+      drill_hint:
+        - when: SLA_BREACH
+          priority: 1
+          reason: 高优先级工单超期集中在少数客服时，按 assignee_id 展开可确认是人力分配失衡而非需求激增
+          next_group_by: assignee_id
+          next_subtree: ticket
+      irrelevant_dimensions: [region]
+  order:
+    - node: product
+      level: 1
+      parent: null
+      children: [campaign]
+      source_column: sales_order.product_id
+      allowed_group_by: [product]
+      typical_drill_order: [product, campaign]
+      drill_hint:
+        - when: ORDER_VOLUME_DROP
+          priority: 1
+          reason: 订单量回落常与活动到期未续接有关，需核对 campaign.end_at 与线索阶段
+          next_group_by: campaign
+          next_subtree: order
+      irrelevant_dimensions: [industry]
+    - node: campaign
+      level: 2
+      parent: product
+      children: []
+      source_column: sales_order.campaign_id
+      allowed_group_by: [campaign]
+      typical_drill_order: [campaign]
+      drill_hint: []
+      irrelevant_dimensions: [enterprise]

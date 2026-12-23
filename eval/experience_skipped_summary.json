@@ -1,0 +1,140 @@
+{
+  "status": "skipped",
+  "reason": "本次施工未执行完整 locked 60×2 真实模型对照：单 case 实测约 35–80 秒，整轮预计约 2 小时；审查后仍需先解决检索覆盖（top1 21/60、FW top3 0/4）、对照强度与单轮功效问题，并预注册后才跑；页面按未运行展示，不填数字。",
+  "generated_at": "2026-12-21T23:48:31",
+  "run_id": "62e6b37db8f4",
+  "dataset_version": "sentinelops_data_v2",
+  "split": "locked_test",
+  "protocol": {
+    "runner_sha256": "3b7fad88aee261126560d9d4e5f846adbfb30945fe3c98c83f6393a98ebc069e",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 1.0,
+    "max_tokens": 3000,
+    "max_iterations": 8,
+    "max_tool_calls": 16,
+    "token_budget": 120000,
+    "prompt_version": "diagnose-v2-contract-1",
+    "prompt_sha256": "75c0eee2dc6ae8ca9fe8971b72e8df20aa9af0f81a617e092066c4677e0a0937",
+    "tool_names": [
+      "search_experience",
+      "search_knowledge",
+      "list_dimensions",
+      "get_metric_definition",
+      "drill_dimension",
+      "query_metric",
+      "compare_period",
+      "fetch_evidence_doc",
+      "search_contract_clauses",
+      "calculate_contract_compensation",
+      "create_ticket_draft",
+      "get_ticket_status"
+    ],
+    "arm_difference": "仅 ToolContext.experience_disabled（无经验=True，有经验=False）",
+    "recovery_enabled": true
+  },
+  "locked_cases": {
+    "n": 60,
+    "ids_sha256": "830ed652715af4e758a83696e4d69f91ece8094b148f8fc87299e5c8364a4562",
+    "content_sha256": "34d0b0547b446849f0fdffdc9b47dc770a63b96b1df582478680ff96ca5b2694"
+  },
+  "active_cards": [
+    {
+      "card_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "version": 1,
+      "content_hash": "b2fdbdd086a7189ee6f07a9c90dc914f65438474e658b44bc7d1524f87a0771d"
+    },
+    {
+      "card_id": "BACKLOG_WAIT_PENALTY",
+      "mechanism_id": "BACKLOG_WAIT_PENALTY",
+      "version": 1,
+      "content_hash": "cb1a8a4150e2534daaa6809112ca155304c2562c9c07060daf725ef47b4e632f"
+    },
+    {
+      "card_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "version": 1,
+      "content_hash": "dcb1d6481179816cf5d54bf6124b4c62c485addb1034e8cb184f25ffc3f23f78"
+    },
+    {
+      "card_id": "CARE_CALLBACK_WAVE",
+      "mechanism_id": "CARE_CALLBACK_WAVE",
+      "version": 1,
+      "content_hash": "8cced6ca6e59e24bb6020b2bfcef9e1066fe3939e7e14b82780f8273d83ddcd0"
+    },
+    {
+      "card_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "version": 1,
+      "content_hash": "6940066f3393331976534817c33e2e88ed2c2c3f4e4f82e97552f5c30306fcae"
+    },
+    {
+      "card_id": "CONTRACT_EXPIRY_WAVE",
+      "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+      "version": 1,
+      "content_hash": "ce853c6333f53445c87846d10a2ed214aaea7febcd3e8754eb0b242490a93440"
+    },
+    {
+      "card_id": "CONTRACT_TERMINATION_WAVE",
+      "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+      "version": 1,
+      "content_hash": "058cd8e1c3ae44a454a3ade23db67c3f65b520e298317236a1fa2818443aeb14"
+    },
+    {
+      "card_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "version": 1,
+      "content_hash": "93d56de81379933625fe2d77e2448e664c43b598889bde25bdc393461ba4970d"
+    },
+    {
+      "card_id": "FW_RELEASE_REGRESSION",
+      "mechanism_id": "FW_RELEASE_REGRESSION",
+      "version": 1,
+      "content_hash": "fccb5b3f64cbd0632865cf3a2cf8744a0084c8ca74d9ac1df63fa2dede4a0a90"
+    },
+    {
+      "card_id": "LEAD_CHANNEL_DROUGHT",
+      "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+      "version": 1,
+      "content_hash": "d7558db4c19da402186ecc48f90f9d8b81a2f14cf8531fe95ea68180589172be"
+    },
+    {
+      "card_id": "NON_RENEWAL_AT_RISK",
+      "mechanism_id": "NON_RENEWAL_AT_RISK",
+      "version": 1,
+      "content_hash": "73a6eed45425f03a940cc6da765403ff3e0c28a4070de4eb7ef2221722945940"
+    },
+    {
+      "card_id": "ONBOARDING_WAVE",
+      "mechanism_id": "ONBOARDING_WAVE",
+      "version": 1,
+      "content_hash": "e1d0e964867f12cf7dea4070b95f957cdebe44c59c112890d079770c5b31e2fe"
+    },
+    {
+      "card_id": "PRIORITY_MIX_SHIFT",
+      "mechanism_id": "PRIORITY_MIX_SHIFT",
+      "version": 1,
+      "content_hash": "dcc1c2df75ebc24ba4a6c3254918269cd5365135998025a8fe92c42cddce33e8"
+    },
+    {
+      "card_id": "PROMO_TRAFFIC_SPILLOVER",
+      "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+      "version": 1,
+      "content_hash": "2dbe31538a83c0c42c63ed7b7e3f2ce0792901ed54be8b85170f7d7bf4be135f"
+    },
+    {
+      "card_id": "RESOLUTION_QUALITY_DECLINE",
+      "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+      "version": 1,
+      "content_hash": "de1814393a750a37ec83a5fa08a53471d0f0ad3e5e75bf2cae27ae9da19b46a1"
+    }
+  ],
+  "all_mechanisms_active": true,
+  "arms": {},
+  "failure_samples": {
+    "counts": {},
+    "samples": {}
+  },
+  "metrics_file": "experience_metrics.jsonl",
+  "report_file": "experience_report.md"
+}

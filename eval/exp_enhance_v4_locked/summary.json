@@ -1,0 +1,906 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-22T16:01:19",
+  "split": "locked_test",
+  "primary_endpoint": "traceable_primary_hit",
+  "secondary_endpoints": [
+    "primary_hit",
+    "witness_cov",
+    "evidence_refs_valid",
+    "action_strict",
+    "draft",
+    "avg_prompt_tokens",
+    "avg_completion_tokens",
+    "avg_latency_ms",
+    "invalid_rate"
+  ],
+  "protocol": {
+    "runner_sha256": "07b650316d0c83d8f60caac96e0ab454137ae1d70227228d7f5d0f1324f49704",
+    "playbook_sha256": "b5f19290671feefa8d45cc71bcad82a6f41d70cb7798321cfb6c0de840cc46e0",
+    "prompt_sha256": "eada8bc6fb8a99ad9c97a47897b89a5d917fb9c83eaba5d01c8650a9d740c208",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 0.2,
+    "max_tokens": 8000,
+    "split": "locked_test",
+    "arms": [
+      "cold_start",
+      "experience_cards",
+      "experience_verified",
+      "static_reference"
+    ],
+    "cards": [
+      {
+        "card_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "version": 1,
+        "content_hash": "b2fdbdd086a7189ee6f07a9c90dc914f65438474e658b44bc7d1524f87a0771d"
+      },
+      {
+        "card_id": "BACKLOG_WAIT_PENALTY",
+        "version": 1,
+        "content_hash": "cb1a8a4150e2534daaa6809112ca155304c2562c9c07060daf725ef47b4e632f"
+      },
+      {
+        "card_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "version": 1,
+        "content_hash": "dcb1d6481179816cf5d54bf6124b4c62c485addb1034e8cb184f25ffc3f23f78"
+      },
+      {
+        "card_id": "CARE_CALLBACK_WAVE",
+        "version": 1,
+        "content_hash": "8cced6ca6e59e24bb6020b2bfcef9e1066fe3939e7e14b82780f8273d83ddcd0"
+      },
+      {
+        "card_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "version": 1,
+        "content_hash": "6940066f3393331976534817c33e2e88ed2c2c3f4e4f82e97552f5c30306fcae"
+      },
+      {
+        "card_id": "CONTRACT_EXPIRY_WAVE",
+        "version": 1,
+        "content_hash": "ce853c6333f53445c87846d10a2ed214aaea7febcd3e8754eb0b242490a93440"
+      },
+      {
+        "card_id": "CONTRACT_TERMINATION_WAVE",
+        "version": 1,
+        "content_hash": "058cd8e1c3ae44a454a3ade23db67c3f65b520e298317236a1fa2818443aeb14"
+      },
+      {
+        "card_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "version": 1,
+        "content_hash": "93d56de81379933625fe2d77e2448e664c43b598889bde25bdc393461ba4970d"
+      },
+      {
+        "card_id": "FW_RELEASE_REGRESSION",
+        "version": 1,
+        "content_hash": "fccb5b3f64cbd0632865cf3a2cf8744a0084c8ca74d9ac1df63fa2dede4a0a90"
+      },
+      {
+        "card_id": "LEAD_CHANNEL_DROUGHT",
+        "version": 1,
+        "content_hash": "d7558db4c19da402186ecc48f90f9d8b81a2f14cf8531fe95ea68180589172be"
+      },
+      {
+        "card_id": "NON_RENEWAL_AT_RISK",
+        "version": 1,
+        "content_hash": "73a6eed45425f03a940cc6da765403ff3e0c28a4070de4eb7ef2221722945940"
+      },
+      {
+        "card_id": "ONBOARDING_WAVE",
+        "version": 1,
+        "content_hash": "e1d0e964867f12cf7dea4070b95f957cdebe44c59c112890d079770c5b31e2fe"
+      },
+      {
+        "card_id": "PRIORITY_MIX_SHIFT",
+        "version": 1,
+        "content_hash": "dcc1c2df75ebc24ba4a6c3254918269cd5365135998025a8fe92c42cddce33e8"
+      },
+      {
+        "card_id": "PROMO_TRAFFIC_SPILLOVER",
+        "version": 1,
+        "content_hash": "2dbe31538a83c0c42c63ed7b7e3f2ce0792901ed54be8b85170f7d7bf4be135f"
+      },
+      {
+        "card_id": "RESOLUTION_QUALITY_DECLINE",
+        "version": 1,
+        "content_hash": "de1814393a750a37ec83a5fa08a53471d0f0ad3e5e75bf2cae27ae9da19b46a1"
+      }
+    ],
+    "playbook_version": "experience-playbook-v1",
+    "source_events_n": 120,
+    "evidence_catalog_rows": 3935,
+    "primary_endpoint": "traceable_primary_hit",
+    "note": "受控单轮、候选证据包给定；非线上流量实验；非原 60×2 工具循环。",
+    "max_workers": 6,
+    "formal_full_run": true
+  },
+  "arms": {
+    "cold_start": {
+      "n": 60,
+      "draft_n": 60,
+      "draft_rate": 1.0,
+      "draft_cp95": [
+        0.9404,
+        1.0
+      ],
+      "primary_hit_n": 51,
+      "primary_hit_rate": 0.85,
+      "primary_hit_cp95": [
+        0.7343,
+        0.929
+      ],
+      "witness_cov_n": 35,
+      "witness_cov_rate": 0.5833,
+      "witness_cov_cp95": [
+        0.4488,
+        0.7093
+      ],
+      "evidence_refs_valid_n": 58,
+      "evidence_refs_valid_rate": 0.9667,
+      "evidence_refs_valid_cp95": [
+        0.8847,
+        0.9959
+      ],
+      "traceable_primary_hit_n": 35,
+      "traceable_primary_hit_rate": 0.5833,
+      "traceable_primary_hit_cp95": [
+        0.4488,
+        0.7093
+      ],
+      "action_strict_n": 51,
+      "action_strict_rate": 0.85,
+      "action_strict_cp95": [
+        0.7343,
+        0.929
+      ],
+      "disposition_counts": {
+        "ATTRIBUTE": 60
+      },
+      "invalid_n": 0,
+      "error_n": 0,
+      "avg_prompt_tokens": 2494.5,
+      "avg_completion_tokens": 1027.4,
+      "avg_latency_ms": 9498.5,
+      "avg_candidate_count": 16.1
+    },
+    "experience_cards": {
+      "n": 60,
+      "draft_n": 60,
+      "draft_rate": 1.0,
+      "draft_cp95": [
+        0.9404,
+        1.0
+      ],
+      "primary_hit_n": 50,
+      "primary_hit_rate": 0.8333,
+      "primary_hit_cp95": [
+        0.7148,
+        0.9171
+      ],
+      "witness_cov_n": 44,
+      "witness_cov_rate": 0.7333,
+      "witness_cov_cp95": [
+        0.6034,
+        0.8393
+      ],
+      "evidence_refs_valid_n": 57,
+      "evidence_refs_valid_rate": 0.95,
+      "evidence_refs_valid_cp95": [
+        0.8608,
+        0.9896
+      ],
+      "traceable_primary_hit_n": 44,
+      "traceable_primary_hit_rate": 0.7333,
+      "traceable_primary_hit_cp95": [
+        0.6034,
+        0.8393
+      ],
+      "action_strict_n": 50,
+      "action_strict_rate": 0.8333,
+      "action_strict_cp95": [
+        0.7148,
+        0.9171
+      ],
+      "disposition_counts": {
+        "ATTRIBUTE": 60
+      },
+      "invalid_n": 0,
+      "error_n": 0,
+      "avg_prompt_tokens": 5462.8,
+      "avg_completion_tokens": 1628.3,
+      "avg_latency_ms": 13512.9,
+      "avg_candidate_count": 16.1
+    },
+    "experience_verified": {
+      "n": 60,
+      "draft_n": 60,
+      "draft_rate": 1.0,
+      "draft_cp95": [
+        0.9404,
+        1.0
+      ],
+      "primary_hit_n": 49,
+      "primary_hit_rate": 0.8167,
+      "primary_hit_cp95": [
+        0.6956,
+        0.9048
+      ],
+      "witness_cov_n": 47,
+      "witness_cov_rate": 0.7833,
+      "witness_cov_cp95": [
+        0.658,
+        0.8793
+      ],
+      "evidence_refs_valid_n": 54,
+      "evidence_refs_valid_rate": 0.9,
+      "evidence_refs_valid_cp95": [
+        0.7949,
+        0.9624
+      ],
+      "traceable_primary_hit_n": 47,
+      "traceable_primary_hit_rate": 0.7833,
+      "traceable_primary_hit_cp95": [
+        0.658,
+        0.8793
+      ],
+      "action_strict_n": 49,
+      "action_strict_rate": 0.8167,
+      "action_strict_cp95": [
+        0.6956,
+        0.9048
+      ],
+      "disposition_counts": {
+        "ATTRIBUTE": 60
+      },
+      "invalid_n": 0,
+      "error_n": 6,
+      "avg_prompt_tokens": 5043.2,
+      "avg_completion_tokens": 2858.1,
+      "avg_latency_ms": 22254.6,
+      "avg_candidate_count": 16.1
+    },
+    "static_reference": {
+      "n": 60,
+      "draft_n": 60,
+      "draft_rate": 1.0,
+      "draft_cp95": [
+        0.9404,
+        1.0
+      ],
+      "primary_hit_n": 50,
+      "primary_hit_rate": 0.8333,
+      "primary_hit_cp95": [
+        0.7148,
+        0.9171
+      ],
+      "witness_cov_n": 39,
+      "witness_cov_rate": 0.65,
+      "witness_cov_cp95": [
+        0.516,
+        0.7687
+      ],
+      "evidence_refs_valid_n": 52,
+      "evidence_refs_valid_rate": 0.8667,
+      "evidence_refs_valid_cp95": [
+        0.7541,
+        0.9406
+      ],
+      "traceable_primary_hit_n": 39,
+      "traceable_primary_hit_rate": 0.65,
+      "traceable_primary_hit_cp95": [
+        0.516,
+        0.7687
+      ],
+      "action_strict_n": 50,
+      "action_strict_rate": 0.8333,
+      "action_strict_cp95": [
+        0.7148,
+        0.9171
+      ],
+      "disposition_counts": {
+        "ATTRIBUTE": 60
+      },
+      "invalid_n": 0,
+      "error_n": 0,
+      "avg_prompt_tokens": 2930.9,
+      "avg_completion_tokens": 1402.7,
+      "avg_latency_ms": 12075.9,
+      "avg_candidate_count": 16.1
+    }
+  },
+  "pairwise": {
+    "experience_cards_vs_cold_start": {
+      "traceable_primary_hit": {
+        "gains": 16,
+        "losses": 7,
+        "discordant": 23,
+        "p_two_sided": 0.0931,
+        "diff": 0.15,
+        "only_second": 16,
+        "only_first": 7
+      },
+      "primary_hit": {
+        "gains": 3,
+        "losses": 4,
+        "discordant": 7,
+        "p_two_sided": 1.0,
+        "diff": -0.0167,
+        "only_second": 3,
+        "only_first": 4
+      },
+      "witness_cov": {
+        "gains": 16,
+        "losses": 7,
+        "discordant": 23,
+        "p_two_sided": 0.0931,
+        "diff": 0.15,
+        "only_second": 16,
+        "only_first": 7
+      },
+      "evidence_refs_valid": {
+        "gains": 2,
+        "losses": 3,
+        "discordant": 5,
+        "p_two_sided": 1.0,
+        "diff": -0.0167,
+        "only_second": 2,
+        "only_first": 3
+      },
+      "action_strict": {
+        "gains": 3,
+        "losses": 4,
+        "discordant": 7,
+        "p_two_sided": 1.0,
+        "diff": -0.0167,
+        "only_second": 3,
+        "only_first": 4
+      }
+    },
+    "experience_verified_vs_cold_start": {
+      "traceable_primary_hit": {
+        "gains": 19,
+        "losses": 7,
+        "discordant": 26,
+        "p_two_sided": 0.029,
+        "diff": 0.2,
+        "only_second": 19,
+        "only_first": 7
+      },
+      "primary_hit": {
+        "gains": 3,
+        "losses": 5,
+        "discordant": 8,
+        "p_two_sided": 0.7266,
+        "diff": -0.0333,
+        "only_second": 3,
+        "only_first": 5
+      },
+      "witness_cov": {
+        "gains": 19,
+        "losses": 7,
+        "discordant": 26,
+        "p_two_sided": 0.029,
+        "diff": 0.2,
+        "only_second": 19,
+        "only_first": 7
+      },
+      "evidence_refs_valid": {
+        "gains": 2,
+        "losses": 6,
+        "discordant": 8,
+        "p_two_sided": 0.2891,
+        "diff": -0.0667,
+        "only_second": 2,
+        "only_first": 6
+      },
+      "action_strict": {
+        "gains": 3,
+        "losses": 5,
+        "discordant": 8,
+        "p_two_sided": 0.7266,
+        "diff": -0.0333,
+        "only_second": 3,
+        "only_first": 5
+      }
+    },
+    "static_reference_vs_cold_start": {
+      "traceable_primary_hit": {
+        "gains": 15,
+        "losses": 11,
+        "discordant": 26,
+        "p_two_sided": 0.5572,
+        "diff": 0.0667,
+        "only_second": 15,
+        "only_first": 11
+      },
+      "primary_hit": {
+        "gains": 5,
+        "losses": 6,
+        "discordant": 11,
+        "p_two_sided": 1.0,
+        "diff": -0.0167,
+        "only_second": 5,
+        "only_first": 6
+      },
+      "witness_cov": {
+        "gains": 15,
+        "losses": 11,
+        "discordant": 26,
+        "p_two_sided": 0.5572,
+        "diff": 0.0667,
+        "only_second": 15,
+        "only_first": 11
+      },
+      "evidence_refs_valid": {
+        "gains": 2,
+        "losses": 8,
+        "discordant": 10,
+        "p_two_sided": 0.1094,
+        "diff": -0.1,
+        "only_second": 2,
+        "only_first": 8
+      },
+      "action_strict": {
+        "gains": 5,
+        "losses": 6,
+        "discordant": 11,
+        "p_two_sided": 1.0,
+        "diff": -0.0167,
+        "only_second": 5,
+        "only_first": 6
+      }
+    }
+  },
+  "failure_cases": [
+    {
+      "case_id": "CASE-211",
+      "expected": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "LEAD_CHANNEL_DROUGHT",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-213",
+      "expected": "CONTRACT_TERMINATION_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_EXPIRY_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_TERMINATION_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 0,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-218",
+      "expected": "NON_RENEWAL_AT_RISK",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_TERMINATION_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "NON_RENEWAL_AT_RISK",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-223",
+      "expected": "RESOLUTION_QUALITY_DECLINE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-227",
+      "expected": "PRIORITY_MIX_SHIFT",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "PRIORITY_MIX_SHIFT",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "PRIORITY_MIX_SHIFT",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 0,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-244",
+      "expected": "ONBOARDING_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ONBOARDING_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ONBOARDING_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-251",
+      "expected": "FW_RELEASE_REGRESSION",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "FW_RELEASE_REGRESSION",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "FW_RELEASE_REGRESSION",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-263",
+      "expected": "NON_RENEWAL_AT_RISK",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_EXPIRY_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_EXPIRY_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-265",
+      "expected": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-266",
+      "expected": "CARE_CALLBACK_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CARE_CALLBACK_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CARE_CALLBACK_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-282",
+      "expected": "EXPECTATION_GAP_AFTER_CHANGE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-291",
+      "expected": "NON_RENEWAL_AT_RISK",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "NON_RENEWAL_AT_RISK",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "NON_RENEWAL_AT_RISK",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-309",
+      "expected": "ONBOARDING_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ONBOARDING_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "ONBOARDING_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-314",
+      "expected": "CATEGORY_PROCESS_BOTTLENECK",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CATEGORY_PROCESS_BOTTLENECK",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "PRIORITY_MIX_SHIFT",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-316",
+      "expected": "BACKLOG_WAIT_PENALTY",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "BACKLOG_WAIT_PENALTY",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-323",
+      "expected": "CARE_CALLBACK_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CARE_CALLBACK_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 0,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CARE_CALLBACK_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-343",
+      "expected": "CONTRACT_TERMINATION_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_TERMINATION_WAVE",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "NON_RENEWAL_AT_RISK",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-350",
+      "expected": "CONTRACT_TERMINATION_WAVE",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_EXPIRY_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CONTRACT_EXPIRY_WAVE",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-353",
+      "expected": "LEAD_CHANNEL_DROUGHT",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "primary_hit": 0,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "LEAD_CHANNEL_DROUGHT",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    },
+    {
+      "case_id": "CASE-361",
+      "expected": "LEAD_CHANNEL_DROUGHT",
+      "cold": {
+        "disposition": "ATTRIBUTE",
+        "pred": "LEAD_CHANNEL_DROUGHT",
+        "primary_hit": 1,
+        "witness_cov": 0,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 0,
+        "error": ""
+      },
+      "cards": {
+        "disposition": "ATTRIBUTE",
+        "pred": "LEAD_CHANNEL_DROUGHT",
+        "primary_hit": 1,
+        "witness_cov": 1,
+        "evidence_refs_valid": 1,
+        "traceable_primary_hit": 1,
+        "error": ""
+      }
+    }
+  ],
+  "run_id": "exp-enhance-20261222-155117-54a6d1",
+  "duration_seconds": 602.7,
+  "formal_full_run": true,
+  "n_cases": 60,
+  "output_dir": "eval\\exp_enhance_v4_locked",
+  "arms_order": [
+    "cold_start",
+    "experience_cards",
+    "experience_verified",
+    "static_reference"
+  ]
+}

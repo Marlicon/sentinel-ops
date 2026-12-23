@@ -1,0 +1,992 @@
+name: sentinel-ops-attribution-benchmark
+version: '1.0'
+generated_at: '2026-12-21T10:28:41'
+source:
+  anomalies: data/baseline_v1/anomaly_events.jsonl
+  splits: corpus/generated/splits.yaml
+  generator: scripts/build_data_baseline_v1.py
+strategy: leave-one-root-cause-out
+scale:
+  cases: 50
+  families: 5
+  variants_per_family: 10
+  splits_per_case: 2
+  modes:
+  - no_rag
+  - tech_rag
+  - biz_rag
+  total_records: 300
+families:
+- CAMPAIGN_EXPIRY
+- CONTRACT_RISK
+- FIRMWARE_ONBOARDING
+- SATISFACTION_DROP
+- SLA_BREACH
+variant_axes:
+- companion_noise
+- dimension_mask
+- precedent_availability
+- propagation_depth
+- window_overlap
+difficulty_tiers:
+  medium: 17
+  easy: 17
+  hard: 16
+ground_truth_fields:
+- root_cause_family
+- root_cause_label
+- root_cause_text
+- expected_drill_path
+- expected_owner
+- expected_sop
+- expected_evidence_refs
+- cross_subtree_jump
+- variant_axis
+- variant_value
+- difficulty_tier
+metrics:
+- accuracy@1
+- owner_hit
+- sop_hit
+- jump_hit
+- cross_subtree_hit
+- evidence_coverage
+- avg_jump_steps
+groups:
+  CAMPAIGN_EXPIRY:
+    holdout:
+    - CASE-110
+    - CASE-112
+    - CASE-118
+    - CASE-122
+    - CASE-134
+    - CASE-137
+    - CASE-138
+    - CASE-144
+    - CASE-148
+    - CASE-149
+    train:
+    - CASE-101
+    - CASE-102
+    - CASE-103
+    - CASE-104
+    - CASE-105
+    - CASE-106
+    - CASE-107
+    - CASE-108
+    - CASE-109
+    - CASE-111
+    - CASE-113
+    - CASE-114
+    - CASE-115
+    - CASE-116
+    - CASE-117
+    - CASE-119
+    - CASE-120
+    - CASE-121
+    - CASE-123
+    - CASE-124
+    - CASE-125
+    - CASE-126
+    - CASE-127
+    - CASE-128
+    - CASE-129
+    - CASE-130
+    - CASE-131
+    - CASE-132
+    - CASE-133
+    - CASE-135
+    - CASE-136
+    - CASE-139
+    - CASE-140
+    - CASE-141
+    - CASE-142
+    - CASE-143
+    - CASE-145
+    - CASE-146
+    - CASE-147
+    - CASE-150
+  CONTRACT_RISK:
+    holdout:
+    - CASE-101
+    - CASE-103
+    - CASE-107
+    - CASE-116
+    - CASE-119
+    - CASE-120
+    - CASE-129
+    - CASE-131
+    - CASE-145
+    - CASE-146
+    train:
+    - CASE-102
+    - CASE-104
+    - CASE-105
+    - CASE-106
+    - CASE-108
+    - CASE-109
+    - CASE-110
+    - CASE-111
+    - CASE-112
+    - CASE-113
+    - CASE-114
+    - CASE-115
+    - CASE-117
+    - CASE-118
+    - CASE-121
+    - CASE-122
+    - CASE-123
+    - CASE-124
+    - CASE-125
+    - CASE-126
+    - CASE-127
+    - CASE-128
+    - CASE-130
+    - CASE-132
+    - CASE-133
+    - CASE-134
+    - CASE-135
+    - CASE-136
+    - CASE-137
+    - CASE-138
+    - CASE-139
+    - CASE-140
+    - CASE-141
+    - CASE-142
+    - CASE-143
+    - CASE-144
+    - CASE-147
+    - CASE-148
+    - CASE-149
+    - CASE-150
+  FIRMWARE_ONBOARDING:
+    holdout:
+    - CASE-114
+    - CASE-115
+    - CASE-121
+    - CASE-128
+    - CASE-132
+    - CASE-133
+    - CASE-135
+    - CASE-142
+    - CASE-143
+    - CASE-150
+    train:
+    - CASE-101
+    - CASE-102
+    - CASE-103
+    - CASE-104
+    - CASE-105
+    - CASE-106
+    - CASE-107
+    - CASE-108
+    - CASE-109
+    - CASE-110
+    - CASE-111
+    - CASE-112
+    - CASE-113
+    - CASE-116
+    - CASE-117
+    - CASE-118
+    - CASE-119
+    - CASE-120
+    - CASE-122
+    - CASE-123
+    - CASE-124
+    - CASE-125
+    - CASE-126
+    - CASE-127
+    - CASE-129
+    - CASE-130
+    - CASE-131
+    - CASE-134
+    - CASE-136
+    - CASE-137
+    - CASE-138
+    - CASE-139
+    - CASE-140
+    - CASE-141
+    - CASE-144
+    - CASE-145
+    - CASE-146
+    - CASE-147
+    - CASE-148
+    - CASE-149
+  SATISFACTION_DROP:
+    holdout:
+    - CASE-104
+    - CASE-106
+    - CASE-108
+    - CASE-111
+    - CASE-124
+    - CASE-126
+    - CASE-127
+    - CASE-140
+    - CASE-141
+    - CASE-147
+    train:
+    - CASE-101
+    - CASE-102
+    - CASE-103
+    - CASE-105
+    - CASE-107
+    - CASE-109
+    - CASE-110
+    - CASE-112
+    - CASE-113
+    - CASE-114
+    - CASE-115
+    - CASE-116
+    - CASE-117
+    - CASE-118
+    - CASE-119
+    - CASE-120
+    - CASE-121
+    - CASE-122
+    - CASE-123
+    - CASE-125
+    - CASE-128
+    - CASE-129
+    - CASE-130
+    - CASE-131
+    - CASE-132
+    - CASE-133
+    - CASE-134
+    - CASE-135
+    - CASE-136
+    - CASE-137
+    - CASE-138
+    - CASE-139
+    - CASE-142
+    - CASE-143
+    - CASE-144
+    - CASE-145
+    - CASE-146
+    - CASE-148
+    - CASE-149
+    - CASE-150
+  SLA_BREACH:
+    holdout:
+    - CASE-102
+    - CASE-105
+    - CASE-109
+    - CASE-113
+    - CASE-117
+    - CASE-123
+    - CASE-125
+    - CASE-130
+    - CASE-136
+    - CASE-139
+    train:
+    - CASE-101
+    - CASE-103
+    - CASE-104
+    - CASE-106
+    - CASE-107
+    - CASE-108
+    - CASE-110
+    - CASE-111
+    - CASE-112
+    - CASE-114
+    - CASE-115
+    - CASE-116
+    - CASE-118
+    - CASE-119
+    - CASE-120
+    - CASE-121
+    - CASE-122
+    - CASE-124
+    - CASE-126
+    - CASE-127
+    - CASE-128
+    - CASE-129
+    - CASE-131
+    - CASE-132
+    - CASE-133
+    - CASE-134
+    - CASE-135
+    - CASE-137
+    - CASE-138
+    - CASE-140
+    - CASE-141
+    - CASE-142
+    - CASE-143
+    - CASE-144
+    - CASE-145
+    - CASE-146
+    - CASE-147
+    - CASE-148
+    - CASE-149
+    - CASE-150
+cases:
+- case_id: CASE-121
+  symptom_text: 西南 / IOT 工单创建量在 2026-03-31~2026-04-04 共 5 张，约为前一个等长窗口的 5.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 西南
+    category: IOT
+  window:
+  - '2026-03-31 00:00:00'
+  - '2026-04-04 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:compound_scope
+  difficulty_tier: medium
+- case_id: CASE-135
+  symptom_text: 东北 / CLOUD 工单创建量在 2026-02-27~2026-03-03 共 5 张，约为前一个等长窗口的 5.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 东北
+    category: CLOUD
+  window:
+  - '2026-02-27 00:00:00'
+  - '2026-03-03 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:compound_scope
+  difficulty_tier: easy
+- case_id: CASE-150
+  symptom_text: 华北 / CLOUD 工单创建量在 2026-08-25~2026-08-29 共 3 张，约为前一个等长窗口的 3.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华北
+    category: CLOUD
+  window:
+  - '2026-08-25 00:00:00'
+  - '2026-08-29 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-115
+  symptom_text: 华北 / ACCOUNT 工单创建量在 2025-08-17~2025-08-21 共 3 张，约为前一个等长窗口的 3.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华北
+    category: ACCOUNT
+  window:
+  - '2025-08-17 00:00:00'
+  - '2025-08-21 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:compound_scope
+  difficulty_tier: medium
+- case_id: CASE-143
+  symptom_text: 华北 / NORMAL 工单创建量在 2026-03-16~2026-03-20 共 3 张，约为前一个等长窗口的 3.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华北
+    priority: NORMAL
+  window:
+  - '2026-03-16 00:00:00'
+  - '2026-03-20 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:compound_scope
+  difficulty_tier: easy
+- case_id: CASE-128
+  symptom_text: 西南 / HIGH 工单创建量在 2025-12-20~2025-12-24 共 3 张，约为前一个等长窗口的 3.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 西南
+    priority: HIGH
+  window:
+  - '2025-12-20 00:00:00'
+  - '2025-12-24 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-114
+  symptom_text: 西南 / NORMAL 工单创建量在 2025-10-02~2025-10-06 共 3 张，约为前一个等长窗口的 3.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 西南
+    priority: NORMAL
+  window:
+  - '2025-10-02 00:00:00'
+  - '2025-10-06 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:compound_scope
+  difficulty_tier: medium
+- case_id: CASE-142
+  symptom_text: 华南 / URGENT 工单创建量在 2025-10-09~2025-10-13 共 5 张，约为前一个等长窗口的 5.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华南
+    priority: URGENT
+  window:
+  - '2025-10-09 00:00:00'
+  - '2025-10-13 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:compound_scope
+  difficulty_tier: easy
+- case_id: CASE-132
+  symptom_text: 华中 / LOW 工单创建量在 2026-01-02~2026-01-06 共 5 张，约为前一个等长窗口的 5.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华中
+    priority: LOW
+  window:
+  - '2026-01-02 00:00:00'
+  - '2026-01-06 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-133
+  symptom_text: 华南 / LOW 工单创建量在 2026-02-26~2026-03-04 共 4 张，约为前一个等长窗口的 4.0 倍。
+  metric_id: ticket_count
+  scope:
+    region: 华南
+    priority: LOW
+  window:
+  - '2026-02-26 00:00:00'
+  - '2026-03-04 23:59:59'
+  leakage_group: FIRMWARE_ONBOARDING
+  family: FIRMWARE_ONBOARDING
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:compound_scope
+  difficulty_tier: medium
+- case_id: CASE-102
+  symptom_text: 东北 SLA 超期率在 2025-12-28~2026-01-24 升至 43.75%，基线窗口 5.26%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 东北
+  window:
+  - '2025-12-28 00:00:00'
+  - '2026-01-24 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: easy
+- case_id: CASE-130
+  symptom_text: ACCOUNT SLA 超期率在 2025-10-31~2025-11-27 升至 33.33%，基线窗口 6.25%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    category: ACCOUNT
+  window:
+  - '2025-10-31 00:00:00'
+  - '2025-11-27 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: hard
+- case_id: CASE-117
+  symptom_text: 华中 SLA 超期率在 2026-01-28~2026-02-24 升至 40.00%，基线窗口 4.55%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 华中
+  window:
+  - '2026-01-28 00:00:00'
+  - '2026-02-24 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: medium
+- case_id: CASE-139
+  symptom_text: 东北 SLA 超期率在 2026-08-23~2026-09-12 升至 40.00%，基线窗口 11.11%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 东北
+  window:
+  - '2026-08-23 00:00:00'
+  - '2026-09-12 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: easy
+- case_id: CASE-109
+  symptom_text: 西南 SLA 超期率在 2026-02-11~2026-03-10 升至 31.25%，基线窗口 7.14%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 西南
+  window:
+  - '2026-02-11 00:00:00'
+  - '2026-03-10 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: hard
+- case_id: CASE-125
+  symptom_text: 西南 SLA 超期率在 2025-10-02~2025-10-29 升至 25.00%，基线窗口 5.56%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 西南
+  window:
+  - '2025-10-02 00:00:00'
+  - '2025-10-29 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: medium
+- case_id: CASE-105
+  symptom_text: ACCOUNT SLA 超期率在 2026-08-20~2026-09-16 升至 29.17%，基线窗口 4.55%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    category: ACCOUNT
+  window:
+  - '2026-08-20 00:00:00'
+  - '2026-09-16 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: easy
+- case_id: CASE-136
+  symptom_text: 华南 SLA 超期率在 2026-08-22~2026-09-04 升至 37.50%，基线窗口 11.11%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 华南
+  window:
+  - '2026-08-22 00:00:00'
+  - '2026-09-04 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: hard
+- case_id: CASE-113
+  symptom_text: 华南 SLA 超期率在 2026-01-23~2026-02-19 升至 23.08%，基线窗口 6.25%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    region: 华南
+  window:
+  - '2026-01-23 00:00:00'
+  - '2026-02-19 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: medium
+- case_id: CASE-123
+  symptom_text: NETWORK SLA 超期率在 2026-09-05~2026-09-25 升至 44.44%，基线窗口 5.26%。
+  metric_id: ticket_sla_breach_rate
+  scope:
+    category: NETWORK
+  window:
+  - '2026-09-05 00:00:00'
+  - '2026-09-25 23:59:59'
+  leakage_group: SLA_BREACH
+  family: SLA_BREACH
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: easy
+- case_id: CASE-106
+  symptom_text: 西南 工单满意度均分在 2026-05-18~2026-07-01 降至 2.69，基线窗口 3.83。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 西南
+  window:
+  - '2026-05-18 00:00:00'
+  - '2026-07-01 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: hard
+- case_id: CASE-126
+  symptom_text: 东北 工单满意度均分在 2025-11-10~2025-12-24 降至 2.54，基线窗口 3.30。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 东北
+  window:
+  - '2025-11-10 00:00:00'
+  - '2025-12-24 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: medium
+- case_id: CASE-140
+  symptom_text: 华中 工单满意度均分在 2026-07-25~2026-09-07 降至 2.94，基线窗口 4.18。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 华中
+  window:
+  - '2026-07-25 00:00:00'
+  - '2026-09-07 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: easy
+- case_id: CASE-111
+  symptom_text: 西南 工单满意度均分在 2026-02-19~2026-04-04 降至 3.22，基线窗口 3.86。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 西南
+  window:
+  - '2026-02-19 00:00:00'
+  - '2026-04-04 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: hard
+- case_id: CASE-124
+  symptom_text: 东北 工单满意度均分在 2025-09-12~2025-10-11 降至 2.75，基线窗口 4.00。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 东北
+  window:
+  - '2025-09-12 00:00:00'
+  - '2025-10-11 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: medium
+- case_id: CASE-104
+  symptom_text: 华东 工单满意度均分在 2025-10-22~2025-11-20 降至 2.56，基线窗口 3.12。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 华东
+  window:
+  - '2025-10-22 00:00:00'
+  - '2025-11-20 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: easy
+- case_id: CASE-141
+  symptom_text: 华东 工单满意度均分在 2026-06-15~2026-08-13 降至 3.25，基线窗口 3.59。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 华东
+  window:
+  - '2026-06-15 00:00:00'
+  - '2026-08-13 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: hard
+- case_id: CASE-127
+  symptom_text: NETWORK 工单满意度均分在 2026-05-14~2026-06-12 降至 2.31，基线窗口 4.20。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    category: NETWORK
+  window:
+  - '2026-05-14 00:00:00'
+  - '2026-06-12 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: medium
+- case_id: CASE-147
+  symptom_text: IOT 工单满意度均分在 2025-09-26~2025-10-25 降至 2.67，基线窗口 3.90。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    category: IOT
+  window:
+  - '2025-09-26 00:00:00'
+  - '2025-10-25 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: easy
+- case_id: CASE-108
+  symptom_text: 华北 工单满意度均分在 2026-08-03~2026-09-16 降至 2.85，基线窗口 3.60。
+  metric_id: ticket_satisfaction_avg
+  scope:
+    region: 华北
+  window:
+  - '2026-08-03 00:00:00'
+  - '2026-09-16 23:59:59'
+  leakage_group: SATISFACTION_DROP
+  family: SATISFACTION_DROP
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: hard
+- case_id: CASE-138
+  symptom_text: 华中 订单量在 2026-07-21~2026-08-03 较基线下降 92%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    region: 华中
+  window:
+  - '2026-07-21 00:00:00'
+  - '2026-08-03 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: medium
+- case_id: CASE-144
+  symptom_text: 华中 订单量在 2026-04-10~2026-04-30 较基线下降 94%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    region: 华中
+  window:
+  - '2026-04-10 00:00:00'
+  - '2026-04-30 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: easy
+- case_id: CASE-148
+  symptom_text: 华北 订单量在 2025-09-04~2025-09-17 较基线下降 75%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    region: 华北
+  window:
+  - '2025-09-04 00:00:00'
+  - '2025-09-17 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: hard
+- case_id: CASE-110
+  symptom_text: IOT-BASE 订单量在 2025-08-19~2025-09-15 较基线下降 77%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    product: IOT-BASE
+  window:
+  - '2025-08-19 00:00:00'
+  - '2025-09-15 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: medium
+- case_id: CASE-149
+  symptom_text: IOT-PRO 订单量在 2025-10-14~2025-11-03 较基线下降 88%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    product: IOT-PRO
+  window:
+  - '2025-10-14 00:00:00'
+  - '2025-11-03 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: easy
+- case_id: CASE-137
+  symptom_text: 医疗 订单量在 2026-08-06~2026-08-19 较基线下降 83%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    industry: 医疗
+  window:
+  - '2026-08-06 00:00:00'
+  - '2026-08-19 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: hard
+- case_id: CASE-118
+  symptom_text: 华东 订单量在 2025-08-28~2025-09-17 较基线下降 77%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    region: 华东
+  window:
+  - '2025-08-28 00:00:00'
+  - '2025-09-17 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:single_scope
+  difficulty_tier: medium
+- case_id: CASE-134
+  symptom_text: 华东 订单量在 2026-05-14~2026-05-27 较基线下降 75%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    region: 华东
+  window:
+  - '2026-05-14 00:00:00'
+  - '2026-05-27 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: easy
+- case_id: CASE-112
+  symptom_text: 政务 订单量在 2026-01-31~2026-02-20 较基线下降 88%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    industry: 政务
+  window:
+  - '2026-01-31 00:00:00'
+  - '2026-02-20 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: hard
+- case_id: CASE-122
+  symptom_text: 医疗 订单量在 2026-02-22~2026-03-07 较基线下降 75%，需排查活动到期与续接情况。
+  metric_id: sales_order_count
+  scope:
+    industry: 医疗
+  window:
+  - '2026-02-22 00:00:00'
+  - '2026-03-07 23:59:59'
+  leakage_group: CAMPAIGN_EXPIRY
+  family: CAMPAIGN_EXPIRY
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: medium
+- case_id: CASE-119
+  symptom_text: 制造 未来 30 天内到期合同金额在 2026-01-14~2026-02-03 抬升至基线 651.9 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    industry: 制造
+  window:
+  - '2026-01-14 00:00:00'
+  - '2026-02-03 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:single_scope
+  difficulty_tier: easy
+- case_id: CASE-131
+  symptom_text: 东北 / 政务 未来 30 天内到期合同金额在 2026-06-04~2026-06-24 抬升至基线 55.7 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 东北
+    industry: 政务
+  window:
+  - '2026-06-04 00:00:00'
+  - '2026-06-24 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-116
+  symptom_text: 华东 未来 30 天内到期合同金额在 2026-06-03~2026-06-23 抬升至基线 10.1 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 华东
+  window:
+  - '2026-06-03 00:00:00'
+  - '2026-06-23 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:single_scope
+  difficulty_tier: medium
+- case_id: CASE-145
+  symptom_text: 东北 / 制造 未来 30 天内到期合同金额在 2026-02-12~2026-03-04 抬升至基线 8.4 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 东北
+    industry: 制造
+  window:
+  - '2026-02-12 00:00:00'
+  - '2026-03-04 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:compound_scope
+  difficulty_tier: easy
+- case_id: CASE-107
+  symptom_text: 华北 / 物流 未来 30 天内到期合同金额在 2026-07-07~2026-07-27 抬升至基线 4.3 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 华北
+    industry: 物流
+  window:
+  - '2026-07-07 00:00:00'
+  - '2026-07-27 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-101
+  symptom_text: 东北 / 物流 未来 30 天内到期合同金额在 2026-07-22~2026-08-04 抬升至基线 2.9 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 东北
+    industry: 物流
+  window:
+  - '2026-07-22 00:00:00'
+  - '2026-08-04 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: dimension_mask
+  variant_value: V1:dimension_mask:compound_scope
+  difficulty_tier: medium
+- case_id: CASE-129
+  symptom_text: 西南 / 教育 未来 30 天内到期合同金额在 2026-07-07~2026-07-27 抬升至基线 2.8 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 西南
+    industry: 教育
+  window:
+  - '2026-07-07 00:00:00'
+  - '2026-07-27 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: companion_noise
+  variant_value: V1:companion_noise:compound_scope
+  difficulty_tier: easy
+- case_id: CASE-103
+  symptom_text: 华南 / 物流 未来 30 天内到期合同金额在 2026-08-04~2026-08-24 抬升至基线 2.1 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 华南
+    industry: 物流
+  window:
+  - '2026-08-04 00:00:00'
+  - '2026-08-24 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: propagation_depth
+  variant_value: V1:propagation_depth:compound_scope
+  difficulty_tier: hard
+- case_id: CASE-146
+  symptom_text: 西南 未来 30 天内到期合同金额在 2026-04-11~2026-05-01 抬升至基线 1.8 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    region: 西南
+  window:
+  - '2026-04-11 00:00:00'
+  - '2026-05-01 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: window_overlap
+  variant_value: V1:window_overlap:single_scope
+  difficulty_tier: medium
+- case_id: CASE-120
+  symptom_text: 金融 未来 30 天内到期合同金额在 2026-05-13~2026-06-02 抬升至基线 1.3 倍，合同集中到期。
+  metric_id: contract_expiring_amount
+  scope:
+    industry: 金融
+  window:
+  - '2026-05-13 00:00:00'
+  - '2026-06-02 23:59:59'
+  leakage_group: CONTRACT_RISK
+  family: CONTRACT_RISK
+  variant_axis: precedent_availability
+  variant_value: V1:precedent_availability:single_scope
+  difficulty_tier: easy
+rules:
+- 评测某根因族时，该族案例卡整体留出（leave-one-root-cause-out）
+- ground_truth 只用于判定，绝不进入推理链路
+- 同题同预算，三模式只改检索配置
+- 报告 in-distribution 与 out-of-distribution 双数字

@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "variant": true,
+  "file": "HX-00002_V1.0_supplement.docx",
+  "format": "docx",
+  "contract_no": "HX-00002",
+  "version": "V1.0",
+  "doc_type": "SUPPLEMENT",
+  "effective_from": "2026-06-01",
+  "effective_to": "2027-02-28",
+  "customer_name": "星海能源科技有限公司",
+  "confidentiality": "内部",
+  "page_count": 2,
+  "expect_ok": true,
+  "expect_scanned": false,
+  "expect_errors_contain": [],
+  "numbering": "mixed",
+  "articles": [
+    {
+      "no": 1,
+      "title": "修订范围",
+      "page": 2,
+      "kind": "article"
+    },
+    {
+      "no": 2,
+      "title": "赔付比例调整",
+      "page": 2,
+      "kind": "section"
+    },
+    {
+      "no": 3,
+      "title": "修订对照表",
+      "page": 2,
+      "kind": "attachment"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "1.1",
+      "page": 2,
+      "text": "本补充协议对主合同 HX-00001 的服务级别与赔付条款作出修订，修订内容以本协议为准。",
+      "source": "explicit",
+      "raw_label": "1.1",
+      "confidence_range": [
+        0.9,
+        0.97
+      ]
+    },
+    {
+      "id": "1.2",
+      "page": 2,
+      "text": "除本补充协议明确修订的内容外，主合同其他条款继续有效，双方权利义务保持不变。",
+      "source": "paren",
+      "raw_label": "（一）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "2.1",
+      "page": 2,
+      "text": "自 2026 年 6 月 1 日起，主合同第二条约定的赔付比例按照下表执行。",
+      "source": "explicit",
+      "raw_label": "2.1",
+      "confidence_range": [
+        0.9,
+        0.97
+      ]
+    },
+    {
+      "id": "2.2",
+      "page": 2,
+      "text": "年度累计减免上限由主合同约定的 30% 调整为 40%，单次事故减免上限保持不变。",
+      "source": "decimal_mismatch",
+      "raw_label": "3.1",
+      "confidence_range": [
+        0.65,
+        0.72
+      ]
+    },
+    {
+      "id": "3.1",
+      "page": 2,
+      "text": "本附件列明本次修订涉及的条款对照关系，供双方核对并作为结算依据。",
+      "source": "paren",
+      "raw_label": "（一）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "caption": "表 1 修订后赔付档位",
+      "page": 2,
+      "rows": [
+        [
+          "档位",
+          "赔付比例"
+        ],
+        [
+          "99.50%≤A<99.90%",
+          "15%"
+        ],
+        [
+          "A<99.50%",
+          "30%"
+        ]
+      ],
+      "captioned": true
+    }
+  ],
+  "warnings_contain": [
+    "CLAUSE_NO_MISMATCH:3.1",
+    "ATTACHMENT_SECTION:修订对照表"
+  ]
+}

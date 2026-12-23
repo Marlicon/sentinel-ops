@@ -1,0 +1,51 @@
+# 路由评测集（B1-4）
+# 5 类意图 + 边界用例。expected_decision=route 时需 expected_task 匹配；
+# clarify 用例验证低置信度不硬猜。
+version: 1
+cases:
+  - id: R01
+    text: "ticket_count 这个指标是怎么定义的？按什么时间统计？"
+    expected_task: knowledge
+    expected_decision: route
+  - id: R02
+    text: "IOT 工单超期的派单规则是什么，谁负责？"
+    expected_task: knowledge
+    expected_decision: route
+  - id: R03
+    text: "查一下上周华南的工单数量"
+    expected_task: query
+    expected_decision: route
+  - id: R04
+    text: "本月订单金额和产品维度的趋势对比"
+    expected_task: query
+    expected_decision: route
+  - id: R05
+    text: "为什么华南 IOT 工单这两天激增？帮我归因"
+    expected_task: diagnose
+    expected_decision: route
+  - id: R06
+    text: "华北高优先级工单 SLA 超期率突增，排查根因"
+    expected_task: diagnose
+    expected_decision: route
+  - id: R07
+    text: "生成一份本月运营月报，汇总订单和工单情况"
+    expected_task: compose
+    expected_decision: route
+  - id: R08
+    text: "批量复盘华南超期工单，然后生成报告"
+    expected_task: compose
+    expected_decision: route
+  - id: R09
+    text: "给这个异常建工单，安排服务团队整改"
+    expected_task: action
+    expected_decision: route
+  - id: R10
+    text: "确认执行固件回滚方案并下发通知"
+    expected_task: action
+    expected_decision: route
+  - id: R11
+    text: "你好"
+    expected_decision: clarify
+  - id: R12
+    text: "那个怎么样"
+    expected_decision: clarify

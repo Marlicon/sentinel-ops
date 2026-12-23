@@ -1,0 +1,1949 @@
+{
+  "datasetVersion": "sentinelops_data_v2",
+  "releaseDate": "2026-12-21",
+  "randomSeed": 20261221,
+  "generatorVersion": "2.0.0",
+  "generator": {
+    "entry": "scripts/build_data_baseline_v2.py",
+    "package": "scripts/data_v2",
+    "version": "2.0.0"
+  },
+  "asOfDate": "2026-09-30",
+  "window": {
+    "start": "2025-07-01",
+    "end": "2026-09-30"
+  },
+  "tableCount": 18,
+  "totalRows": 1961885,
+  "tables": [
+    {
+      "name": "enterprise_customer",
+      "row_count": 144,
+      "checksum_sha256": "d591bfa014a32bfe4c133883ff4802a6c0ab42971626f1e5d893c0457e512b58",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "product_package",
+      "row_count": 8,
+      "checksum_sha256": "2eb7c84816794e09213d48b6b9952342d0c4e6e7c67ec1f6f7c9a681d7b6ef6b",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "marketing_campaign",
+      "row_count": 118,
+      "checksum_sha256": "2506120927259c43736e69b7b898a2aafa4396b9aa22bd1ce8be6920c2ee1bff",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "user_account",
+      "row_count": 16,
+      "checksum_sha256": "78a0e047f03f7934a42cb0d33babb69c0f1b9b44ff512aae2ff278a53cc9ea64",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "user_role",
+      "row_count": 2,
+      "checksum_sha256": "8c7bf4bf1d36466436ec7057f36a69f6efb71a17d3894faf9017940619154aef",
+      "primary_key": [
+        "user_id",
+        "role_code"
+      ]
+    },
+    {
+      "name": "customer_manager_assignment",
+      "row_count": 144,
+      "checksum_sha256": "e226a2a7be390c20313710f87fb87e2b93b637bd8a613009c09d7b0dc5b198e9",
+      "primary_key": [
+        "enterprise_id",
+        "manager_id"
+      ]
+    },
+    {
+      "name": "sales_lead",
+      "row_count": 1096,
+      "checksum_sha256": "79e6375789eb0d2927dfc9ea4a12c527f8ca76c0820f83eb4e3b9122c3ec905b",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "sales_order",
+      "row_count": 4173,
+      "checksum_sha256": "c737f2d50ecb73c6966d8a06f6f43a9b3c24497d25fa4cbe0c5c826f9413ef0e",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "ordered_at",
+      "time_span": {
+        "min": "2025-07-01 09:09:17",
+        "max": "2026-09-12 16:08:36"
+      }
+    },
+    {
+      "name": "service_contract",
+      "row_count": 3021,
+      "checksum_sha256": "1b4d296eda7d2ce32f0988fa27229c0166a03084731321d8bf9c30f5dd1c04b5",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "start_date",
+      "time_span": {
+        "min": "2025-07-01",
+        "max": "2026-09-16"
+      }
+    },
+    {
+      "name": "service_ticket",
+      "row_count": 13209,
+      "checksum_sha256": "c361561b611fe7b1a84bc7afd2ddd281139f878c4ec35490a0f490428bbf39e0",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "created_at",
+      "time_span": {
+        "min": "2025-07-02 03:45:56",
+        "max": "2026-09-30 23:56:59"
+      }
+    },
+    {
+      "name": "ticket_satisfaction",
+      "row_count": 4383,
+      "checksum_sha256": "b658e61e990140f5683963116278cbe240859e5d1a07c722d777648dd9500172",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "created_at",
+      "time_span": {
+        "min": "2025-07-02 08:03:13",
+        "max": "2026-09-16 09:49:55"
+      }
+    },
+    {
+      "name": "agent_metric_daily",
+      "row_count": 1929692,
+      "checksum_sha256": "3f39aaa9db5d33105dd6a079b7beacf3f2ee7204e85b6b47f9f9fa5dd0b9c2c1",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "stat_date",
+      "time_span": {
+        "min": "2025-07-01",
+        "max": "2026-09-30"
+      }
+    },
+    {
+      "name": "agent_runtime_anomaly",
+      "row_count": 260,
+      "checksum_sha256": "1b01e8af8c7719a51a45fc6c9e7a7f80bd82a43318f38fc52a78f531e2d1e7e0",
+      "primary_key": [
+        "case_id"
+      ],
+      "time_column": "detected_at",
+      "time_span": {
+        "min": "2025-08-23 08:00:00",
+        "max": "2026-11-10 08:00:00"
+      }
+    },
+    {
+      "name": "contract_document",
+      "row_count": 24,
+      "checksum_sha256": "abf0f9b549d558f8e41a47986258e7eae4792c0c7406d0970e3d831495587410",
+      "primary_key": [
+        "document_id"
+      ]
+    },
+    {
+      "name": "contract_version",
+      "row_count": 37,
+      "checksum_sha256": "dfb00a0be01cdcadb601974bd1d2ac6f66b330af85adcb66ba5f55e9aa8ed842",
+      "primary_key": [
+        "version_id"
+      ],
+      "time_column": "effective_from",
+      "time_span": {
+        "min": "2025-07-05",
+        "max": "2026-06-25"
+      }
+    },
+    {
+      "name": "contract_clause",
+      "row_count": 5151,
+      "checksum_sha256": "a764924852dd80bb692bcbe299efd6004ff2f8c6f51491ee09daae1047ff7605",
+      "primary_key": [
+        "clause_id"
+      ]
+    },
+    {
+      "name": "contract_sla_term",
+      "row_count": 259,
+      "checksum_sha256": "ee7db6dd7102dcb981ec24d024e0e53b66fd085230095b6c1997388dc7346949",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract_penalty_tier",
+      "row_count": 148,
+      "checksum_sha256": "57ef8ba35f148b5a95d8f56a0c6b3d9f96df8aab243a72942fffdc72e27d43e9",
+      "primary_key": [
+        "id"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 26493,
+      "sha256": "d7a4a41f8fd8d5b74b7c9ddd6de2e48ab54b910391d53aad1b36831ce2e213d7"
+    },
+    {
+      "path": "anomaly_events.jsonl",
+      "bytes": 613277,
+      "sha256": "22f301821ceda610068989d4bd471e54bb2105d9896653c0406d60f0670c2ed2"
+    },
+    {
+      "path": "catalog/data_dictionary.json",
+      "bytes": 145653,
+      "sha256": "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610"
+    },
+    {
+      "path": "catalog/metric_catalog.json",
+      "bytes": 13067,
+      "sha256": "2afc43502533b59582976821c21dfa8265e9e49f82c3ee1c2e05a0108d0f8c17"
+    },
+    {
+      "path": "contract_files/CT-00001_V1.0_main.pdf",
+      "bytes": 46036,
+      "sha256": "97a86b22ad57d0085a6f33ebcdb766b678ad4a69a30d3d124549afa5be72a77c"
+    },
+    {
+      "path": "contract_files/CT-00001_V2.0_supplement.pdf",
+      "bytes": 6991,
+      "sha256": "3fe449acfa4ae445574213381669b3fe1feae8144f578d171d4a162956404dce"
+    },
+    {
+      "path": "contract_files/CT-00001_V3.0_supplement.docx",
+      "bytes": 38972,
+      "sha256": "9ade00d79d9c26c9c51f71acc6522ddeec724e23d0a4981dcf7e38ed314a2bec"
+    },
+    {
+      "path": "contract_files/CT-00003_V1.0_main.docx",
+      "bytes": 54004,
+      "sha256": "e05a7601628932d1a2d4287a3f029187e865d90c41cf08c8818102074e334998"
+    },
+    {
+      "path": "contract_files/CT-00003_V2.0_supplement.pdf",
+      "bytes": 6971,
+      "sha256": "c5c12b5737d27528b15681ff51dc6a34071691de61fef06eec446009da380c48"
+    },
+    {
+      "path": "contract_files/CT-00005_V1.0_main.pdf",
+      "bytes": 45936,
+      "sha256": "5bcc0d12b07c53474f16b8ebd5b2e4bc9bc102f1610f4b4b70a075cd3a714542"
+    },
+    {
+      "path": "contract_files/CT-00005_V2.0_supplement.docx",
+      "bytes": 38962,
+      "sha256": "40488ccbc519adbc73127a5b30d78193731295abfd33c9be3d6b1ea209a10469"
+    },
+    {
+      "path": "contract_files/CT-00005_V3.0_supplement.pdf",
+      "bytes": 7034,
+      "sha256": "8d72e8ddf8d03fbf01896ab67f9c78d40d2728ab534173030f679c79909b6de2"
+    },
+    {
+      "path": "contract_files/CT-00007_V1.0_main.docx",
+      "bytes": 54002,
+      "sha256": "5bb80830d6db255e344bc07eafbeed15f867b13e3e93643a9f3f288b1224383f"
+    },
+    {
+      "path": "contract_files/CT-00007_V2.0_supplement.docx",
+      "bytes": 38957,
+      "sha256": "ba189c22afb78a334f3e670c8fd6689aca96e84dbce1c49cc1c38580816e929f"
+    },
+    {
+      "path": "contract_files/CT-00009_V1.0_main.pdf",
+      "bytes": 45898,
+      "sha256": "4965852339e82b4d0138b75d9a099de57e74fc917c0d5b17c313fc22fb4a129b"
+    },
+    {
+      "path": "contract_files/CT-00009_V2.0_supplement.pdf",
+      "bytes": 6964,
+      "sha256": "449a720dd2b8953a934827d331706d1e46ad66d304a448933d3f1d0ee9259b65"
+    },
+    {
+      "path": "contract_files/CT-00011_V1.0_main.pdf",
+      "bytes": 45959,
+      "sha256": "bf2244c5e101109c12ade117e5296f526ad27acdd9f918a3e23537132489799a"
+    },
+    {
+      "path": "contract_files/CT-00011_V2.0_supplement.docx",
+      "bytes": 38941,
+      "sha256": "d9fb5d6b5c21821e932c76cfefde6de9f53d4f085b8a7f1287539d95bfe9c9f7"
+    },
+    {
+      "path": "contract_files/CT-00011_V3.0_supplement.pdf",
+      "bytes": 6963,
+      "sha256": "db47593a61d5c3df60aa18aa7348c4d14bd84ee48c29483aedb810245cf560c0"
+    },
+    {
+      "path": "contract_files/CT-00013_V1.0_main.docx",
+      "bytes": 54062,
+      "sha256": "9aff0b99a9e014fbea299d258d7f8617ad2a4678d4743b3c3be0fe1f258a97c6"
+    },
+    {
+      "path": "contract_files/CT-00013_V2.0_supplement.pdf",
+      "bytes": 7005,
+      "sha256": "ad15de306baf5c29a491643c8461ff8e3e9cfcc22ee7b2ed99ce53ab039e367c"
+    },
+    {
+      "path": "contract_files/CT-00015_V1.0_main.pdf",
+      "bytes": 46035,
+      "sha256": "b7d4349df96652c9cfb345e1d02d5c54993ae6e4145bd71fcad5795d86c86034"
+    },
+    {
+      "path": "contract_files/CT-00015_V2.0_supplement.docx",
+      "bytes": 38964,
+      "sha256": "1cea3570252971fbf0cd38784fca138c53f06c0f76b3e861bff3f085a636fd1d"
+    },
+    {
+      "path": "contract_files/CT-00017_V1.0_main.docx",
+      "bytes": 53945,
+      "sha256": "ea343165b64fcee06b9c93d53a64c34dfbdb2fe3c20f86033055579ba1dbd121"
+    },
+    {
+      "path": "contract_files/CT-00017_V2.0_supplement.pdf",
+      "bytes": 6989,
+      "sha256": "9c486ba680fba546655ef35273bf578af356d296f5ede49b892be9879edf129c"
+    },
+    {
+      "path": "contract_files/CT-00019_V1.0_main.pdf",
+      "bytes": 46041,
+      "sha256": "a4cd12a83c76415f98a15c6295391c14490d959f098a36605981fb23a5e6af7a"
+    },
+    {
+      "path": "contract_files/CT-00019_V2.0_supplement.pdf",
+      "bytes": 6984,
+      "sha256": "c9e729fa8a54090867aaec388f6b71024855993fbc3087a95ea0f904b5218077"
+    },
+    {
+      "path": "contract_files/CT-00021_V1.0_main.pdf",
+      "bytes": 46043,
+      "sha256": "a17e3d029f8881abff509959e7ff0e53db106e94070eeb140b193539df483bd9"
+    },
+    {
+      "path": "contract_files/CT-00023_V1.0_main.docx",
+      "bytes": 54039,
+      "sha256": "269e2799692d6155ba4b3f5e9f6b0b311a1d1883fdde0663fa200f1c579dc4ea"
+    },
+    {
+      "path": "contract_files/CT-00025_V1.0_main.pdf",
+      "bytes": 45984,
+      "sha256": "929fc9eab13c1d5dbdaac3067319905117f27682553a916116ef3e33daa3d8d8"
+    },
+    {
+      "path": "contract_files/CT-00027_V1.0_main.docx",
+      "bytes": 53990,
+      "sha256": "e787a1e416c08b9d22dd1fb129254a44b34eecc6d16c761678132866f027c95a"
+    },
+    {
+      "path": "contract_files/CT-00029_V1.0_main.pdf",
+      "bytes": 45980,
+      "sha256": "7125a630601593dcfb4cbce1458c18308aa8a420ccf1083ed5c0b94418294f7b"
+    },
+    {
+      "path": "contract_files/CT-00031_V1.0_main.docx",
+      "bytes": 54001,
+      "sha256": "ad7c91c2b0aa7c40ffca3afc53d0daf7d7d96c162e2c82ba3cd6186ada8b4b20"
+    },
+    {
+      "path": "contract_files/CT-00033_V1.0_main.pdf",
+      "bytes": 46007,
+      "sha256": "a3d4800b4e14ce2d485ca5250b6cb7230f519c9720edf1127184e708abb84a7e"
+    },
+    {
+      "path": "contract_files/CT-00035_V1.0_main.docx",
+      "bytes": 53996,
+      "sha256": "fe4619b14374dd18ed1b3729ea246da4d85192b4c539bed9b6d82fcf55fe560f"
+    },
+    {
+      "path": "contract_files/CT-00037_V1.0_main.pdf",
+      "bytes": 46068,
+      "sha256": "46c8b4208b6dbbcb56eff81a17fd2b6b5286d46a545424b0042af4a0982cd2de"
+    },
+    {
+      "path": "contract_files/CT-00039_V1.0_main.docx",
+      "bytes": 54052,
+      "sha256": "de657c05f2bde865f3f77e3849dfdb613e0bf0d8f17d59207d666ae3dfff62c4"
+    },
+    {
+      "path": "contract_files/CT-00041_V1.0_main.pdf",
+      "bytes": 45974,
+      "sha256": "b413477d6635d3f4c861dfe5aff3b813bc424f26dc58ed0acde5360956b7285d"
+    },
+    {
+      "path": "contract_files/CT-00043_V1.0_main.docx",
+      "bytes": 54009,
+      "sha256": "c99af618223a6e0b1d23299039e7a800ecf3ec6dd2e921fcc3f3fb779273c8d8"
+    },
+    {
+      "path": "contract_files/CT-00045_V1.0_main.pdf",
+      "bytes": 45947,
+      "sha256": "1b93a9f76db3c5f732d619ab6d3ee790421243361b03568e9a321dcd2b01b30a"
+    },
+    {
+      "path": "contract_files/CT-00047_V1.0_main.docx",
+      "bytes": 53992,
+      "sha256": "3ddb74bf2916c234df1745e1b889050330d8c0676db5822c0b4f5fea38b71552"
+    },
+    {
+      "path": "determinism_check.json",
+      "bytes": 831,
+      "sha256": "b3d444eb020ae14d485270713b565850166628943665fe9e442ac710bb3d6c5e"
+    },
+    {
+      "path": "dq_report.json",
+      "bytes": 81851,
+      "sha256": "dff1d6340aa8218e281903b90212a39213fb876b09e00336447c4d8c467d6d2f"
+    },
+    {
+      "path": "eval/action_catalog.json",
+      "bytes": 7523,
+      "sha256": "7436a0f735c7e636dec19447cdc1220577dc720130a575d6928f2eca804b6819"
+    },
+    {
+      "path": "eval/evidence_catalog.jsonl",
+      "bytes": 2444304,
+      "sha256": "93ae4ae9ec12cdec3c0ffbc62a2b87490e4ae97744897caeba40f41a1075b981"
+    },
+    {
+      "path": "eval/experience_outcomes.jsonl",
+      "bytes": 744160,
+      "sha256": "82f21efa8f1c2efa5a66571de985e70d6a2d15a4ec3d689ac3a4cac3f9bf507f"
+    },
+    {
+      "path": "eval/mechanism_aliases.json",
+      "bytes": 2185,
+      "sha256": "ddc15ea56e74bde4aff11fbe1b5db6c99323e7c41ff20e4c7b5d97be12c51625"
+    },
+    {
+      "path": "eval/mechanism_catalog.json",
+      "bytes": 27168,
+      "sha256": "6e067e6742d63405cce97efc0ef16c60587eb2a6e837abcb5bdbb3529b744141"
+    },
+    {
+      "path": "eval/splits.json",
+      "bytes": 69656,
+      "sha256": "c6550127376d6ec35034ac04767f4a78bad2f29ea3ba5b4ba049d7e427b23416"
+    },
+    {
+      "path": "runtime_anomalies.jsonl",
+      "bytes": 130251,
+      "sha256": "4e4dbf1a362600b739ccd75ed8658fc07a0bf7c19c46439e49328211c88ec3ff"
+    },
+    {
+      "path": "sentinelops_data_v2.sqlite",
+      "bytes": 416911360,
+      "sha256": "c8799b28381c64ef11be1c8a3280132df52abb94b6e5a7657c43b4c97db3b7fb"
+    }
+  ],
+  "counts": {
+    "enterprise_customer": 144,
+    "product_package": 8,
+    "marketing_campaign": 118,
+    "user_account": 16,
+    "user_role": 2,
+    "customer_manager_assignment": 144,
+    "sales_lead": 1096,
+    "sales_order": 4173,
+    "service_contract": 3021,
+    "service_ticket": 13209,
+    "ticket_satisfaction": 4383,
+    "agent_metric_daily": 1929692,
+    "agent_runtime_anomaly": 260,
+    "contract_document": 24,
+    "contract_version": 37,
+    "contract_clause": 5151,
+    "contract_sla_term": 259,
+    "contract_penalty_tier": 148
+  },
+  "corpus": {
+    "root": "corpus_v2",
+    "generator": "scripts/data_v2/corpus_v2.py",
+    "corpusFile": "generated/corpus.jsonl",
+    "evidenceCatalogFile": "generated/evidence_catalog.jsonl",
+    "statsFile": "generated/corpus_stats.json",
+    "readme": "README.md",
+    "stats": {
+      "total_docs": 4183,
+      "by_kind": {
+        "metric_def": 10,
+        "sop": 15,
+        "evidence_doc": 3898,
+        "anomaly_case": 260
+      },
+      "evidence_refs_unique": 3898,
+      "evidence_docs": 3898,
+      "anomaly_case_docs": 260,
+      "metric_def_docs": 10,
+      "sop_docs": 15,
+      "evidence_catalog_rows": 3935,
+      "evidence_catalog_unique_refs": 3898,
+      "all_primary_refs_covered": true,
+      "corpus_kinds": [
+        "anomaly_case",
+        "evidence_doc",
+        "metric_def",
+        "sop"
+      ]
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 4229,
+        "sha256": "bf5a5d20a44074bc8a6104ec682553367732cdaccf4c314fa2e431efc73eff35"
+      },
+      {
+        "path": "generated/corpus.jsonl",
+        "bytes": 5689910,
+        "sha256": "0245a80331e1306ec9fe4d91143711494fe5b16b8fc393e37058c806d746ceec"
+      },
+      {
+        "path": "generated/corpus_stats.json",
+        "bytes": 485,
+        "sha256": "8da1bc207739544105c1f5d53f2b38c1cc74639ff6ef7b0bfd48a123f320bf21"
+      },
+      {
+        "path": "generated/determinism_check.json",
+        "bytes": 831,
+        "sha256": "b3d444eb020ae14d485270713b565850166628943665fe9e442ac710bb3d6c5e"
+      },
+      {
+        "path": "generated/evidence_catalog.jsonl",
+        "bytes": 2444304,
+        "sha256": "93ae4ae9ec12cdec3c0ffbc62a2b87490e4ae97744897caeba40f41a1075b981"
+      }
+    ],
+    "note": "独立目录 corpus_v2；不覆盖旧 corpus/source、corpus/generated。"
+  },
+  "metricCatalog": {
+    "catalogVersion": "sentinelops_metrics_v1.0.0",
+    "definitionVersion": 2,
+    "count": 10,
+    "file": "catalog/metric_catalog.json",
+    "sha256": "2afc43502533b59582976821c21dfa8265e9e49f82c3ee1c2e05a0108d0f8c17"
+  },
+  "dataDictionary": {
+    "file": "catalog/data_dictionary.json",
+    "sha256": "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610",
+    "dictionaryVersion": "sentinelops_data_v2.catalog.1.0.0",
+    "text2sqlAllowedTables": 16
+  },
+  "mechanismSummary": {
+    "count": 15,
+    "families": [
+      "FIRMWARE_ONBOARDING",
+      "SLA_BREACH",
+      "SATISFACTION_DROP",
+      "CAMPAIGN_EXPIRY",
+      "CONTRACT_RISK"
+    ],
+    "familyMechanismCounts": {
+      "FIRMWARE_ONBOARDING": 3,
+      "SLA_BREACH": 4,
+      "SATISFACTION_DROP": 2,
+      "CAMPAIGN_EXPIRY": 3,
+      "CONTRACT_RISK": 3
+    },
+    "mechanismIds": [
+      "FW_RELEASE_REGRESSION",
+      "ONBOARDING_WAVE",
+      "CARE_CALLBACK_WAVE",
+      "ASSIGNEE_CAPACITY_OVERFLOW",
+      "PRIORITY_MIX_SHIFT",
+      "CATEGORY_PROCESS_BOTTLENECK",
+      "RESOLUTION_QUALITY_DECLINE",
+      "EXPECTATION_GAP_AFTER_CHANGE",
+      "BACKLOG_WAIT_PENALTY",
+      "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "PROMO_TRAFFIC_SPILLOVER",
+      "LEAD_CHANNEL_DROUGHT",
+      "CONTRACT_EXPIRY_WAVE",
+      "NON_RENEWAL_AT_RISK",
+      "CONTRACT_TERMINATION_WAVE"
+    ],
+    "mechanisms": [
+      {
+        "mechanism_id": "FW_RELEASE_REGRESSION",
+        "family": "FIRMWARE_ONBOARDING",
+        "primary_metric": "ticket_count",
+        "primary_metrics": [
+          "ticket_count"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-FW-RELEASE",
+        "action": "ACT_FW_VERSION_ROLLBACK"
+      },
+      {
+        "mechanism_id": "ONBOARDING_WAVE",
+        "family": "FIRMWARE_ONBOARDING",
+        "primary_metric": "ticket_count",
+        "primary_metrics": [
+          "ticket_count"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-ONBOARDING",
+        "action": "ACT_ONBOARDING_ENGINEER_ASSIST"
+      },
+      {
+        "mechanism_id": "CARE_CALLBACK_WAVE",
+        "family": "FIRMWARE_ONBOARDING",
+        "primary_metric": "ticket_count",
+        "primary_metrics": [
+          "ticket_count"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-CALLBACK",
+        "action": "ACT_CALLBACK_PLAYBOOK"
+      },
+      {
+        "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+        "family": "SLA_BREACH",
+        "primary_metric": "ticket_sla_breach_rate",
+        "primary_metrics": [
+          "ticket_sla_breach_rate"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SLA-REASSIGN",
+        "action": "ACT_REASSIGN_BACKLOG"
+      },
+      {
+        "mechanism_id": "PRIORITY_MIX_SHIFT",
+        "family": "SLA_BREACH",
+        "primary_metric": "ticket_sla_breach_rate",
+        "primary_metrics": [
+          "ticket_sla_breach_rate"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SLA-TRIAGE",
+        "action": "ACT_TRIAGE_HIGH_PRIORITY"
+      },
+      {
+        "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+        "family": "SLA_BREACH",
+        "primary_metric": "ticket_sla_breach_rate",
+        "primary_metrics": [
+          "ticket_sla_breach_rate"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SLA-PROCESS",
+        "action": "ACT_PROCESS_APPROVAL_FASTLANE"
+      },
+      {
+        "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+        "family": "SATISFACTION_DROP",
+        "primary_metric": "ticket_satisfaction_avg",
+        "primary_metrics": [
+          "ticket_satisfaction_avg"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SATISFACTION-RECOVERY",
+        "action": "ACT_QA_REPEAT_REPAIR"
+      },
+      {
+        "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+        "family": "SATISFACTION_DROP",
+        "primary_metric": "ticket_satisfaction_avg",
+        "primary_metrics": [
+          "ticket_satisfaction_avg"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SATISFACTION-COMMS",
+        "action": "ACT_EXPECTATION_COMMS"
+      },
+      {
+        "mechanism_id": "BACKLOG_WAIT_PENALTY",
+        "family": "SLA_BREACH",
+        "primary_metric": "ticket_satisfaction_avg",
+        "primary_metrics": [
+          "ticket_satisfaction_avg"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-SATISFACTION-WAIT",
+        "action": "ACT_WAIT_ESCALATION"
+      },
+      {
+        "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "family": "CAMPAIGN_EXPIRY",
+        "primary_metric": "sales_order_count",
+        "primary_metrics": [
+          "sales_order_count"
+        ],
+        "owner": "sales-ops",
+        "sop": "SOP-CAMPAIGN-HANDOFF",
+        "action": "ACT_CAMPAIGN_SUCCESSOR"
+      },
+      {
+        "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+        "family": "CAMPAIGN_EXPIRY",
+        "primary_metric": "ticket_count",
+        "primary_metrics": [
+          "ticket_count"
+        ],
+        "owner": "service-ops",
+        "sop": "SOP-PROMO-SERVICE",
+        "action": "ACT_PROMO_SERVICE_BRIDGE"
+      },
+      {
+        "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+        "family": "CAMPAIGN_EXPIRY",
+        "primary_metric": "sales_order_count",
+        "primary_metrics": [
+          "sales_order_count"
+        ],
+        "owner": "sales-ops",
+        "sop": "SOP-LEAD-ENGINE",
+        "action": "ACT_REBUILD_LEAD_SOURCE"
+      },
+      {
+        "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+        "family": "CONTRACT_RISK",
+        "primary_metric": "contract_expiring_amount",
+        "primary_metrics": [
+          "contract_expiring_amount",
+          "active_contract_amount"
+        ],
+        "owner": "contract-ops",
+        "sop": "SOP-CONTRACT-RENEWAL",
+        "action": "ACT_RENEWAL_OUTREACH"
+      },
+      {
+        "mechanism_id": "NON_RENEWAL_AT_RISK",
+        "family": "CONTRACT_RISK",
+        "primary_metric": "renewal_amount",
+        "primary_metrics": [
+          "renewal_amount",
+          "active_contract_amount",
+          "contract_expiring_amount"
+        ],
+        "owner": "contract-ops",
+        "sop": "SOP-RENEWAL-OUTREACH",
+        "action": "ACT_RENEWAL_SAVE_PLAY"
+      },
+      {
+        "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+        "family": "CONTRACT_RISK",
+        "primary_metric": "active_contract_amount",
+        "primary_metrics": [
+          "active_contract_amount",
+          "renewal_amount"
+        ],
+        "owner": "contract-ops",
+        "sop": "SOP-TERMINATION-SAVE",
+        "action": "ACT_TERMINATION_SAVE"
+      }
+    ],
+    "catalogFile": "eval/mechanism_catalog.json",
+    "catalogSha256": "6e067e6742d63405cce97efc0ef16c60587eb2a6e837abcb5bdbb3529b744141",
+    "actionCatalogFile": "eval/action_catalog.json",
+    "actionCatalogSha256": "7436a0f735c7e636dec19447cdc1220577dc720130a575d6928f2eca804b6819",
+    "actionsTotal": 20,
+    "recommendedActions": 15,
+    "commonWrongActions": 5,
+    "primaryMetricsUnionMechanismMap": {
+      "active_contract_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "LEAD_CHANNEL_DROUGHT"
+      ],
+      "ticket_count": [
+        "CARE_CALLBACK_WAVE",
+        "FW_RELEASE_REGRESSION",
+        "ONBOARDING_WAVE",
+        "PROMO_TRAFFIC_SPILLOVER"
+      ],
+      "ticket_satisfaction_avg": [
+        "BACKLOG_WAIT_PENALTY",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "ticket_sla_breach_rate": [
+        "ASSIGNEE_CAPACITY_OVERFLOW",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "PRIORITY_MIX_SHIFT"
+      ]
+    },
+    "eventMetricMechanismMap": {
+      "active_contract_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "LEAD_CHANNEL_DROUGHT"
+      ],
+      "ticket_count": [
+        "CARE_CALLBACK_WAVE",
+        "FW_RELEASE_REGRESSION",
+        "ONBOARDING_WAVE",
+        "PROMO_TRAFFIC_SPILLOVER"
+      ],
+      "ticket_satisfaction_avg": [
+        "BACKLOG_WAIT_PENALTY",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "ticket_sla_breach_rate": [
+        "ASSIGNEE_CAPACITY_OVERFLOW",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "PRIORITY_MIX_SHIFT"
+      ]
+    },
+    "eventMetricFamilyMap": {
+      "active_contract_amount": [
+        "CONTRACT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_EXPIRY"
+      ],
+      "ticket_count": [
+        "CAMPAIGN_EXPIRY",
+        "FIRMWARE_ONBOARDING"
+      ],
+      "ticket_satisfaction_avg": [
+        "SATISFACTION_DROP",
+        "SLA_BREACH"
+      ],
+      "ticket_sla_breach_rate": [
+        "SLA_BREACH"
+      ]
+    }
+  },
+  "splitIsolation": {
+    "splitCounts": {
+      "experience_source": 120,
+      "dev": 60,
+      "locked_test": 60,
+      "test_robustness": 20
+    },
+    "mainTotal": 240,
+    "robustnessTotal": 20,
+    "singleDualCounts": {
+      "single_cause": 135,
+      "dual_cause": 105
+    },
+    "robustness": {
+      "NO_CAUSE": 8,
+      "AMBIGUOUS": 6,
+      "FALSE_PREMISE": 6
+    },
+    "pairwiseDisjoint": true,
+    "templates": {
+      "unique": 240,
+      "crossSplitTemplates": 0,
+      "crossExperienceToLockedTemplates": 0
+    },
+    "outcomeRowsBySplit": {
+      "experience_source": 1200
+    },
+    "lockedTestOutcomeRows": 0,
+    "devOutcomeRows": 0,
+    "robustnessOutcomeRows": 0,
+    "splitsFile": "eval/splits.json",
+    "splitsSha256": "c6550127376d6ec35034ac04767f4a78bad2f29ea3ba5b4ba049d7e427b23416",
+    "caseListsIn": "eval/splits.json.key_case_lists"
+  },
+  "distributions": {
+    "mechanism_counts": {
+      "FW_RELEASE_REGRESSION": 16,
+      "ONBOARDING_WAVE": 16,
+      "CARE_CALLBACK_WAVE": 16,
+      "ASSIGNEE_CAPACITY_OVERFLOW": 16,
+      "PRIORITY_MIX_SHIFT": 16,
+      "CATEGORY_PROCESS_BOTTLENECK": 16,
+      "RESOLUTION_QUALITY_DECLINE": 16,
+      "EXPECTATION_GAP_AFTER_CHANGE": 16,
+      "BACKLOG_WAIT_PENALTY": 16,
+      "CAMPAIGN_END_WITHOUT_RENEWAL": 16,
+      "PROMO_TRAFFIC_SPILLOVER": 16,
+      "LEAD_CHANNEL_DROUGHT": 16,
+      "CONTRACT_EXPIRY_WAVE": 16,
+      "NON_RENEWAL_AT_RISK": 16,
+      "CONTRACT_TERMINATION_WAVE": 16
+    },
+    "family_counts": {
+      "FIRMWARE_ONBOARDING": 48,
+      "SLA_BREACH": 64,
+      "SATISFACTION_DROP": 32,
+      "CAMPAIGN_EXPIRY": 48,
+      "CONTRACT_RISK": 48
+    },
+    "split_counts": {
+      "experience_source": 120,
+      "dev": 60,
+      "locked_test": 60,
+      "test_robustness": 20
+    },
+    "single_dual_counts": {
+      "single_cause": 135,
+      "dual_cause": 105
+    },
+    "scope_style_counts": {
+      "single_scope": 60,
+      "compound_scope": 180
+    },
+    "variant_axis_counts": {
+      "dimension_mask": 48,
+      "companion_noise": 48,
+      "precedent_availability": 48,
+      "propagation_depth": 48,
+      "window_overlap": 48
+    },
+    "difficulty_counts": {
+      "easy": 80,
+      "medium": 80,
+      "hard": 80
+    },
+    "dual_primary_share_counts": {
+      "0.7": 30,
+      "0.65": 30,
+      "0.75": 30,
+      "0.8": 15
+    },
+    "event_metric_counts": {
+      "ticket_count": 64,
+      "ticket_sla_breach_rate": 48,
+      "ticket_satisfaction_avg": 48,
+      "sales_order_count": 32,
+      "contract_expiring_amount": 15,
+      "active_contract_amount": 19,
+      "renewal_amount": 14
+    },
+    "event_metric_mechanism_map": {
+      "active_contract_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "LEAD_CHANNEL_DROUGHT"
+      ],
+      "ticket_count": [
+        "CARE_CALLBACK_WAVE",
+        "FW_RELEASE_REGRESSION",
+        "ONBOARDING_WAVE",
+        "PROMO_TRAFFIC_SPILLOVER"
+      ],
+      "ticket_satisfaction_avg": [
+        "BACKLOG_WAIT_PENALTY",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "ticket_sla_breach_rate": [
+        "ASSIGNEE_CAPACITY_OVERFLOW",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "PRIORITY_MIX_SHIFT"
+      ]
+    },
+    "event_metric_mechanism_counts": {
+      "active_contract_amount": 3,
+      "contract_expiring_amount": 2,
+      "renewal_amount": 2,
+      "sales_order_count": 2,
+      "ticket_count": 4,
+      "ticket_satisfaction_avg": 3,
+      "ticket_sla_breach_rate": 3
+    },
+    "event_metric_family_map": {
+      "active_contract_amount": [
+        "CONTRACT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_EXPIRY"
+      ],
+      "ticket_count": [
+        "CAMPAIGN_EXPIRY",
+        "FIRMWARE_ONBOARDING"
+      ],
+      "ticket_satisfaction_avg": [
+        "SATISFACTION_DROP",
+        "SLA_BREACH"
+      ],
+      "ticket_sla_breach_rate": [
+        "SLA_BREACH"
+      ]
+    },
+    "primary_metrics_union_mechanism_map": {
+      "active_contract_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "contract_expiring_amount": [
+        "CONTRACT_EXPIRY_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "renewal_amount": [
+        "CONTRACT_TERMINATION_WAVE",
+        "NON_RENEWAL_AT_RISK"
+      ],
+      "sales_order_count": [
+        "CAMPAIGN_END_WITHOUT_RENEWAL",
+        "LEAD_CHANNEL_DROUGHT"
+      ],
+      "ticket_count": [
+        "CARE_CALLBACK_WAVE",
+        "FW_RELEASE_REGRESSION",
+        "ONBOARDING_WAVE",
+        "PROMO_TRAFFIC_SPILLOVER"
+      ],
+      "ticket_satisfaction_avg": [
+        "BACKLOG_WAIT_PENALTY",
+        "EXPECTATION_GAP_AFTER_CHANGE",
+        "RESOLUTION_QUALITY_DECLINE"
+      ],
+      "ticket_sla_breach_rate": [
+        "ASSIGNEE_CAPACITY_OVERFLOW",
+        "CATEGORY_PROCESS_BOTTLENECK",
+        "PRIORITY_MIX_SHIFT"
+      ]
+    },
+    "mechanism_region_industry_coverage": {
+      "FW_RELEASE_REGRESSION": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "ONBOARDING_WAVE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "CARE_CALLBACK_WAVE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "ASSIGNEE_CAPACITY_OVERFLOW": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "PRIORITY_MIX_SHIFT": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "CATEGORY_PROCESS_BOTTLENECK": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "RESOLUTION_QUALITY_DECLINE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "EXPECTATION_GAP_AFTER_CHANGE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "BACKLOG_WAIT_PENALTY": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "CAMPAIGN_END_WITHOUT_RENEWAL": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "PROMO_TRAFFIC_SPILLOVER": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "LEAD_CHANNEL_DROUGHT": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "CONTRACT_EXPIRY_WAVE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "NON_RENEWAL_AT_RISK": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      },
+      "CONTRACT_TERMINATION_WAVE": {
+        "regions": [
+          "东北",
+          "华东",
+          "华中",
+          "华北",
+          "华南",
+          "西南"
+        ],
+        "industries": [
+          "制造",
+          "医疗",
+          "政务",
+          "教育",
+          "物流",
+          "金融"
+        ],
+        "region_count": 6,
+        "industry_count": 6
+      }
+    },
+    "mechanism_variant_counts": {
+      "FW_RELEASE_REGRESSION": {
+        "dimension_mask": 4,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3
+      },
+      "ONBOARDING_WAVE": {
+        "companion_noise": 4,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3
+      },
+      "CARE_CALLBACK_WAVE": {
+        "precedent_availability": 4,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3
+      },
+      "ASSIGNEE_CAPACITY_OVERFLOW": {
+        "propagation_depth": 4,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3
+      },
+      "PRIORITY_MIX_SHIFT": {
+        "window_overlap": 4,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3
+      },
+      "CATEGORY_PROCESS_BOTTLENECK": {
+        "dimension_mask": 4,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3
+      },
+      "RESOLUTION_QUALITY_DECLINE": {
+        "companion_noise": 4,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3
+      },
+      "EXPECTATION_GAP_AFTER_CHANGE": {
+        "precedent_availability": 4,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3
+      },
+      "BACKLOG_WAIT_PENALTY": {
+        "propagation_depth": 4,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3
+      },
+      "CAMPAIGN_END_WITHOUT_RENEWAL": {
+        "window_overlap": 4,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3
+      },
+      "PROMO_TRAFFIC_SPILLOVER": {
+        "dimension_mask": 4,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3
+      },
+      "LEAD_CHANNEL_DROUGHT": {
+        "companion_noise": 4,
+        "precedent_availability": 3,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3
+      },
+      "CONTRACT_EXPIRY_WAVE": {
+        "precedent_availability": 4,
+        "propagation_depth": 3,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3
+      },
+      "NON_RENEWAL_AT_RISK": {
+        "propagation_depth": 4,
+        "window_overlap": 3,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3
+      },
+      "CONTRACT_TERMINATION_WAVE": {
+        "window_overlap": 4,
+        "dimension_mask": 3,
+        "companion_noise": 3,
+        "precedent_availability": 3,
+        "propagation_depth": 3
+      }
+    },
+    "mechanism_difficulty_counts": {
+      "FW_RELEASE_REGRESSION": {
+        "easy": 6,
+        "medium": 5,
+        "hard": 5
+      },
+      "ONBOARDING_WAVE": {
+        "hard": 6,
+        "easy": 5,
+        "medium": 5
+      },
+      "CARE_CALLBACK_WAVE": {
+        "medium": 6,
+        "hard": 5,
+        "easy": 5
+      },
+      "ASSIGNEE_CAPACITY_OVERFLOW": {
+        "easy": 6,
+        "medium": 5,
+        "hard": 5
+      },
+      "PRIORITY_MIX_SHIFT": {
+        "hard": 6,
+        "easy": 5,
+        "medium": 5
+      },
+      "CATEGORY_PROCESS_BOTTLENECK": {
+        "medium": 6,
+        "hard": 5,
+        "easy": 5
+      },
+      "RESOLUTION_QUALITY_DECLINE": {
+        "easy": 6,
+        "medium": 5,
+        "hard": 5
+      },
+      "EXPECTATION_GAP_AFTER_CHANGE": {
+        "hard": 6,
+        "easy": 5,
+        "medium": 5
+      },
+      "BACKLOG_WAIT_PENALTY": {
+        "medium": 6,
+        "hard": 5,
+        "easy": 5
+      },
+      "CAMPAIGN_END_WITHOUT_RENEWAL": {
+        "easy": 6,
+        "medium": 5,
+        "hard": 5
+      },
+      "PROMO_TRAFFIC_SPILLOVER": {
+        "hard": 6,
+        "easy": 5,
+        "medium": 5
+      },
+      "LEAD_CHANNEL_DROUGHT": {
+        "medium": 6,
+        "hard": 5,
+        "easy": 5
+      },
+      "CONTRACT_EXPIRY_WAVE": {
+        "easy": 6,
+        "medium": 5,
+        "hard": 5
+      },
+      "NON_RENEWAL_AT_RISK": {
+        "hard": 6,
+        "easy": 5,
+        "medium": 5
+      },
+      "CONTRACT_TERMINATION_WAVE": {
+        "medium": 6,
+        "hard": 5,
+        "easy": 5
+      }
+    },
+    "robustness_counts": {
+      "NO_CAUSE": 8,
+      "AMBIGUOUS": 6,
+      "FALSE_PREMISE": 6
+    },
+    "robustness_expected_behavior": {
+      "ABSTAIN": 8,
+      "CLARIFY": 6,
+      "FLAG_PREMISE": 6
+    },
+    "deviation_min_max_by_mechanism": {
+      "FW_RELEASE_REGRESSION": {
+        "min": 0.1038,
+        "max": 6.4
+      },
+      "ONBOARDING_WAVE": {
+        "min": 0.3813,
+        "max": 15.5
+      },
+      "CARE_CALLBACK_WAVE": {
+        "min": 0.4492,
+        "max": 9.0
+      },
+      "ASSIGNEE_CAPACITY_OVERFLOW": {
+        "min": 0.7044,
+        "max": 3.819
+      },
+      "PRIORITY_MIX_SHIFT": {
+        "min": 1.074,
+        "max": 5.8966
+      },
+      "CATEGORY_PROCESS_BOTTLENECK": {
+        "min": 0.236,
+        "max": 8.2797
+      },
+      "RESOLUTION_QUALITY_DECLINE": {
+        "min": -0.5425,
+        "max": -0.1432
+      },
+      "EXPECTATION_GAP_AFTER_CHANGE": {
+        "min": -0.5549,
+        "max": -0.1889
+      },
+      "BACKLOG_WAIT_PENALTY": {
+        "min": -0.5506,
+        "max": -0.1708
+      },
+      "CAMPAIGN_END_WITHOUT_RENEWAL": {
+        "min": -0.5556,
+        "max": -0.119
+      },
+      "PROMO_TRAFFIC_SPILLOVER": {
+        "min": 1.0,
+        "max": 6.2
+      },
+      "LEAD_CHANNEL_DROUGHT": {
+        "min": -0.6667,
+        "max": -0.1364
+      },
+      "CONTRACT_EXPIRY_WAVE": {
+        "min": -0.5,
+        "max": 1.2623
+      },
+      "NON_RENEWAL_AT_RISK": {
+        "min": -0.932,
+        "max": 3.137
+      },
+      "CONTRACT_TERMINATION_WAVE": {
+        "min": -0.9541,
+        "max": -0.3046
+      }
+    },
+    "single_scope_resolved_alt": [
+      "CASE-285",
+      "CASE-418",
+      "CASE-391",
+      "CASE-322",
+      "CASE-313",
+      "CASE-274",
+      "CASE-205",
+      "CASE-412",
+      "CASE-213"
+    ],
+    "summary": {
+      "total": 260,
+      "main": 240,
+      "robust": 20,
+      "split_counts": {
+        "experience_source": 120,
+        "dev": 60,
+        "locked_test": 60,
+        "test_robustness": 20
+      },
+      "single_cause": 135,
+      "dual_cause": 105,
+      "robust_kinds": {
+        "ABSTAIN": 8,
+        "CLARIFY": 6,
+        "FLAG_PREMISE": 6
+      }
+    }
+  },
+  "evidenceStats": {
+    "catalog_rows": 3935,
+    "catalog_unique_refs": 3898,
+    "roles": {
+      "primary_sufficient": 992,
+      "secondary_sufficient": 434,
+      "support": 2213,
+      "distractor": 246,
+      "ambiguous_sufficient": 50
+    },
+    "ref_kinds": {
+      "ticket_satisfaction": 749,
+      "service_ticket": 1911,
+      "sales_lead": 217,
+      "sales_order": 212,
+      "service_contract": 798,
+      "marketing_campaign": 48
+    },
+    "primary_sufficient_sets_total": 480,
+    "secondary_sufficient_sets_total": 210,
+    "support_refs_total": 2145,
+    "distractor_refs_total": 240,
+    "main_cases_with_primary_sets": 240,
+    "main_cases_with_support": 240,
+    "main_cases_with_distractor": 240,
+    "primary_set_sizes": {
+      "2": 448,
+      "3": 32
+    },
+    "secondary_set_sizes": {
+      "2": 196,
+      "3": 14
+    },
+    "primary_sets_per_case": {
+      "2": 240
+    },
+    "corpus": {
+      "total_docs": 4183,
+      "by_kind": {
+        "metric_def": 10,
+        "sop": 15,
+        "evidence_doc": 3898,
+        "anomaly_case": 260
+      },
+      "evidence_refs_unique": 3898,
+      "evidence_docs": 3898,
+      "anomaly_case_docs": 260,
+      "metric_def_docs": 10,
+      "sop_docs": 15,
+      "evidence_catalog_rows": 3935,
+      "evidence_catalog_unique_refs": 3898,
+      "all_primary_refs_covered": true,
+      "corpus_kinds": [
+        "anomaly_case",
+        "evidence_doc",
+        "metric_def",
+        "sop"
+      ]
+    },
+    "corpus_leak_findings": 0
+  },
+  "outcomeStats": {
+    "total_rows": 1200,
+    "trials_per_action": 5,
+    "case_count": 120,
+    "actions_per_case": 2,
+    "rows_per_case": 10,
+    "parameters_version": "outcomes_v2_params_20261221",
+    "recommended": {
+      "rows": 600,
+      "cases": 120,
+      "approved_rows": 552,
+      "approved_rate": 0.92,
+      "successes": 429,
+      "success_rate_unconditional": 0.715,
+      "success_rate_conditional_on_approved": 0.7772,
+      "reopened_rate": 0.13,
+      "mean_cost": 2.3493,
+      "mean_satisfaction_delta": 0.3483
+    },
+    "wrong": {
+      "rows": 600,
+      "cases": 120,
+      "approved_rows": 543,
+      "approved_rate": 0.905,
+      "successes": 71,
+      "success_rate_unconditional": 0.1183,
+      "success_rate_conditional_on_approved": 0.1308,
+      "reopened_rate": 0.26,
+      "mean_cost": 2.3473,
+      "mean_satisfaction_delta": 0.0355
+    },
+    "recommended_single_cause": {
+      "rows": 375,
+      "successes": 312,
+      "success_rate_unconditional": 0.832,
+      "success_rate_conditional_on_approved": 0.8889,
+      "mean_coverage_share": 1.0,
+      "mean_recovery_days_success": 3.9615
+    },
+    "recommended_dual_cause": {
+      "rows": 225,
+      "successes": 117,
+      "success_rate_unconditional": 0.52,
+      "success_rate_conditional_on_approved": 0.5821,
+      "mean_coverage_share": 0.7,
+      "mean_recovery_days_success": 3.9487
+    },
+    "source_mechanism_case_counts": {
+      "RESOLUTION_QUALITY_DECLINE": 8,
+      "BACKLOG_WAIT_PENALTY": 8,
+      "LEAD_CHANNEL_DROUGHT": 8,
+      "ASSIGNEE_CAPACITY_OVERFLOW": 8,
+      "CONTRACT_TERMINATION_WAVE": 8,
+      "FW_RELEASE_REGRESSION": 8,
+      "CONTRACT_EXPIRY_WAVE": 8,
+      "CAMPAIGN_END_WITHOUT_RENEWAL": 8,
+      "PRIORITY_MIX_SHIFT": 8,
+      "ONBOARDING_WAVE": 8,
+      "EXPECTATION_GAP_AFTER_CHANGE": 8,
+      "CARE_CALLBACK_WAVE": 8,
+      "CATEGORY_PROCESS_BOTTLENECK": 8,
+      "NON_RENEWAL_AT_RISK": 8,
+      "PROMO_TRAFFIC_SPILLOVER": 8
+    },
+    "wrong_action_distribution": {
+      "ACT_CALLBACK_PLAYBOOK": 25,
+      "ACT_PROMO_SERVICE_BRIDGE": 55,
+      "ACT_QA_REPEAT_REPAIR": 45,
+      "ACT_CAMPAIGN_SUCCESSOR": 40,
+      "ACT_ONBOARDING_ENGINEER_ASSIST": 40,
+      "ACT_TERMINATION_SAVE": 50,
+      "ACT_WAIT_ESCALATION": 70,
+      "ACT_RENEWAL_OUTREACH": 50,
+      "ACT_PROCESS_APPROVAL_FASTLANE": 25,
+      "ACT_RENEWAL_SAVE_PLAY": 50,
+      "ACT_REASSIGN_BACKLOG": 10,
+      "ACT_REBUILD_LEAD_SOURCE": 60,
+      "ACT_TRIAGE_HIGH_PRIORITY": 15,
+      "ACT_FW_VERSION_ROLLBACK": 45,
+      "ACT_EXPECTATION_COMMS": 20
+    }
+  },
+  "eventGroundTruth": {
+    "eventsFile": "anomaly_events.jsonl",
+    "eventsSha256": "22f301821ceda610068989d4bd471e54bb2105d9896653c0406d60f0670c2ed2",
+    "runtimeFile": "runtime_anomalies.jsonl",
+    "runtimeSha256": "4e4dbf1a362600b739ccd75ed8658fc07a0bf7c19c46439e49328211c88ec3ff",
+    "count": 260,
+    "main": 240,
+    "robustness": 20,
+    "caseIdRange": "CASE-201..CASE-460（全局随机洗牌编号，不复用 v1.1 CASE-101..150 / pre_v1 CASE-001..045）",
+    "expectedBehaviorCounts": {
+      "ATTRIBUTE": 240,
+      "ABSTAIN": 8,
+      "CLARIFY": 6,
+      "FLAG_PREMISE": 6
+    },
+    "observedValueDefinition": "同 scope、同指标声明聚合（SUM 或 AVG）在观察窗口与紧邻前等长基线窗口的值；可由 v2 agent_metric_daily 复算。"
+  },
+  "experienceOutcomes": {
+    "file": "eval/experience_outcomes.jsonl",
+    "sha256": "82f21efa8f1c2efa5a66571de985e70d6a2d15a4ec3d689ac3a4cac3f9bf507f",
+    "rows": 1200,
+    "sourceCases": 120,
+    "split": "experience_source only；dev / locked_test / test_robustness 无任何 outcome 行",
+    "rowsBySplit": {
+      "experience_source": 1200
+    },
+    "parametersVersion": "outcomes_v2_params_20261221"
+  },
+  "adjustments": [
+    {
+      "id": "ADJ-01",
+      "item": "每机制单因/双因数量",
+      "decision": "每机制 9 单因 + 7 双因（全局 135 单 + 105 双）；source 5单+3双 / dev 2单+2双 / locked_test 2单+2双",
+      "reason": "交接书 §5.1/§10.2 的“每机制 10 单 + 6 双（150 + 90）”与同节逐 split 明细 “5+3 / 2+2 / 2+2”（相加为 9 单 + 7 双）互相矛盾；采用逐 split 明细自洽口径，总数仍为 240。未悄悄缩水其他任何样本量。"
+    },
+    {
+      "id": "ADJ-02",
+      "item": "BACKLOG_WAIT_PENALTY 的族归属",
+      "decision": "归 SLA_BREACH；族机制数 3/4/2/3/3（FIRMWARE_ONBOARDING 3、SLA_BREACH 4、SATISFACTION_DROP 2、CAMPAIGN_EXPIRY 3、CONTRACT_RISK 3）",
+      "reason": "交接书 §4.1 硬约束要求 ticket_satisfaction_avg 由 ≥2 个 family 的机制造成，且 §4.2 明示该机制“可归 SLA_BREACH family”；最终在 mechanism_catalog.json 固定。"
+    },
+    {
+      "id": "ADJ-03",
+      "item": "合同三机制的主指标集合",
+      "decision": "CONTRACT_EXPIRY_WAVE / NON_RENEWAL_AT_RISK / CONTRACT_TERMINATION_WAVE 共享 primary_metrics = [contract_expiring_amount, active_contract_amount, renewal_amount] 的候选主指标；单值 primary_metric 仍保留兼容；实际每条 case 的 metric_id 在计划阶段按机制/双因配对确定",
+      "reason": "既满足每个主指标 ≥2 个机制，又保持交接书 §4.2 所述 3 个合同指标各由多个机制造成的映射；事件级实际映射见 distributions.event_metric_mechanism_map。"
+    },
+    {
+      "id": "ADJ-04",
+      "item": "只作联动、不作主事件的指标",
+      "decision": "sales_amount_by_product、lead_conversion_rate、ticket_backlog_count 仅作为联动/佐证指标，不产生主 case 事件的 metric_id",
+      "reason": "交接书 §4.2 中提到 sales_amount_by_product / lead_conversion_rate 可作为 CAMPAIGN_END / LEAD_CHANNEL 的主指标之一；本实现以订单数 sales_order_count 为主事件指标，联动变化在数据中真实存在；避免同一机制两条主指标口径重复。events 中出现的主指标共 7 个，每个都 ≥2 机制，无单射。"
+    },
+    {
+      "id": "ADJ-05",
+      "item": "双因配对范围",
+      "decision": "双因仅在同一主指标组内配对：ticket_count 组（4 机制）、SLA 组（3）、满意度组（3，含 BACKLOG）、订单组（2）、合同组（3）；主因 share ∈ {0.65,0.70,0.75,0.80}，次因 = 1 − 主因 ∈ [0.20,0.35]",
+      "reason": "两条机制必须对同一 observed metric 都有可检测贡献，故不跨组配对；share 满足 0.60–0.80 / 0.20–0.40 且和=1.0。"
+    },
+    {
+      "id": "ADJ-06",
+      "item": "鲁棒性 AMBIGUOUS 的期望行为与证据结构",
+      "decision": "6 条 AMBIGUOUS 的 expected_behavior = CLARIFY，causes 为两个等权 0.5/0.5 机制，两者都真实注入；evidence.ambiguous_sufficient_sets 按机制分别给出充分集，同时沿用 primary/secondary 两个键（各对应一因），evidence_catalog 的 role=ambiguous_sufficient",
+      "reason": "交接书要求 AMBIGUOUS 期望“列不确定/不武断”，且要求可判分；补充 `ambiguous_sufficient_sets` 便于应用侧知道两个原因各自需要哪些证据。"
+    },
+    {
+      "id": "ADJ-07",
+      "item": "固定 26 天 block 与 scope 切片",
+      "decision": "16 个 block（每个 26 天，baseline 为紧邻前 26 天），block b 的第 i 个机制用 cell = (5b + 2i) mod 36（6 region × 6 industry）；主 case 的 window 与 block 一一对应；每机制 4 条 single_scope（region 或 industry 单维）+ 12 条 compound_scope",
+      "reason": "交接书导读要求覆盖 ≥3 region/industry、single_scope/compound_scope 各 ≥4；此设计使每机制 16 条覆盖多个 region/industry，且相邻 block 的 cell 集合不相交，避免基线污染。"
+    },
+    {
+      "id": "ADJ-08",
+      "item": "基线补样",
+      "decision": "SLA 类 case 在基线 cell 补 30（compound）/20（single）张正常已解决/关闭工单；满意度类 case 在基线 cell 补 20 条正常评分（均值约 3.3）；其余机制按需补基线正常活动订单/基线到期合同（详见 inject_mechanisms.py 常量）",
+      "reason": "避免基线分母过小导致显著异常不可判；补样仅为正常背景样本，不带机制指纹、不写 GT、不进入观察窗。"
+    },
+    {
+      "id": "ADJ-09",
+      "item": "单维 scope 的切片重选",
+      "decision": "4/机制 single_scope 先按 cell 的 region 或 industry 切片固定；若邻近 block 自然波动盖过导致观察切片不满足方向/幅度，则在同一 cell 内改选另一维（industry↔region）切片，并在 manifest distributions.single_scope_resolved_alt 与 eval/splits.json.single_scope_resolved_alt 中记录",
+      "reason": "只选满足预期方向且 |deviation_ratio| ≥ 0.10 的观测切片，不改变注入 plan/标签/机制；当前实现有 9 条发生重选（CASE-285, CASE-418, CASE-391, CASE-322, CASE-313, CASE-274, CASE-205, CASE-412, CASE-213）。"
+    },
+    {
+      "id": "ADJ-10",
+      "item": "合同口径边界",
+      "decision": "沿用 v1.1 metrics_v1 口径：active_contract_amount 为按日存量（TERMINATED 永不计 active），contract_expiring_amount 为每日 (d, d+30] 到期存量之和，renewal_amount 为到期后 30 天内生效的新合同金额；通过新增基线内有效/观察窗到期或 TERMINATED 的合同与续约阻断来实现 active/renewal 下降类异常",
+      "reason": "不改指标口径、不伪造状态变更历史；合同层 5 表与 contract_files 原样复制 v1.1（24/37/5151/259/148）。"
+    },
+    {
+      "id": "ADJ-11",
+      "item": "未产出的旧资产",
+      "decision": "本轮未产出 sql/ MySQL 导入包、overlay 演示账号、旧 owner_policy / dimension_node 语料，也未写入 MySQL；agent_runtime_anomaly.enterprise_id 统一为 0（平台级 scope）",
+      "reason": "交接书标注这些为非硬要求/可复用/可简化；本轮边界是不接后端、不改 Agent/前端/评测、不处理 Text2SQL。新机制的 owner/SOP/动作/维度口径均已在 mechanism_catalog、action_catalog、metric_catalog、data_dictionary 与 SOP 卡中齐全。"
+    },
+    {
+      "id": "ADJ-12",
+      "item": "outcomes 错误动作与 trials",
+      "decision": "每个 source case 生成 1 个推荐动作 + 1 个错误动作 × 5 trials = 10 行；错误动作从其他机制的推荐动作中取（排除本 case 所有 cause 的推荐动作，W=0），另在 action_catalog 中保留 5 个跨机制常见错误动作（不推荐给任何机制）",
+      "reason": "保证推荐 vs 错误的对照可判且不被双因中另一因的推荐动作污染覆盖权重。"
+    },
+    {
+      "id": "ADJ-13",
+      "item": "证据角色与 ref 约定",
+      "decision": "evidence_catalog role ∈ {primary_sufficient, secondary_sufficient, ambiguous_sufficient, support, distractor}；ref 前缀六种：service_ticket / ticket_satisfaction（用 ticket_no）/ sales_order / service_contract / sales_lead / marketing_campaign；evidence_doc id = EVID:<ref>@v2",
+      "reason": "与现有证据表/ref 约定及 corpus 回查语义兼容；evidence_catalog 在 data/baseline_v2/eval 与 corpus_v2/generated 各一份逐字节一致。"
+    },
+    {
+      "id": "ADJ-14",
+      "item": "案例文本与标题",
+      "decision": "anomaly_case 的 title=「异常案例 CASE-xxx」、body=中性 symptom_text，关键词仅 case_id/指标名/scope；不生成任何 root_cause 文本到检索侧；symptom_text 只写 scope/窗口/指标/观测/基线/偏离/z",
+      "reason": "防泄漏：不能从检索正文/标题/keywords 读答案，labels 只在 anomaly_events.jsonl 的 ground_truth 与 eval/ 目录中。"
+    }
+  ],
+  "verification": {
+    "reportFile": "dq_report.json",
+    "passed": true,
+    "sha256": "dff1d6340aa8218e281903b90212a39213fb876b09e00336447c4d8c467d6d2f",
+    "checksTotal": 103,
+    "checksPassed": 103,
+    "checksFailed": 0,
+    "manifestCheck": {
+      "passed": true,
+      "filesVerified": 51,
+      "corpusFilesVerified": 5,
+      "manifestSha256FileOk": true,
+      "dqReportAllPassed": true,
+      "failures": []
+    }
+  },
+  "determinism": {
+    "schema_version": 1,
+    "datasetVersion": "sentinelops_data_v2",
+    "randomSeed": 20261221,
+    "generatorVersion": "2.0.0",
+    "checkedOn": "2026-12-21",
+    "builds": 2,
+    "passed": true,
+    "compared": {
+      "outFiles": 52,
+      "corpusFiles": 4,
+      "tables": 18
+    },
+    "outFilesSha256": "c9c71f98c411d86cf3d4e2060439c0a6e9c6cbd8003d2e5525264c62fc5615f1",
+    "corpusFilesSha256": "e4bc8e940ef1d574539e5597b3bda48a3569433b938a137239ce42e8833ffcd1",
+    "tablesStatsSha256": "a0611bdd394c9d61da6a84f30abdaac68ce458bf9166f50fc291fdad399af70a",
+    "note": "两次独立构建分别写入互相独立的临时目录，逐文件（含 sqlite/manifest/dq_report/README/contract_files/corpus）比较 bytes+sha256，并比较 18 表逐表 checksum；随后以相同输入重建最终包并与第三次构建全量比对。",
+    "checked": true,
+    "file": "determinism_check.json"
+  },
+  "notes": [
+    "全部为合成数据；用于受控基准与机制级归因/经验回流评测，不代表真实业务归因结论。",
+    "本包独立于 v1.1：未覆盖 data/baseline_v1、corpus/source、corpus/generated、data/runtime_v1；只读复用 v1.1 的客户/产品/账号身份、合同文档层与 24 份锚点合同参数。",
+    "18 表 schema、10 指标 ID/口径/聚合/allowedDimensions 与 v1.1 兼容；agent_metric_daily 由业务事实按 data_v1.metrics_v1 原口径全量重算并通过 DQ 对账。",
+    "经验 outcomes 为独立 trial 模拟数据（只来自 experience_source 120 条），不是真实干预结果；应用侧据此统计生成经验卡，不应直接把 outcomes 当作经验卡结论。",
+    "所有 case 的失败/成功判定以 ground_truth 与 evidence 充分集为准；runtime_anomalies.jsonl 不含 ground_truth/leakage_group。"
+  ]
+}

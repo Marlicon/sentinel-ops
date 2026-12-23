@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+
+# 环境与密钥
+.env
+.env.local
+.env.*.local
+
+# 运行产物
+*.log
+run_metrics.jsonl
+router_metrics.json
+data/*.db
+data/*.sqlite
+data/*.sqlite-*
+data/**/*.db
+data/**/*.sqlite
+data/**/*.sqlite-*
+# v2 大数据库约 398MB，不入普通 Git；本地/备份保留，manifest 与轻量评测文件仍随仓库
+data/baseline_v2/sentinelops_data_v2.sqlite
+data/runtime_v1/
+data/runtime_v2/
+data/experience/
+data/contracts/
+data/reports/
+data/report_exports/
+docker-data/
+corpus/generated/
+corpus/index/
+corpus/overrides/
+corpus/contracts/out/
+
+# 本地覆盖配置
+*.local.yml
+*.local.yaml
+
+# 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 本地真实模型调用与工具目录（不入库）
+backend/live_tests/
+frontend/.tsupgrader/
+.github/modernize/
+
+# 浏览器 E2E：依赖、临时运行目录与 Playwright 报告
+e2e/node_modules/
+e2e/.tmp/
+e2e/test-results/
+e2e/playwright-report/

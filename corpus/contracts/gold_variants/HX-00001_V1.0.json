@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "variant": true,
+  "file": "HX-00001_V1.0_main.pdf",
+  "format": "pdf",
+  "contract_no": "HX-00001",
+  "version": "V1.0",
+  "doc_type": "MAIN",
+  "effective_from": "2026-03-01",
+  "effective_to": "2027-02-28",
+  "customer_name": "星海能源科技有限公司",
+  "confidentiality": "内部",
+  "page_count": 2,
+  "expect_ok": true,
+  "expect_scanned": false,
+  "expect_errors_contain": [],
+  "numbering": "mixed",
+  "articles": [
+    {
+      "no": 1,
+      "title": "服务范围与交付",
+      "page": 2,
+      "kind": "section"
+    },
+    {
+      "no": 2,
+      "title": "服务级别与赔付",
+      "page": 2,
+      "kind": "section"
+    },
+    {
+      "no": 3,
+      "title": "服务清单",
+      "page": 2,
+      "kind": "attachment"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "1.1",
+      "page": 2,
+      "text": "乙方应向甲方提供运营平台订阅、实施交付与日常运维支持服务，具体服务清单以本合同附件一为准。",
+      "source": "paren",
+      "raw_label": "（一）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "1.2",
+      "page": 2,
+      "text": "未经甲方书面同意，乙方不得将本合同项下的任何服务分包给第三方，也不得以任何形式转包。",
+      "source": "paren",
+      "raw_label": "（二）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "2.1",
+      "page": 2,
+      "text": "乙方应保证月度可用性不低于 99.90%，统计周期为自然月，可用性口径以附件一为准。",
+      "source": "arabic",
+      "raw_label": "1、",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "2.2",
+      "page": 2,
+      "text": "月度可用性低于目标值时，乙方应按照下列档位向甲方支付服务费减免，减免金额在次月账单中抵扣。",
+      "source": "arabic",
+      "raw_label": "2.",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "2.3",
+      "page": 2,
+      "text": "免责条款：因甲方自身系统故障、计划内停机窗口或不可抗力导致的不可用时长，不计入统计周期。",
+      "source": "implicit",
+      "raw_label": "",
+      "confidence_range": [
+        0.5,
+        0.57
+      ]
+    },
+    {
+      "id": "3.1",
+      "page": 2,
+      "text": "平台订阅服务包含 200 个并发席位与 7×24 小时在线支持，席位数量变更需提前 5 个工作日书面申请。",
+      "source": "paren",
+      "raw_label": "（一）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "caption": "",
+      "page": 2,
+      "rows": [
+        [
+          "服务项",
+          "交付周期",
+          "验收标准"
+        ],
+        [
+          "平台订阅",
+          "T+5 工作日",
+          "甲方签署验收单"
+        ],
+        [
+          "实施交付",
+          "T+30 自然日",
+          "提交上线报告"
+        ]
+      ],
+      "captioned": false
+    },
+    {
+      "caption": "表 1 赔付档位",
+      "page": 2,
+      "rows": [
+        [
+          "档位",
+          "赔付比例"
+        ],
+        [
+          "99.50%≤A<99.90%",
+          "10%"
+        ],
+        [
+          "A<99.50%",
+          "20%"
+        ]
+      ],
+      "captioned": true
+    },
+    {
+      "caption": "附表 1：服务清单明细",
+      "page": 2,
+      "rows": [
+        [
+          "服务项",
+          "数量",
+          "单价"
+        ],
+        [
+          "平台订阅",
+          "200 席位",
+          "1800 元/席位/年"
+        ]
+      ],
+      "captioned": true
+    }
+  ],
+  "warnings_contain": [
+    "IMPLICIT_CLAUSE:2.3",
+    "ATTACHMENT_SECTION:服务清单",
+    "TABLE_WITHOUT_CAPTION:p2"
+  ]
+}

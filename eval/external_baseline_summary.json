@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-16T16:36:21",
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "note": "同一批 45 个异常 case 的外部方法对照；generic_rag 只用单路 BM25 top-5 文档片段，两种方法都不读取 ground_truth 与 anomaly_case 案例卡。owner/sop 依赖业务规则映射，外部方法命中率仅作参考，主指标为根因族 accuracy@1。",
+  "methods": {
+    "llm_direct": {
+      "n": 45,
+      "errors": 0,
+      "accuracy@1": 0.8,
+      "owner_hit": 1.0,
+      "sop_hit": 0.0,
+      "abstain_rate": 0.0,
+      "avg_prompt_tokens": 342.2,
+      "avg_completion_tokens": 175.9,
+      "by_family": {
+        "CAMPAIGN_EXPIRY": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "CONTRACT_RISK": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "FIRMWARE_ONBOARDING": {
+          "n": 9,
+          "accuracy@1": 0.0
+        },
+        "SATISFACTION_DROP": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "SLA_BREACH": {
+          "n": 9,
+          "accuracy@1": 1.0
+        }
+      },
+      "predicted_distribution": {
+        "SLA_BREACH": 18,
+        "CAMPAIGN_EXPIRY": 9,
+        "SATISFACTION_DROP": 9,
+        "CONTRACT_RISK": 9
+      }
+    },
+    "generic_rag": {
+      "n": 45,
+      "errors": 0,
+      "accuracy@1": 0.8222,
+      "owner_hit": 0.8889,
+      "sop_hit": 0.0,
+      "abstain_rate": 0.0889,
+      "avg_prompt_tokens": 527.4,
+      "avg_completion_tokens": 273.7,
+      "by_family": {
+        "CAMPAIGN_EXPIRY": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "CONTRACT_RISK": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "FIRMWARE_ONBOARDING": {
+          "n": 9,
+          "accuracy@1": 0.1111
+        },
+        "SATISFACTION_DROP": {
+          "n": 9,
+          "accuracy@1": 1.0
+        },
+        "SLA_BREACH": {
+          "n": 9,
+          "accuracy@1": 1.0
+        }
+      },
+      "predicted_distribution": {
+        "FIRMWARE_ONBOARDING": 1,
+        "UNKNOWN": 4,
+        "SLA_BREACH": 13,
+        "CAMPAIGN_EXPIRY": 9,
+        "SATISFACTION_DROP": 9,
+        "CONTRACT_RISK": 9
+      }
+    }
+  },
+  "comparison": {
+    "biz_rag": {
+      "available": true,
+      "in_distribution": {
+        "accuracy@1": 1.0,
+        "owner_hit": 1.0,
+        "sop_hit": 1.0,
+        "avg_jump_steps": 3.6,
+        "n": 45
+      },
+      "out_of_distribution": {
+        "accuracy@1": 0.2,
+        "owner_hit": 0.6,
+        "sop_hit": 0.2,
+        "avg_jump_steps": 3.6,
+        "n": 45
+      }
+    }
+  },
+  "total_records": 90,
+  "metrics_path": "eval\\external_baseline_metrics.jsonl"
+}

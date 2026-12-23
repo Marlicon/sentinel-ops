@@ -1,0 +1,538 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-22T00:08:48",
+  "run_id": "exp-20261221-235305-f78c08",
+  "dataset_version": "sentinelops_data_v2",
+  "split": "locked_test",
+  "protocol": {
+    "runner_sha256": "1a64329008a0bfb41ffaa53e5b5af3579826a74e91e0bb11bd8127a2982bb349",
+    "model": "deepseek-v4.1-flash",
+    "temperature": 1.0,
+    "max_tokens": 3000,
+    "max_iterations": 8,
+    "max_tool_calls": 16,
+    "token_budget": 120000,
+    "prompt_version": "diagnose-v2-contract-1",
+    "prompt_sha256": "ea68c6572510cb455665e736a45fc0b20866d495396b4a89b63b56010c3f010d",
+    "tool_names": [
+      "search_experience",
+      "search_knowledge",
+      "list_dimensions",
+      "get_metric_definition",
+      "drill_dimension",
+      "query_metric",
+      "compare_period",
+      "fetch_evidence_doc",
+      "search_contract_clauses",
+      "calculate_contract_compensation",
+      "create_ticket_draft",
+      "get_ticket_status"
+    ],
+    "arm_difference": "仅 ToolContext.experience_disabled（无经验=True，有经验=False）",
+    "recovery_enabled": true,
+    "arm_order": "alternating",
+    "max_workers": 6
+  },
+  "locked_cases": {
+    "n": 60,
+    "ids_sha256": "830ed652715af4e758a83696e4d69f91ece8094b148f8fc87299e5c8364a4562",
+    "content_sha256": "34d0b0547b446849f0fdffdc9b47dc770a63b96b1df582478680ff96ca5b2694"
+  },
+  "active_cards": [
+    {
+      "card_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "version": 1,
+      "content_hash": "b2fdbdd086a7189ee6f07a9c90dc914f65438474e658b44bc7d1524f87a0771d"
+    },
+    {
+      "card_id": "BACKLOG_WAIT_PENALTY",
+      "mechanism_id": "BACKLOG_WAIT_PENALTY",
+      "version": 1,
+      "content_hash": "cb1a8a4150e2534daaa6809112ca155304c2562c9c07060daf725ef47b4e632f"
+    },
+    {
+      "card_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "version": 1,
+      "content_hash": "dcb1d6481179816cf5d54bf6124b4c62c485addb1034e8cb184f25ffc3f23f78"
+    },
+    {
+      "card_id": "CARE_CALLBACK_WAVE",
+      "mechanism_id": "CARE_CALLBACK_WAVE",
+      "version": 1,
+      "content_hash": "8cced6ca6e59e24bb6020b2bfcef9e1066fe3939e7e14b82780f8273d83ddcd0"
+    },
+    {
+      "card_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "version": 1,
+      "content_hash": "6940066f3393331976534817c33e2e88ed2c2c3f4e4f82e97552f5c30306fcae"
+    },
+    {
+      "card_id": "CONTRACT_EXPIRY_WAVE",
+      "mechanism_id": "CONTRACT_EXPIRY_WAVE",
+      "version": 1,
+      "content_hash": "ce853c6333f53445c87846d10a2ed214aaea7febcd3e8754eb0b242490a93440"
+    },
+    {
+      "card_id": "CONTRACT_TERMINATION_WAVE",
+      "mechanism_id": "CONTRACT_TERMINATION_WAVE",
+      "version": 1,
+      "content_hash": "058cd8e1c3ae44a454a3ade23db67c3f65b520e298317236a1fa2818443aeb14"
+    },
+    {
+      "card_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "version": 1,
+      "content_hash": "93d56de81379933625fe2d77e2448e664c43b598889bde25bdc393461ba4970d"
+    },
+    {
+      "card_id": "FW_RELEASE_REGRESSION",
+      "mechanism_id": "FW_RELEASE_REGRESSION",
+      "version": 1,
+      "content_hash": "fccb5b3f64cbd0632865cf3a2cf8744a0084c8ca74d9ac1df63fa2dede4a0a90"
+    },
+    {
+      "card_id": "LEAD_CHANNEL_DROUGHT",
+      "mechanism_id": "LEAD_CHANNEL_DROUGHT",
+      "version": 1,
+      "content_hash": "d7558db4c19da402186ecc48f90f9d8b81a2f14cf8531fe95ea68180589172be"
+    },
+    {
+      "card_id": "NON_RENEWAL_AT_RISK",
+      "mechanism_id": "NON_RENEWAL_AT_RISK",
+      "version": 1,
+      "content_hash": "73a6eed45425f03a940cc6da765403ff3e0c28a4070de4eb7ef2221722945940"
+    },
+    {
+      "card_id": "ONBOARDING_WAVE",
+      "mechanism_id": "ONBOARDING_WAVE",
+      "version": 1,
+      "content_hash": "e1d0e964867f12cf7dea4070b95f957cdebe44c59c112890d079770c5b31e2fe"
+    },
+    {
+      "card_id": "PRIORITY_MIX_SHIFT",
+      "mechanism_id": "PRIORITY_MIX_SHIFT",
+      "version": 1,
+      "content_hash": "dcc1c2df75ebc24ba4a6c3254918269cd5365135998025a8fe92c42cddce33e8"
+    },
+    {
+      "card_id": "PROMO_TRAFFIC_SPILLOVER",
+      "mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+      "version": 1,
+      "content_hash": "2dbe31538a83c0c42c63ed7b7e3f2ce0792901ed54be8b85170f7d7bf4be135f"
+    },
+    {
+      "card_id": "RESOLUTION_QUALITY_DECLINE",
+      "mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+      "version": 1,
+      "content_hash": "de1814393a750a37ec83a5fa08a53471d0f0ad3e5e75bf2cae27ae9da19b46a1"
+    }
+  ],
+  "all_mechanisms_active": true,
+  "arms": {
+    "no_experience": {
+      "n": 60,
+      "primary_hit_rate": 0.0667,
+      "evidence_sufficient_rate": 0.0,
+      "action_coverage_rate": 0.0667,
+      "strict_action_match_rate": 0.0667,
+      "draft_created_rate": 0.1167,
+      "avg_tokens": 84513.9,
+      "avg_prompt_tokens": 80709.3,
+      "avg_completion_tokens": 3804.6,
+      "avg_tool_calls": 13.07,
+      "avg_search_experience_calls": 1.05,
+      "avg_iterations": 7.25,
+      "avg_latency_ms": 43617.9,
+      "search_experience_called_rate": 1.0,
+      "avg_experience_cards_returned": 0.0,
+      "wrong_card_anchored_rate": 0.0,
+      "avg_action_precision": 0.0667,
+      "disposition_counts": {
+        "ABSTAIN": 53,
+        "ATTRIBUTE": 7
+      },
+      "stop_reason_counts": {
+        "final_answer": 60
+      }
+    },
+    "with_experience": {
+      "n": 60,
+      "primary_hit_rate": 0.0,
+      "evidence_sufficient_rate": 0.0,
+      "action_coverage_rate": 0.0,
+      "strict_action_match_rate": 0.0,
+      "draft_created_rate": 0.1167,
+      "avg_tokens": 92513.8,
+      "avg_prompt_tokens": 88550.7,
+      "avg_completion_tokens": 3963.1,
+      "avg_tool_calls": 13.35,
+      "avg_search_experience_calls": 1.05,
+      "avg_iterations": 7.13,
+      "avg_latency_ms": 45763.1,
+      "search_experience_called_rate": 1.0,
+      "avg_experience_cards_returned": 1.05,
+      "wrong_card_anchored_rate": 0.1,
+      "avg_action_precision": 0.0,
+      "disposition_counts": {
+        "ABSTAIN": 53,
+        "ATTRIBUTE": 7
+      },
+      "stop_reason_counts": {
+        "final_answer": 60
+      }
+    }
+  },
+  "failure_samples": {
+    "counts": {
+      "no_experience_only": 4,
+      "with_experience_only": 0,
+      "both": 0,
+      "neither": 56
+    },
+    "samples": {
+      "no_experience_only": [
+        {
+          "case_id": "CASE-261",
+          "expected_mechanism_id": "CONTRACT_EXPIRY_WAVE",
+          "no_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "CONTRACT_EXPIRY_WAVE",
+            "primary_hit": 1,
+            "evidence_sufficient": 0,
+            "action_coverage": 1.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-385",
+          "expected_mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+          "no_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+            "primary_hit": 1,
+            "evidence_sufficient": 0,
+            "action_coverage": 1.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-400",
+          "expected_mechanism_id": "BACKLOG_WAIT_PENALTY",
+          "no_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "BACKLOG_WAIT_PENALTY",
+            "primary_hit": 1,
+            "evidence_sufficient": 0,
+            "action_coverage": 1.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-410",
+          "expected_mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+          "no_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+            "primary_hit": 1,
+            "evidence_sufficient": 0,
+            "action_coverage": 1.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        }
+      ],
+      "with_experience_only": [],
+      "both": [],
+      "neither": [
+        {
+          "case_id": "CASE-211",
+          "expected_mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-213",
+          "expected_mechanism_id": "CONTRACT_TERMINATION_WAVE",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-214",
+          "expected_mechanism_id": "PRIORITY_MIX_SHIFT",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-218",
+          "expected_mechanism_id": "NON_RENEWAL_AT_RISK",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-223",
+          "expected_mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+          "no_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "BACKLOG_WAIT_PENALTY",
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-227",
+          "expected_mechanism_id": "PRIORITY_MIX_SHIFT",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-229",
+          "expected_mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-243",
+          "expected_mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-244",
+          "expected_mechanism_id": "ONBOARDING_WAVE",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-251",
+          "expected_mechanism_id": "FW_RELEASE_REGRESSION",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-263",
+          "expected_mechanism_id": "NON_RENEWAL_AT_RISK",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ATTRIBUTE",
+            "predicted_mechanism_id": "CONTRACT_EXPIRY_WAVE",
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        },
+        {
+          "case_id": "CASE-265",
+          "expected_mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+          "no_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          },
+          "with_experience": {
+            "disposition": "ABSTAIN",
+            "predicted_mechanism_id": null,
+            "primary_hit": 0,
+            "evidence_sufficient": 0,
+            "action_coverage": 0.0,
+            "stop_reason": "final_answer"
+          }
+        }
+      ]
+    }
+  },
+  "scoring": {
+    "denominator": "all locked_test cases (60)",
+    "primary_hit_rate": "ATTRIBUTE draft root_cause_label == primary_mechanism_id; non-ATTRIBUTE/invalid=0",
+    "evidence_sufficient_rate": "draft evidence_refs covers >=1 primary_sufficient_set and all refs returned by tools this run",
+    "action_coverage_rate": "macro mean of |draft actions ∩ expected_actions| / |expected_actions|; non-ATTRIBUTE=0",
+    "action_precision": "|draft actions ∩ expected_actions| / |draft actions|; non-ATTRIBUTE=0",
+    "wrong_card_anchored_rate": "ATTRIBUTE draft predicts a mechanism that was returned by search_experience this run but is not the expected primary; =1 otherwise 0",
+    "avg_tokens": "mean sum(prompt_tokens+completion_tokens) across all cases",
+    "avg_tool_calls": "mean tool_calls across all cases"
+  },
+  "duration_seconds": 942.9,
+  "metrics_file": "experience_metrics.jsonl",
+  "report_file": "experience_report.md",
+  "formal_full_run": true
+}

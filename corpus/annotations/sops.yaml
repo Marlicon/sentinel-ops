@@ -1,0 +1,115 @@
+# 整改 SOP 标注层（L2 §3.4）
+# 通用 SOP is_generic=true；从具体案例派生的动作 is_generic=false，评测该族时整组留出。
+version: 1
+annotated_by: sentinel-ops-annotation
+reviewed_by: null
+
+sops:
+  - sop_id: SOP-FIRMWARE-ROLLBACK
+    title: 固件版本回滚与分批上线
+    applies_to:
+      root_cause_families: [FIRMWARE_ONBOARDING]
+      ticket_category: [IOT]
+      product_id: [IOT-BASE, IOT-PRO]
+    steps:
+      - order: 1
+        action: 暂停问题固件版本的批量推送
+        owner_role: SERVICE_AGENT
+        gate: 需人工批准
+      - order: 2
+        action: 回滚至上一稳定版本并核对上线批次
+        owner_role: SERVICE_AGENT
+        gate: 需人工批准
+      - order: 3
+        action: 分批恢复上线并观察 24 小时 IOT 工单量
+        owner_role: SERVICE_AGENT
+        gate: 自动
+    rollback: 恢复到回滚前的版本清单，保留变更单号
+    verify: 回滚后 IOT 工单量回到 7 日基线带内且 SLA 超期率下降
+    risk: 回滚期间新功能不可用
+    estimated_effort: 4h
+    is_generic: true
+
+  - sop_id: SOP-CAMPAIGN-HANDOFF
+    title: 活动到期续接与线索跟进
+    applies_to:
+      root_cause_families: [CAMPAIGN_EXPIRY]
+      ticket_category: []
+      product_id: []
+    steps:
+      - order: 1
+        action: 核对到期活动并启动续接方案
+        owner_role: CUSTOMER_MANAGER
+        gate: 需人工批准
+      - order: 2
+        action: 唤醒停留在 PROPOSAL 阶段的线索并重新触达
+        owner_role: CUSTOMER_MANAGER
+        gate: 自动
+    rollback: 恢复原活动配置与线索阶段
+    verify: 订单量与线索转化率回到基线带内
+    risk: 过度促销影响毛利
+    estimated_effort: 2h
+    is_generic: true
+
+  - sop_id: SOP-SLA-REASSIGN
+    title: 高优先级工单改派与扩容
+    applies_to:
+      root_cause_families: [SLA_BREACH]
+      ticket_category: [IOT, CLOUD, NETWORK, ACCOUNT]
+      product_id: []
+    steps:
+      - order: 1
+        action: 识别超期风险工单并按责任人负载重新分配
+        owner_role: SERVICE_AGENT
+        gate: 需人工批准
+      - order: 2
+        action: 对积压客服启用备份人并升级超时工单
+        owner_role: SERVICE_AGENT
+        gate: 自动
+    rollback: 恢复原分配关系
+    verify: SLA 超期率下降且无工单连续超时
+    risk: 改派导致上下文交接成本
+    estimated_effort: 1h
+    is_generic: true
+
+  - sop_id: SOP-SATISFACTION-RECOVERY
+    title: 满意度下滑复盘与客户回访
+    applies_to:
+      root_cause_families: [SATISFACTION_DROP]
+      ticket_category: [NETWORK]
+      product_id: []
+    steps:
+      - order: 1
+        action: 抽取低分工单的重复报障记录定位一次性解决率问题
+        owner_role: SERVICE_AGENT
+        gate: 需人工批准
+      - order: 2
+        action: 对低分客户回访并记录根因确认
+        owner_role: CUSTOMER_MANAGER
+        gate: 自动
+    rollback: 无（回访为增量动作）
+    verify: 满意度均分回升且重复报障比例下降
+    risk: 回访打扰客户
+    estimated_effort: 3h
+    is_generic: true
+
+  - sop_id: SOP-CONTRACT-RENEWAL
+    title: 到期合同续约跟进
+    applies_to:
+      root_cause_families: [CONTRACT_RISK]
+      ticket_category: []
+      product_id: []
+    steps:
+      - order: 1
+        action: 拉取 30 日内到期合同清单并分配续约责任人
+        owner_role: CUSTOMER_MANAGER
+        gate: 需人工批准
+      - order: 2
+        action: 对高金额合同启动续约谈判并记录进展
+        owner_role: CUSTOMER_MANAGER
+        gate: 自动
+    rollback: 恢复合同状态与责任人分配
+    verify: 续约金额回升且到期合同未被遗漏
+    risk: 续约折扣侵蚀收入
+    estimated_effort: 4h
+    is_generic: true

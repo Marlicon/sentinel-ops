@@ -1,0 +1,36 @@
+# 指标口径消歧标注层（L2 §3.1）
+# disambiguation / common_misuse 为项目二标注层字段，供 verify 节点核对。
+version: 1
+annotated_by: sentinel-ops-annotation
+reviewed_by: null
+
+metrics:
+  - metric_name: ticket_count
+    disambiguation:
+      - 按 created_at 统计工单，不按 resolved_at；与 ticket_backlog_count 的未关闭口径不同
+      - category 为工单问题分类，与 product 套餐分类不是同一层级
+    common_misuse:
+      - 把 RESOLVED 工单也计入积压量
+      - 用 region 直接下钻到 enterprise，跳过 industry 层级
+  - metric_name: ticket_sla_breach_rate
+    disambiguation:
+      - 分子为 resolved_at 超过 sla_deadline 的工单，分母为窗口内创建的工单
+    common_misuse:
+      - 用创建时间而非解决时间判断是否超期
+  - metric_name: sales_order_count
+    disambiguation:
+      - 按下单时间 ordered_at 统计，不按合同 start_date
+      - campaign_id 为空的订单不计入活动转化
+    common_misuse:
+      - 把 REJECTED / CANCELLED 订单计入有效订单
+  - metric_name: active_contract_amount
+    disambiguation:
+      - 统计 status=ACTIVE 的合同金额，按 start_date 归入时间窗
+      - 与 renewal_amount 的续约口径不同
+    common_misuse:
+      - 把 EXPIRED 合同计入有效金额
+  - metric_name: ticket_satisfaction_avg
+    disambiguation:
+      - 仅统计已评价工单的 score 均值，未评价工单不参与
+    common_misuse:
+      - 把未评价工单按 0 分计入均值

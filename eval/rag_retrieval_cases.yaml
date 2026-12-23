@@ -1,0 +1,1641 @@
+version: 1
+description: 块级检索评测集：合同金标 10 份 + 合成制度文档 64 份。expected.source_unit 对应结构化分块的引用单元：合同条款号/表题，制度章节号/表题。
+cases:
+- id: contract-CT-00001-1.3
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 合同如何界定工作日与自然日？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00001
+- id: contract-CT-00001-2.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 生产设备支持哪些物联接入和设备管理功能？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-3.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 合同到期续约需要满足什么条件，续约费用如何确定？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-4.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 统计周期总分钟数、不可用分钟数如何计算可用性？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-5.1
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 合同服务费总额以及收费安排是什么？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '5.1'
+  contract_no: CT-00001
+- id: contract-CT-00001-6.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 服务未达标后减免金额如何计算，单次和年度上限是多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-1.3-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 合同里的工作日和日历日分别指什么？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00001
+- id: contract-CT-00001-2.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 针对客户的设备或行业场景，服务方具体提供哪些服务？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-3.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 到期不提出异议会怎样续约，下一年度按什么金额收费？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-4.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 月度在线率采用什么口径计算？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00001
+- id: contract-CT-00001-table-sla
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  contract_no: CT-00001
+- id: contract-CT-00001-table-penalty
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 服务费减免阶梯分为哪几档，各档减免比例和适用区间是什么？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  contract_no: CT-00001
+- id: contract-CT-00007-1.3
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 合同如何界定工作日与自然日？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00007
+- id: contract-CT-00007-2.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 含患者标识数据的脱敏与导出规则是什么？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-3.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 合同到期续约需要满足什么条件，续约费用如何确定？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-4.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 统计周期总分钟数、不可用分钟数如何计算可用性？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-5.1
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 合同服务费总额以及收费安排是什么？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '5.1'
+  contract_no: CT-00007
+- id: contract-CT-00007-6.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 服务未达标后减免金额如何计算，单次和年度上限是多少？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-1.3-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 合同里的工作日和日历日分别指什么？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00007
+- id: contract-CT-00007-2.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 针对客户的设备或行业场景，服务方具体提供哪些服务？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-3.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 到期不提出异议会怎样续约，下一年度按什么金额收费？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-4.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 月度在线率采用什么口径计算？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00007
+- id: contract-CT-00007-table-sla
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  contract_no: CT-00007
+- id: contract-CT-00007-table-penalty
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-05'
+  query: 服务费减免阶梯分为哪几档，各档减免比例和适用区间是什么？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  contract_no: CT-00007
+- id: contract-CT-00011-1.3
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 合同如何界定工作日与自然日？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00011
+- id: contract-CT-00011-2.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 业务高峰期提供什么保障，最低值守人数是多少？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-3.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 合同到期续约需要满足什么条件，续约费用如何确定？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-4.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 统计周期总分钟数、不可用分钟数如何计算可用性？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-5.1
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 合同服务费总额以及收费安排是什么？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '5.1'
+  contract_no: CT-00011
+- id: contract-CT-00011-6.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 服务未达标后减免金额如何计算，单次和年度上限是多少？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-1.3-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 合同里的工作日和日历日分别指什么？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00011
+- id: contract-CT-00011-2.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 针对客户的设备或行业场景，服务方具体提供哪些服务？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-3.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 到期不提出异议会怎样续约，下一年度按什么金额收费？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-4.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 月度在线率采用什么口径计算？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00011
+- id: contract-CT-00011-table-sla
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  contract_no: CT-00011
+- id: contract-CT-00011-table-penalty
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-05'
+  query: 服务费减免阶梯分为哪几档，各档减免比例和适用区间是什么？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  contract_no: CT-00011
+- id: contract-CT-00015-1.3
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 合同如何界定工作日与自然日？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00015
+- id: contract-CT-00015-2.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 同城双活部署和容灾演练有什么要求？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-3.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 合同到期续约需要满足什么条件，续约费用如何确定？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-4.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 统计周期总分钟数、不可用分钟数如何计算可用性？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-5.1
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 合同服务费总额以及收费安排是什么？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '5.1'
+  contract_no: CT-00015
+- id: contract-CT-00015-6.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 服务未达标后减免金额如何计算，单次和年度上限是多少？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-1.3-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 合同里的工作日和日历日分别指什么？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00015
+- id: contract-CT-00015-2.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 针对客户的设备或行业场景，服务方具体提供哪些服务？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-3.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 到期不提出异议会怎样续约，下一年度按什么金额收费？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-4.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 月度在线率采用什么口径计算？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00015
+- id: contract-CT-00015-table-sla
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  contract_no: CT-00015
+- id: contract-CT-00015-table-penalty
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-28'
+  query: 服务费减免阶梯分为哪几档，各档减免比例和适用区间是什么？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  contract_no: CT-00015
+- id: contract-CT-00017-1.3
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 合同如何界定工作日与自然日？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00017
+- id: contract-CT-00017-2.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 等级保护三级要求下需要提供哪些审计日志、访问控制和数据留存？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-3.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 合同到期续约需要满足什么条件，续约费用如何确定？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-4.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 统计周期总分钟数、不可用分钟数如何计算可用性？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-5.1
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 合同服务费总额以及收费安排是什么？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '5.1'
+  contract_no: CT-00017
+- id: contract-CT-00017-6.2
+  kind: clause_fact
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 服务未达标后减免金额如何计算，单次和年度上限是多少？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-1.3-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 合同里的工作日和日历日分别指什么？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '1.3'
+  contract_no: CT-00017
+- id: contract-CT-00017-2.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 针对客户的设备或行业场景，服务方具体提供哪些服务？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-3.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 到期不提出异议会怎样续约，下一年度按什么金额收费？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '3.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-4.2-paraphrase
+  kind: paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 月度在线率采用什么口径计算？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '4.2'
+  contract_no: CT-00017
+- id: contract-CT-00017-table-sla
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  contract_no: CT-00017
+- id: contract-CT-00017-table-penalty
+  kind: table_lookup
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2025-07-23'
+  query: 服务费减免阶梯分为哪几档，各档减免比例和适用区间是什么？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  contract_no: CT-00017
+- id: contract-CT-00001-version-before
+  kind: version_override
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-04-01'
+  query: 单次事故和年度累计的服务费减免上限分别是多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  contract_no: CT-00001
+  forbidden:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+- id: contract-CT-00001-version-after
+  kind: version_override
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 现在单次事故和年度累计的服务费减免上限分别是多少？
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  contract_no: CT-00001
+  forbidden:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+- id: contract-CT-00001-multi-hop
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 服务未达标时减免金额如何计算？补充协议对单次事故和年度累计减免上限做了哪些调整？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  contract_no: CT-00001
+- id: contract-CT-00007-multi-hop
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-08-01'
+  query: P1 响应时限和恢复时限是多少？医疗行业范围包含哪些内容？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '2.2'
+  contract_no: CT-00007
+- id: policy-DATA-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规数据导出与共享单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-DATA-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规数据导出与共享单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-DATA-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-DATA-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规数据导出与共享单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-DATA-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-DATA-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规数据导出与共享单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-DATA-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-DATA-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规数据导出与共享单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-DATA-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-DATA-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 数据导出审批单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-DATA-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 涉及患者标识或个人信息的数据导出，脱敏后由谁复核？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-DATA-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 数据分类目录由谁维护，多久复核一次？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '3.3'
+- id: policy-DATA-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 数据安全审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: table:表 1 数据安全审批权限表
+- id: policy-CHANGE-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规生产变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-CHANGE-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规生产变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-CHANGE-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-CHANGE-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规生产变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-CHANGE-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-CHANGE-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规生产变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-CHANGE-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-CHANGE-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规生产变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-CHANGE-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-CHANGE-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 生产变更申请单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-CHANGE-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 重大变更的回滚预案和回滚时限有什么要求？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-CHANGE-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 生产变更申请材料不完整时，应在几个工作日内一次性告知补正？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '4.2'
+- id: policy-CHANGE-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 变更发布审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: table:表 1 变更发布审批权限表
+- id: policy-INCIDENT-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规故障应急处置单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-INCIDENT-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规故障应急处置单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-INCIDENT-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-INCIDENT-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规故障应急处置单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-INCIDENT-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-INCIDENT-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规故障应急处置单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-INCIDENT-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-INCIDENT-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规故障应急处置单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-INCIDENT-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-INCIDENT-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 故障应急处置记录单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-INCIDENT-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: P1 级故障初步通报和复盘报告时限要求是什么？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-INCIDENT-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 应急处置结束后多久内提交事件报告和补报材料？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '7.4'
+- id: policy-INCIDENT-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 故障应急审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: table:表 1 故障应急审批权限表
+- id: policy-SERVICE-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规客户工单处理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-SERVICE-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规客户工单处理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-SERVICE-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-SERVICE-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规客户工单处理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-SERVICE-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-SERVICE-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规客户工单处理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-SERVICE-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-SERVICE-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规客户工单处理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-SERVICE-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-SERVICE-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 客户工单处理单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-SERVICE-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 超时未响应的工单如何升级，投诉类工单多久完成客户回访？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-SERVICE-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 发现工单超时或客户投诉升级线索应在多长时间内报告？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '6.3'
+- id: policy-SERVICE-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 客户服务审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: table:表 1 客户服务审批权限表
+- id: policy-BILLING-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规费用减免与结算单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-BILLING-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规费用减免与结算单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-BILLING-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-BILLING-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规费用减免与结算单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-BILLING-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-BILLING-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规费用减免与结算单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-BILLING-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-BILLING-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规费用减免与结算单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-BILLING-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-BILLING-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 费用减免申请单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-BILLING-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 费用减免申请超过审批权限时由谁复核后方可开票？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-BILLING-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 申请费用减免与结算时材料不完整的，应在几个工作日内一次性告知补正？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '4.2'
+- id: policy-BILLING-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 计费结算审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: table:表 1 计费结算审批权限表
+- id: policy-METRIC-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规指标口径变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-METRIC-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规指标口径变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-METRIC-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-METRIC-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规指标口径变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-METRIC-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-METRIC-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规指标口径变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-METRIC-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-METRIC-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规指标口径变更单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-METRIC-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-METRIC-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 指标口径变更申请单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-METRIC-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 同名指标口径发生冲突时以哪个版本为准，报表如何标注？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-METRIC-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 申请指标口径变更应提交什么材料，应附哪些文件？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '4.2'
+- id: policy-METRIC-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 指标口径审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: table:表 1 指标口径审批权限表
+- id: policy-ACCESS-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规账号权限授予单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-ACCESS-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规账号权限授予单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-ACCESS-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-ACCESS-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规账号权限授予单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-ACCESS-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-ACCESS-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规账号权限授予单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-ACCESS-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-ACCESS-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规账号权限授予单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-ACCESS-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-ACCESS-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 账号权限申请单、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-ACCESS-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 员工离岗或转岗后多久回收权限，特权账号多久复核一次？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-ACCESS-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 临时授权有效期最长不超过多久，到期后如何处理？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '7.2'
+- id: policy-ACCESS-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 账号权限审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: table:表 1 账号权限审批权限表
+- id: policy-VENDOR-HD-threshold-v1
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2025-06-01'
+  query: 常规供应商准入与外包管理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V1.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-VENDOR-HD-threshold-v2
+  kind: policy_version_override
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规供应商准入与外包管理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '5.1'
+  forbidden:
+  - doc_id: POL-VENDOR-HD
+    version: V1.0
+    source_unit: '5.1'
+- id: policy-VENDOR-HN-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-south
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 常规供应商准入与外包管理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-VENDOR-HN
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-VENDOR-JR-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-finance
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规供应商准入与外包管理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-VENDOR-JR
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-VENDOR-ZW-threshold-v2
+  kind: policy_threshold
+  doc_type: policy
+  tenant: tenant-gov
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 常规供应商准入与外包管理单次阈值不超过多少，由谁审批？
+  expected:
+  - doc_id: POL-VENDOR-ZW
+    version: V2.0
+    source_unit: '5.1'
+- id: policy-VENDOR-HD-retention-v2
+  kind: policy_retention
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 供应商准入评估表、审批意见与操作日志至少留存多少天？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '5.4'
+- id: policy-VENDOR-HD-rule-v2
+  kind: policy_rule
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 外包人员入场前须签署什么并通过什么评估？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '5.2'
+- id: policy-VENDOR-HD-extra-v2
+  kind: policy_section
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 采购负责人多久对供应商准入与外包管理开展一次专项检查？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '8.1'
+- id: policy-VENDOR-HD-table-v2
+  kind: policy_table
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 供应商外包审批权限表中常规事项和超阈值事项的审批人及办理时限是什么？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: table:表 1 供应商外包审批权限表

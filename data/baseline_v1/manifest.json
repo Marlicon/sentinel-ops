@@ -1,0 +1,793 @@
+{
+  "datasetVersion": "sentinelops_data_v1.1",
+  "releaseDate": "2026-12-21",
+  "randomSeed": 20261218,
+  "generatorVersion": "1.1.0",
+  "generator": {
+    "entry": "scripts/build_data_baseline_v1.py",
+    "package": "scripts/data_v1",
+    "version": "1.1.0"
+  },
+  "asOfDate": "2026-09-30",
+  "window": {
+    "start": "2025-07-01",
+    "end": "2026-09-30"
+  },
+  "tableCount": 18,
+  "totalRows": 318403,
+  "tables": [
+    {
+      "name": "enterprise_customer",
+      "row_count": 72,
+      "checksum_sha256": "9088f727add1245df22217927f97052df8af05f5e25c5d3619233e398fbfb783",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "product_package",
+      "row_count": 8,
+      "checksum_sha256": "2eb7c84816794e09213d48b6b9952342d0c4e6e7c67ec1f6f7c9a681d7b6ef6b",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "marketing_campaign",
+      "row_count": 54,
+      "checksum_sha256": "7221eec268b22ddc448b1e56de637bfcbaef67cf08463a9f520deac9e207b02c",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "user_account",
+      "row_count": 16,
+      "checksum_sha256": "78a0e047f03f7934a42cb0d33babb69c0f1b9b44ff512aae2ff278a53cc9ea64",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "user_role",
+      "row_count": 2,
+      "checksum_sha256": "8c7bf4bf1d36466436ec7057f36a69f6efb71a17d3894faf9017940619154aef",
+      "primary_key": [
+        "user_id",
+        "role_code"
+      ]
+    },
+    {
+      "name": "customer_manager_assignment",
+      "row_count": 72,
+      "checksum_sha256": "cf7e22b313577da9a2efd20753a049cecabbc8e12b2c0076227ec8c36dc4ff69",
+      "primary_key": [
+        "enterprise_id",
+        "manager_id"
+      ]
+    },
+    {
+      "name": "sales_lead",
+      "row_count": 216,
+      "checksum_sha256": "5d106c512003399f365ebcf5a85af8558ff1f02c61b351214dd96205319fcfab",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "sales_order",
+      "row_count": 864,
+      "checksum_sha256": "b1ca4820441364bb1b66a6df3feb35f8ca9e5bdb69bfb0e45d232cc0fbf43c77",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "ordered_at",
+      "time_span": {
+        "min": "2025-07-01 15:02:36",
+        "max": "2026-09-30 15:38:35"
+      }
+    },
+    {
+      "name": "service_contract",
+      "row_count": 560,
+      "checksum_sha256": "9f3d900dd7dc52cff8df0589045e27252173cbec60370a5cb8336bca1f9fa49e",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "start_date",
+      "time_span": {
+        "min": "2025-07-04",
+        "max": "2026-09-30"
+      }
+    },
+    {
+      "name": "service_ticket",
+      "row_count": 1728,
+      "checksum_sha256": "3a4734f4c417e972dc0e5d2f91c59e26e29530ea20320b38339bac3776f087ac",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "created_at",
+      "time_span": {
+        "min": "2025-07-15 03:59:31",
+        "max": "2026-09-29 12:53:53"
+      }
+    },
+    {
+      "name": "ticket_satisfaction",
+      "row_count": 720,
+      "checksum_sha256": "21df7569701f320cf9252bfe52c353a80b6989dd289d45e60245ce221788bed6",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "created_at",
+      "time_span": {
+        "min": "2025-07-19 13:36:10",
+        "max": "2026-09-18 01:12:01"
+      }
+    },
+    {
+      "name": "agent_metric_daily",
+      "row_count": 308422,
+      "checksum_sha256": "2cbc01d84e01d0ee3b33b5bc136378c6dfaf849ae9a1851fdda799372d78def9",
+      "primary_key": [
+        "id"
+      ],
+      "time_column": "stat_date",
+      "time_span": {
+        "min": "2025-07-01",
+        "max": "2026-09-30"
+      }
+    },
+    {
+      "name": "agent_runtime_anomaly",
+      "row_count": 50,
+      "checksum_sha256": "cbee83a703c0126d1665745cd607cf3cf44fcc1c3b0af6d14f6aab34a7399dc8",
+      "primary_key": [
+        "case_id"
+      ],
+      "time_column": "detected_at",
+      "time_span": {
+        "min": "2025-08-22 08:00:00",
+        "max": "2026-09-26 08:00:00"
+      }
+    },
+    {
+      "name": "contract_document",
+      "row_count": 24,
+      "checksum_sha256": "abf0f9b549d558f8e41a47986258e7eae4792c0c7406d0970e3d831495587410",
+      "primary_key": [
+        "document_id"
+      ]
+    },
+    {
+      "name": "contract_version",
+      "row_count": 37,
+      "checksum_sha256": "dfb00a0be01cdcadb601974bd1d2ac6f66b330af85adcb66ba5f55e9aa8ed842",
+      "primary_key": [
+        "version_id"
+      ],
+      "time_column": "effective_from",
+      "time_span": {
+        "min": "2025-07-05",
+        "max": "2026-06-25"
+      }
+    },
+    {
+      "name": "contract_clause",
+      "row_count": 5151,
+      "checksum_sha256": "a764924852dd80bb692bcbe299efd6004ff2f8c6f51491ee09daae1047ff7605",
+      "primary_key": [
+        "clause_id"
+      ]
+    },
+    {
+      "name": "contract_sla_term",
+      "row_count": 259,
+      "checksum_sha256": "ee7db6dd7102dcb981ec24d024e0e53b66fd085230095b6c1997388dc7346949",
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract_penalty_tier",
+      "row_count": 148,
+      "checksum_sha256": "57ef8ba35f148b5a95d8f56a0c6b3d9f96df8aab243a72942fffdc72e27d43e9",
+      "primary_key": [
+        "id"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "anomaly_events.jsonl",
+      "bytes": 61418,
+      "sha256": "4371d6c0532d93b580b4eef7ac19cc7de3fef6ff02f4fabef3ae47055b030ac9"
+    },
+    {
+      "path": "catalog/data_dictionary.json",
+      "bytes": 145660,
+      "sha256": "46e2410583f7d21fe166694dfa98f01c075392f04fe1ca97bcb9785f6e133326"
+    },
+    {
+      "path": "catalog/metric_catalog.json",
+      "bytes": 13080,
+      "sha256": "c8ed19045537b34b087bb5f5ec5545dfd1acb6ff13f8b38cd9fc9d46a4e41d84"
+    },
+    {
+      "path": "contract_files/CT-00001_V1.0_main.pdf",
+      "bytes": 46036,
+      "sha256": "97a86b22ad57d0085a6f33ebcdb766b678ad4a69a30d3d124549afa5be72a77c"
+    },
+    {
+      "path": "contract_files/CT-00001_V2.0_supplement.pdf",
+      "bytes": 6991,
+      "sha256": "3fe449acfa4ae445574213381669b3fe1feae8144f578d171d4a162956404dce"
+    },
+    {
+      "path": "contract_files/CT-00001_V3.0_supplement.docx",
+      "bytes": 38972,
+      "sha256": "9ade00d79d9c26c9c51f71acc6522ddeec724e23d0a4981dcf7e38ed314a2bec"
+    },
+    {
+      "path": "contract_files/CT-00003_V1.0_main.docx",
+      "bytes": 54004,
+      "sha256": "e05a7601628932d1a2d4287a3f029187e865d90c41cf08c8818102074e334998"
+    },
+    {
+      "path": "contract_files/CT-00003_V2.0_supplement.pdf",
+      "bytes": 6971,
+      "sha256": "c5c12b5737d27528b15681ff51dc6a34071691de61fef06eec446009da380c48"
+    },
+    {
+      "path": "contract_files/CT-00005_V1.0_main.pdf",
+      "bytes": 45936,
+      "sha256": "5bcc0d12b07c53474f16b8ebd5b2e4bc9bc102f1610f4b4b70a075cd3a714542"
+    },
+    {
+      "path": "contract_files/CT-00005_V2.0_supplement.docx",
+      "bytes": 38962,
+      "sha256": "40488ccbc519adbc73127a5b30d78193731295abfd33c9be3d6b1ea209a10469"
+    },
+    {
+      "path": "contract_files/CT-00005_V3.0_supplement.pdf",
+      "bytes": 7034,
+      "sha256": "8d72e8ddf8d03fbf01896ab67f9c78d40d2728ab534173030f679c79909b6de2"
+    },
+    {
+      "path": "contract_files/CT-00007_V1.0_main.docx",
+      "bytes": 54002,
+      "sha256": "5bb80830d6db255e344bc07eafbeed15f867b13e3e93643a9f3f288b1224383f"
+    },
+    {
+      "path": "contract_files/CT-00007_V2.0_supplement.docx",
+      "bytes": 38957,
+      "sha256": "ba189c22afb78a334f3e670c8fd6689aca96e84dbce1c49cc1c38580816e929f"
+    },
+    {
+      "path": "contract_files/CT-00009_V1.0_main.pdf",
+      "bytes": 45898,
+      "sha256": "4965852339e82b4d0138b75d9a099de57e74fc917c0d5b17c313fc22fb4a129b"
+    },
+    {
+      "path": "contract_files/CT-00009_V2.0_supplement.pdf",
+      "bytes": 6964,
+      "sha256": "449a720dd2b8953a934827d331706d1e46ad66d304a448933d3f1d0ee9259b65"
+    },
+    {
+      "path": "contract_files/CT-00011_V1.0_main.pdf",
+      "bytes": 45959,
+      "sha256": "bf2244c5e101109c12ade117e5296f526ad27acdd9f918a3e23537132489799a"
+    },
+    {
+      "path": "contract_files/CT-00011_V2.0_supplement.docx",
+      "bytes": 38941,
+      "sha256": "d9fb5d6b5c21821e932c76cfefde6de9f53d4f085b8a7f1287539d95bfe9c9f7"
+    },
+    {
+      "path": "contract_files/CT-00011_V3.0_supplement.pdf",
+      "bytes": 6963,
+      "sha256": "db47593a61d5c3df60aa18aa7348c4d14bd84ee48c29483aedb810245cf560c0"
+    },
+    {
+      "path": "contract_files/CT-00013_V1.0_main.docx",
+      "bytes": 54062,
+      "sha256": "9aff0b99a9e014fbea299d258d7f8617ad2a4678d4743b3c3be0fe1f258a97c6"
+    },
+    {
+      "path": "contract_files/CT-00013_V2.0_supplement.pdf",
+      "bytes": 7005,
+      "sha256": "ad15de306baf5c29a491643c8461ff8e3e9cfcc22ee7b2ed99ce53ab039e367c"
+    },
+    {
+      "path": "contract_files/CT-00015_V1.0_main.pdf",
+      "bytes": 46035,
+      "sha256": "b7d4349df96652c9cfb345e1d02d5c54993ae6e4145bd71fcad5795d86c86034"
+    },
+    {
+      "path": "contract_files/CT-00015_V2.0_supplement.docx",
+      "bytes": 38964,
+      "sha256": "1cea3570252971fbf0cd38784fca138c53f06c0f76b3e861bff3f085a636fd1d"
+    },
+    {
+      "path": "contract_files/CT-00017_V1.0_main.docx",
+      "bytes": 53945,
+      "sha256": "ea343165b64fcee06b9c93d53a64c34dfbdb2fe3c20f86033055579ba1dbd121"
+    },
+    {
+      "path": "contract_files/CT-00017_V2.0_supplement.pdf",
+      "bytes": 6989,
+      "sha256": "9c486ba680fba546655ef35273bf578af356d296f5ede49b892be9879edf129c"
+    },
+    {
+      "path": "contract_files/CT-00019_V1.0_main.pdf",
+      "bytes": 46041,
+      "sha256": "a4cd12a83c76415f98a15c6295391c14490d959f098a36605981fb23a5e6af7a"
+    },
+    {
+      "path": "contract_files/CT-00019_V2.0_supplement.pdf",
+      "bytes": 6984,
+      "sha256": "c9e729fa8a54090867aaec388f6b71024855993fbc3087a95ea0f904b5218077"
+    },
+    {
+      "path": "contract_files/CT-00021_V1.0_main.pdf",
+      "bytes": 46043,
+      "sha256": "a17e3d029f8881abff509959e7ff0e53db106e94070eeb140b193539df483bd9"
+    },
+    {
+      "path": "contract_files/CT-00023_V1.0_main.docx",
+      "bytes": 54039,
+      "sha256": "269e2799692d6155ba4b3f5e9f6b0b311a1d1883fdde0663fa200f1c579dc4ea"
+    },
+    {
+      "path": "contract_files/CT-00025_V1.0_main.pdf",
+      "bytes": 45984,
+      "sha256": "929fc9eab13c1d5dbdaac3067319905117f27682553a916116ef3e33daa3d8d8"
+    },
+    {
+      "path": "contract_files/CT-00027_V1.0_main.docx",
+      "bytes": 53990,
+      "sha256": "e787a1e416c08b9d22dd1fb129254a44b34eecc6d16c761678132866f027c95a"
+    },
+    {
+      "path": "contract_files/CT-00029_V1.0_main.pdf",
+      "bytes": 45980,
+      "sha256": "7125a630601593dcfb4cbce1458c18308aa8a420ccf1083ed5c0b94418294f7b"
+    },
+    {
+      "path": "contract_files/CT-00031_V1.0_main.docx",
+      "bytes": 54001,
+      "sha256": "ad7c91c2b0aa7c40ffca3afc53d0daf7d7d96c162e2c82ba3cd6186ada8b4b20"
+    },
+    {
+      "path": "contract_files/CT-00033_V1.0_main.pdf",
+      "bytes": 46007,
+      "sha256": "a3d4800b4e14ce2d485ca5250b6cb7230f519c9720edf1127184e708abb84a7e"
+    },
+    {
+      "path": "contract_files/CT-00035_V1.0_main.docx",
+      "bytes": 53996,
+      "sha256": "fe4619b14374dd18ed1b3729ea246da4d85192b4c539bed9b6d82fcf55fe560f"
+    },
+    {
+      "path": "contract_files/CT-00037_V1.0_main.pdf",
+      "bytes": 46068,
+      "sha256": "46c8b4208b6dbbcb56eff81a17fd2b6b5286d46a545424b0042af4a0982cd2de"
+    },
+    {
+      "path": "contract_files/CT-00039_V1.0_main.docx",
+      "bytes": 54052,
+      "sha256": "de657c05f2bde865f3f77e3849dfdb613e0bf0d8f17d59207d666ae3dfff62c4"
+    },
+    {
+      "path": "contract_files/CT-00041_V1.0_main.pdf",
+      "bytes": 45974,
+      "sha256": "b413477d6635d3f4c861dfe5aff3b813bc424f26dc58ed0acde5360956b7285d"
+    },
+    {
+      "path": "contract_files/CT-00043_V1.0_main.docx",
+      "bytes": 54009,
+      "sha256": "c99af618223a6e0b1d23299039e7a800ecf3ec6dd2e921fcc3f3fb779273c8d8"
+    },
+    {
+      "path": "contract_files/CT-00045_V1.0_main.pdf",
+      "bytes": 45947,
+      "sha256": "1b93a9f76db3c5f732d619ab6d3ee790421243361b03568e9a321dcd2b01b30a"
+    },
+    {
+      "path": "contract_files/CT-00047_V1.0_main.docx",
+      "bytes": 53992,
+      "sha256": "3ddb74bf2916c234df1745e1b889050330d8c0676db5822c0b4f5fea38b71552"
+    },
+    {
+      "path": "dq_report.json",
+      "bytes": 34097,
+      "sha256": "011d11d0724fb122e18cc11971653f659c068c88542ea64b22e7387d45cdaa32"
+    },
+    {
+      "path": "overlay/demo_four_role_accounts.sql",
+      "bytes": 1616,
+      "sha256": "942ec7dbe578e0a8880dce4fe0cc0763846190b3e84e230abc247b52fa3bdd5d"
+    },
+    {
+      "path": "overlay/README.md",
+      "bytes": 853,
+      "sha256": "ea48f32d19a190fd28c6408b86d28ec6dd806dfb0a7fc1ce90e1869b28402d32"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6222,
+      "sha256": "f18578f60c779d9b52790cfe9eba6d796077144fbbe24795739d13bef9da8ae3"
+    },
+    {
+      "path": "runtime_anomalies.jsonl",
+      "bytes": 21874,
+      "sha256": "79f2c07923f41179b0737ba7e9cd74f55d1c72cc5e075524ca526b50a564882e"
+    },
+    {
+      "path": "sentinelops_data_v1.sqlite",
+      "bytes": 68235264,
+      "sha256": "b384f2b0c4c4db8d288b29af73b1f8851bb561a576a5e472765cf918ee1bfeda"
+    },
+    {
+      "path": "sql/01_business_data.sql.gz",
+      "bytes": 117971,
+      "sha256": "bce1b042686ad985c3054d25780c892f58a6e51a53696a512e8c14218acb1103"
+    },
+    {
+      "path": "sql/02_contract_data.sql.gz",
+      "bytes": 356650,
+      "sha256": "0e5ccb68de2007e29822f3d5ebc09ffd8a91278149fd25b447a62dbbaf579f80"
+    },
+    {
+      "path": "sql/03_agent_analytics.sql.gz",
+      "bytes": 2004181,
+      "sha256": "b8b846f15044e431ee77cb83302a30e251918c0f92319f272e232d0db218c78f"
+    },
+    {
+      "path": "sql/04_gateway_metric_definitions.sql.gz",
+      "bytes": 2098,
+      "sha256": "5cb0fdf68e27d7eb03c237053c992775a35a79e847d22c915066d4bc0f9a2094"
+    }
+  ],
+  "tenantUserScope": {
+    "loginRoles": [
+      "OPS_ADMIN"
+    ],
+    "baselineLoginAccounts": [
+      {
+        "username": "ops_admin",
+        "role": "OPS_ADMIN"
+      },
+      {
+        "username": "ops_admin_2",
+        "role": "OPS_ADMIN"
+      }
+    ],
+    "referenceUsers": {
+      "customerManagers": 6,
+      "serviceAgents": 6,
+      "enterpriseAdmins": 2
+    },
+    "userAccountRows": 16,
+    "userRoleRows": 2,
+    "customerManagerAssignmentRows": 72,
+    "noServiceAccount": true,
+    "demoOverlay": {
+      "includedInBaseline": false,
+      "accounts": [
+        "demo_ops_admin",
+        "demo_manager",
+        "demo_enterprise_admin",
+        "demo_service_agent"
+      ],
+      "roles": [
+        "OPS_ADMIN",
+        "CUSTOMER_MANAGER",
+        "ENTERPRISE_ADMIN",
+        "SERVICE_AGENT"
+      ],
+      "file": "overlay/demo_four_role_accounts.sql"
+    }
+  },
+  "metricCatalog": {
+    "catalogVersion": "sentinelops_metrics_v1.0.0",
+    "definitionVersion": 2,
+    "count": 10,
+    "file": "catalog/metric_catalog.json",
+    "sha256": "c8ed19045537b34b087bb5f5ec5545dfd1acb6ff13f8b38cd9fc9d46a4e41d84"
+  },
+  "dataDictionary": {
+    "file": "catalog/data_dictionary.json",
+    "sha256": "46e2410583f7d21fe166694dfa98f01c075392f04fe1ca97bcb9785f6e133326",
+    "dictionaryVersion": "sentinelops_data_v1.1.catalog.1.0.0",
+    "text2sqlAllowedTables": 16,
+    "functionWhitelist": {
+      "aggregates": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MIN",
+        "MAX"
+      ],
+      "scalar": [
+        "ROUND",
+        "ABS",
+        "COALESCE",
+        "NULLIF",
+        "DATE",
+        "DATE_FORMAT",
+        "YEAR",
+        "MONTH",
+        "QUARTER",
+        "DAY"
+      ],
+      "notes": [
+        "COUNT(*) 允许；SELECT * / table.* 投影禁止，必须显式列出白名单列。",
+        "日期/时间条件用字面量（如 '2026-09-30'），禁止 NOW()/CURRENT_DATE 等非确定函数。",
+        "聚合函数仅允许上述 5 类；标量/日期函数仅允许上述 10 个；新增需评审。"
+      ]
+    }
+  },
+  "anomalyGroundTruth": {
+    "count": 50,
+    "families": {
+      "FIRMWARE_ONBOARDING": 10,
+      "SLA_BREACH": 10,
+      "SATISFACTION_DROP": 10,
+      "CAMPAIGN_EXPIRY": 10,
+      "CONTRACT_RISK": 10
+    },
+    "eventsFile": "anomaly_events.jsonl",
+    "eventsSha256": "4371d6c0532d93b580b4eef7ac19cc7de3fef6ff02f4fabef3ae47055b030ac9",
+    "runtimeFile": "runtime_anomalies.jsonl",
+    "runtimeSha256": "79f2c07923f41179b0737ba7e9cd74f55d1c72cc5e075524ca526b50a564882e",
+    "caseIdRange": "CASE-101..CASE-150（重新发放，不复用 pre_v1 的 CASE-001..045）",
+    "observedValueDefinition": "同 scope、同指标声明聚合（SUM 或 AVG）在观察窗口 L 天与前一个等长 L 天窗口的值；可用 agent_metric_daily 复算"
+  },
+  "contractFacts": {
+    "documents": 24,
+    "versions": 37,
+    "mainVersions": 24,
+    "supplementVersions": 13,
+    "clauses": 5151,
+    "slaTermRows": 259,
+    "penaltyTierRows": 148,
+    "mainClausesPerContract": 200,
+    "supplementClausesPerContract": 27,
+    "tablesPerMain": 8,
+    "contractTextBaseline": "new_specs_2026-12-17_expanded",
+    "contractFiles": [
+      {
+        "file": "CT-00001_V1.0_main.pdf",
+        "bytes": 46036,
+        "sha256": "97a86b22ad57d0085a6f33ebcdb766b678ad4a69a30d3d124549afa5be72a77c"
+      },
+      {
+        "file": "CT-00001_V2.0_supplement.pdf",
+        "bytes": 6991,
+        "sha256": "3fe449acfa4ae445574213381669b3fe1feae8144f578d171d4a162956404dce"
+      },
+      {
+        "file": "CT-00001_V3.0_supplement.docx",
+        "bytes": 38972,
+        "sha256": "9ade00d79d9c26c9c51f71acc6522ddeec724e23d0a4981dcf7e38ed314a2bec"
+      },
+      {
+        "file": "CT-00003_V1.0_main.docx",
+        "bytes": 54004,
+        "sha256": "e05a7601628932d1a2d4287a3f029187e865d90c41cf08c8818102074e334998"
+      },
+      {
+        "file": "CT-00003_V2.0_supplement.pdf",
+        "bytes": 6971,
+        "sha256": "c5c12b5737d27528b15681ff51dc6a34071691de61fef06eec446009da380c48"
+      },
+      {
+        "file": "CT-00005_V1.0_main.pdf",
+        "bytes": 45936,
+        "sha256": "5bcc0d12b07c53474f16b8ebd5b2e4bc9bc102f1610f4b4b70a075cd3a714542"
+      },
+      {
+        "file": "CT-00005_V2.0_supplement.docx",
+        "bytes": 38962,
+        "sha256": "40488ccbc519adbc73127a5b30d78193731295abfd33c9be3d6b1ea209a10469"
+      },
+      {
+        "file": "CT-00005_V3.0_supplement.pdf",
+        "bytes": 7034,
+        "sha256": "8d72e8ddf8d03fbf01896ab67f9c78d40d2728ab534173030f679c79909b6de2"
+      },
+      {
+        "file": "CT-00007_V1.0_main.docx",
+        "bytes": 54002,
+        "sha256": "5bb80830d6db255e344bc07eafbeed15f867b13e3e93643a9f3f288b1224383f"
+      },
+      {
+        "file": "CT-00007_V2.0_supplement.docx",
+        "bytes": 38957,
+        "sha256": "ba189c22afb78a334f3e670c8fd6689aca96e84dbce1c49cc1c38580816e929f"
+      },
+      {
+        "file": "CT-00009_V1.0_main.pdf",
+        "bytes": 45898,
+        "sha256": "4965852339e82b4d0138b75d9a099de57e74fc917c0d5b17c313fc22fb4a129b"
+      },
+      {
+        "file": "CT-00009_V2.0_supplement.pdf",
+        "bytes": 6964,
+        "sha256": "449a720dd2b8953a934827d331706d1e46ad66d304a448933d3f1d0ee9259b65"
+      },
+      {
+        "file": "CT-00011_V1.0_main.pdf",
+        "bytes": 45959,
+        "sha256": "bf2244c5e101109c12ade117e5296f526ad27acdd9f918a3e23537132489799a"
+      },
+      {
+        "file": "CT-00011_V2.0_supplement.docx",
+        "bytes": 38941,
+        "sha256": "d9fb5d6b5c21821e932c76cfefde6de9f53d4f085b8a7f1287539d95bfe9c9f7"
+      },
+      {
+        "file": "CT-00011_V3.0_supplement.pdf",
+        "bytes": 6963,
+        "sha256": "db47593a61d5c3df60aa18aa7348c4d14bd84ee48c29483aedb810245cf560c0"
+      },
+      {
+        "file": "CT-00013_V1.0_main.docx",
+        "bytes": 54062,
+        "sha256": "9aff0b99a9e014fbea299d258d7f8617ad2a4678d4743b3c3be0fe1f258a97c6"
+      },
+      {
+        "file": "CT-00013_V2.0_supplement.pdf",
+        "bytes": 7005,
+        "sha256": "ad15de306baf5c29a491643c8461ff8e3e9cfcc22ee7b2ed99ce53ab039e367c"
+      },
+      {
+        "file": "CT-00015_V1.0_main.pdf",
+        "bytes": 46035,
+        "sha256": "b7d4349df96652c9cfb345e1d02d5c54993ae6e4145bd71fcad5795d86c86034"
+      },
+      {
+        "file": "CT-00015_V2.0_supplement.docx",
+        "bytes": 38964,
+        "sha256": "1cea3570252971fbf0cd38784fca138c53f06c0f76b3e861bff3f085a636fd1d"
+      },
+      {
+        "file": "CT-00017_V1.0_main.docx",
+        "bytes": 53945,
+        "sha256": "ea343165b64fcee06b9c93d53a64c34dfbdb2fe3c20f86033055579ba1dbd121"
+      },
+      {
+        "file": "CT-00017_V2.0_supplement.pdf",
+        "bytes": 6989,
+        "sha256": "9c486ba680fba546655ef35273bf578af356d296f5ede49b892be9879edf129c"
+      },
+      {
+        "file": "CT-00019_V1.0_main.pdf",
+        "bytes": 46041,
+        "sha256": "a4cd12a83c76415f98a15c6295391c14490d959f098a36605981fb23a5e6af7a"
+      },
+      {
+        "file": "CT-00019_V2.0_supplement.pdf",
+        "bytes": 6984,
+        "sha256": "c9e729fa8a54090867aaec388f6b71024855993fbc3087a95ea0f904b5218077"
+      },
+      {
+        "file": "CT-00021_V1.0_main.pdf",
+        "bytes": 46043,
+        "sha256": "a17e3d029f8881abff509959e7ff0e53db106e94070eeb140b193539df483bd9"
+      },
+      {
+        "file": "CT-00023_V1.0_main.docx",
+        "bytes": 54039,
+        "sha256": "269e2799692d6155ba4b3f5e9f6b0b311a1d1883fdde0663fa200f1c579dc4ea"
+      },
+      {
+        "file": "CT-00025_V1.0_main.pdf",
+        "bytes": 45984,
+        "sha256": "929fc9eab13c1d5dbdaac3067319905117f27682553a916116ef3e33daa3d8d8"
+      },
+      {
+        "file": "CT-00027_V1.0_main.docx",
+        "bytes": 53990,
+        "sha256": "e787a1e416c08b9d22dd1fb129254a44b34eecc6d16c761678132866f027c95a"
+      },
+      {
+        "file": "CT-00029_V1.0_main.pdf",
+        "bytes": 45980,
+        "sha256": "7125a630601593dcfb4cbce1458c18308aa8a420ccf1083ed5c0b94418294f7b"
+      },
+      {
+        "file": "CT-00031_V1.0_main.docx",
+        "bytes": 54001,
+        "sha256": "ad7c91c2b0aa7c40ffca3afc53d0daf7d7d96c162e2c82ba3cd6186ada8b4b20"
+      },
+      {
+        "file": "CT-00033_V1.0_main.pdf",
+        "bytes": 46007,
+        "sha256": "a3d4800b4e14ce2d485ca5250b6cb7230f519c9720edf1127184e708abb84a7e"
+      },
+      {
+        "file": "CT-00035_V1.0_main.docx",
+        "bytes": 53996,
+        "sha256": "fe4619b14374dd18ed1b3729ea246da4d85192b4c539bed9b6d82fcf55fe560f"
+      },
+      {
+        "file": "CT-00037_V1.0_main.pdf",
+        "bytes": 46068,
+        "sha256": "46c8b4208b6dbbcb56eff81a17fd2b6b5286d46a545424b0042af4a0982cd2de"
+      },
+      {
+        "file": "CT-00039_V1.0_main.docx",
+        "bytes": 54052,
+        "sha256": "de657c05f2bde865f3f77e3849dfdb613e0bf0d8f17d59207d666ae3dfff62c4"
+      },
+      {
+        "file": "CT-00041_V1.0_main.pdf",
+        "bytes": 45974,
+        "sha256": "b413477d6635d3f4c861dfe5aff3b813bc424f26dc58ed0acde5360956b7285d"
+      },
+      {
+        "file": "CT-00043_V1.0_main.docx",
+        "bytes": 54009,
+        "sha256": "c99af618223a6e0b1d23299039e7a800ecf3ec6dd2e921fcc3f3fb779273c8d8"
+      },
+      {
+        "file": "CT-00045_V1.0_main.pdf",
+        "bytes": 45947,
+        "sha256": "1b93a9f76db3c5f732d619ab6d3ee790421243361b03568e9a321dcd2b01b30a"
+      },
+      {
+        "file": "CT-00047_V1.0_main.docx",
+        "bytes": 53992,
+        "sha256": "3ddb74bf2916c234df1745e1b889050330d8c0676db5822c0b4f5fea38b71552"
+      }
+    ]
+  },
+  "ticketFacts": {
+    "total": 1728,
+    "statusCounts": {
+      "OPEN": 144,
+      "IN_PROGRESS": 216,
+      "RESOLVED": 432,
+      "CLOSED": 936
+    },
+    "resolvedOrClosed": 1368,
+    "slaBreachCount": 288,
+    "slaBreachRate": 0.210526,
+    "satisfactionRows": 720,
+    "closedWithSatisfactionRate": 0.769231
+  },
+  "sqlImport": {
+    "order": [
+      "sql/01_business_data.sql.gz",
+      "sql/02_contract_data.sql.gz",
+      "sql/03_agent_analytics.sql.gz"
+    ],
+    "gatewayFile": "sql/04_gateway_metric_definitions.sql.gz",
+    "schemaMigration": "项目一/sql/migration-sentinelops-data-v1-schema.sql",
+    "overlay": "overlay/demo_four_role_accounts.sql",
+    "command": "python scripts/import_data_v1_to_project_one.py --pack data/baseline_v1",
+    "requiresTruncate": true,
+    "backup": "项目/_archive/pre_v1_20261218/"
+  },
+  "verification": {
+    "reportFile": "dq_report.json",
+    "passed": true,
+    "sha256": "011d11d0724fb122e18cc11971653f659c068c88542ea64b22e7387d45cdaa32"
+  },
+  "decisions": {
+    "contractVersion": "每版生效快照；补充协议显式变更覆盖；可用性目标变化时阶梯按 目标/目标-0.50/目标-1.00 重算",
+    "metricGrain": "按业务事实逐行观测（SUM/AVG(value) 与事实可对账）",
+    "metricDefinitions": "见 catalog/metric_catalog.json；9 条口径按用户 2026-12-18 确认冻结",
+    "demoAccounts": "4 个四角色演示账号在 overlay/，不进基线"
+  },
+  "notes": [
+    "旧 snapshot.db、contracts.sqlite、旧指标/异常 seed、旧报告只作 pre_v1/corpus v1 历史；v1.1 生成器不读旧 snapshot/contracts.sqlite 作事实。",
+    "合同层 2026-12-21 按新文本重出：24 主合同各 20 条 200 款 + 8 张表、13 份补充协议各 6 条 27 款，全部由当前 specs/specs_v1 确定性渲染；不再保留旧 23 个锚点的 35/8 款旧文本。",
+    "marketing_campaign.region 是 v1 新增列（满足活动关联同区域校验）；service_contract.order_id 在 v1 中唯一。",
+    "contract_clause.confidence 统一为 1.0（规格生成，非 OCR/解析产物）。",
+    "agent_metric_daily.anomaly_case_id 在 v1 留 NULL；异常回查按 anomaly 的 metric_id + scope + window 过滤指标行。"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-17T16:43:16",
+  "features": {
+    "decompose": true,
+    "table_routing": true,
+    "rerank_mode": "lexical",
+    "answer_gate": true
+  },
+  "old_136": {
+    "0.0": {
+      "recall@5": 0.9926,
+      "mrr@10": 0.9757,
+      "citation_accuracy": 0.9485,
+      "doc_version_accuracy": 0.9926,
+      "false_answer_count": null,
+      "false_refusal_count": null
+    },
+    "0.3": {
+      "recall@5": 0.9926,
+      "mrr@10": 0.9945,
+      "citation_accuracy": 0.9853,
+      "doc_version_accuracy": 0.9926,
+      "false_answer_count": null,
+      "false_refusal_count": null
+    },
+    "0.7": {
+      "recall@5": 0.9926,
+      "mrr@10": 0.9951,
+      "citation_accuracy": 0.9853,
+      "doc_version_accuracy": 0.9926,
+      "false_answer_count": null,
+      "false_refusal_count": null
+    },
+    "1.0": {
+      "recall@5": 0.9926,
+      "mrr@10": 0.9951,
+      "citation_accuracy": 0.9853,
+      "doc_version_accuracy": 0.9926,
+      "false_answer_count": null,
+      "false_refusal_count": null
+    }
+  },
+  "hard_dev": {
+    "0.0": {
+      "recall@5": 0.898,
+      "mrr@10": 0.7878,
+      "citation_accuracy": 0.6735,
+      "doc_version_accuracy": 0.8571,
+      "false_answer_count": 0,
+      "false_refusal_count": 3
+    },
+    "0.3": {
+      "recall@5": 0.9184,
+      "mrr@10": 0.8061,
+      "citation_accuracy": 0.6735,
+      "doc_version_accuracy": 0.8571,
+      "false_answer_count": 0,
+      "false_refusal_count": 3
+    },
+    "0.7": {
+      "recall@5": 0.898,
+      "mrr@10": 0.8439,
+      "citation_accuracy": 0.7143,
+      "doc_version_accuracy": 0.8776,
+      "false_answer_count": 0,
+      "false_refusal_count": 5
+    },
+    "1.0": {
+      "recall@5": 0.898,
+      "mrr@10": 0.8224,
+      "citation_accuracy": 0.6735,
+      "doc_version_accuracy": 0.8571,
+      "false_answer_count": 0,
+      "false_refusal_count": 5
+    }
+  },
+  "decision": {
+    "vector_weight": 0.3,
+    "reason": "旧集 w0.7/w1.0 的 MRR 略高（0.9951 vs 0.9945），但难例 dev recall@5 以 w0.3 最高（0.9184 vs 0.898）；0.3 还保留旧集主门禁四数，按默认谨慎变更原则保留 0.3，其余权重可配置。"
+  },
+  "caveat": "hard dev 的 false_answer/false_refusal 使用 answer_gate；old_136 的 false_answer/false_refusal 未启用 gate（0），两列不可直接比较。"
+}

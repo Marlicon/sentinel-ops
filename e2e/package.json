@@ -1,0 +1,14 @@
+{
+  "name": "sentinelops-e2e",
+  "private": true,
+  "type": "module",
+  "description": "SentinelOps browser E2E：认证/RBAC、Chat HITL 审批、经验治理闭环（确定性 stub 模型与认证桩）",
+  "scripts": {
+    "test": "node run.mjs",
+    "test:spec": "playwright test",
+    "test:headed": "node run.mjs --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

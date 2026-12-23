@@ -1,0 +1,259 @@
+:root {
+  /* 中性色 */
+  --so-bg: #f4f5f6;
+  --so-surface: #ffffff;
+  --so-border: #e3e6ea;
+  --so-border-strong: #cfd4da;
+  --so-text: #16191d;
+  --so-text-muted: #5b636e;
+  --so-text-weak: #8a929c;
+
+  /* 唯一强调色：墨蓝 */
+  --so-brand: #1b4f9c;
+  --so-brand-hover: #163f7d;
+  --so-brand-weak: #eef3fa;
+
+  /* 语义色（低饱和） */
+  --so-success: #1c7c54;
+  --so-success-weak: #ebf5f0;
+  --so-warning: #a86a14;
+  --so-warning-weak: #fbf3e5;
+  --so-danger: #b3261e;
+  --so-danger-weak: #fbeceb;
+
+  /* 圆角与布局 */
+  --so-radius-sm: 4px;
+  --so-radius: 6px;
+  --so-radius-lg: 8px;
+  --so-sidebar-width: 200px;
+  --so-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--so-bg);
+  color: var(--so-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--so-text);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--so-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- 基础表单控件 ---------- */
+.so-input,
+.so-select,
+.so-textarea {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--so-border);
+  border-radius: var(--so-radius-sm);
+  background: var(--so-surface);
+  color: var(--so-text);
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.so-input:focus,
+.so-select:focus,
+.so-textarea:focus {
+  border-color: var(--so-brand);
+}
+
+.so-input:disabled,
+.so-select:disabled,
+.so-textarea:disabled {
+  background: var(--so-bg);
+  color: var(--so-text-muted);
+}
+
+.so-textarea {
+  resize: vertical;
+}
+
+/* ---------- 按钮 ---------- */
+.so-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--so-border);
+  border-radius: var(--so-radius-sm);
+  background: var(--so-surface);
+  color: var(--so-text);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.so-btn:hover:not(:disabled) {
+  background: var(--so-bg);
+  border-color: var(--so-border-strong);
+}
+
+.so-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.so-btn--primary {
+  border-color: var(--so-brand);
+  background: var(--so-brand);
+  color: #fff;
+}
+
+.so-btn--primary:hover:not(:disabled) {
+  border-color: var(--so-brand-hover);
+  background: var(--so-brand-hover);
+}
+
+.so-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--so-text-muted);
+}
+
+.so-btn--ghost:hover:not(:disabled) {
+  background: var(--so-bg);
+  border-color: transparent;
+  color: var(--so-text);
+}
+
+.so-btn--danger {
+  border-color: var(--so-danger);
+  color: var(--so-danger);
+}
+
+.so-btn--sm {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* ---------- 表格 ---------- */
+.so-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.so-table th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--so-border);
+  color: var(--so-text-weak);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.so-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--so-border);
+  vertical-align: top;
+}
+
+.so-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.so-table tbody tr.so-table__row--clickable {
+  cursor: pointer;
+}
+
+.so-table tbody tr.so-table__row--clickable:hover td {
+  background: var(--so-bg);
+}
+
+.so-table tbody tr.is-active td {
+  background: var(--so-brand-weak);
+}
+
+.mono {
+  font-family: var(--so-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--so-text-muted);
+}
+
+.weak {
+  color: var(--so-text-weak);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 通用页面容器 */
+.so-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.so-error-line {
+  margin: 0;
+  color: var(--so-danger);
+  font-size: 12px;
+}
+
+.so-note-line {
+  margin: 0;
+  color: var(--so-success);
+  font-size: 12px;
+}

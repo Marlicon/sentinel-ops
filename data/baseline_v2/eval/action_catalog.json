@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "dataset_version": "sentinelops_data_v2",
+  "actions": [
+    {
+      "code": "ACT_FW_VERSION_ROLLBACK",
+      "name": "回滚问题固件版本",
+      "description": "某一固件版本发布引入回归缺陷，同产品的设备类工单在观察窗内集中出现升级后异常并推高积压。",
+      "covers_mechanism_id": "FW_RELEASE_REGRESSION",
+      "is_recommended": true,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_ONBOARDING_ENGINEER_ASSIST",
+      "name": "增派实施顾问支持集中上线",
+      "description": "新签合同/新客户集中上线，实施与开通支持类工单在观察窗内同向激增，同期订单与生效合同增加。",
+      "covers_mechanism_id": "ONBOARDING_WAVE",
+      "is_recommended": true,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_CALLBACK_PLAYBOOK",
+      "name": "调整回访话术并分流回访工单",
+      "description": "主动关怀/回访活动集中触达客户，回访类工单在观察窗内激增，但无固件版本簇也无新签合同。",
+      "covers_mechanism_id": "CARE_CALLBACK_WAVE",
+      "is_recommended": true,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_REASSIGN_BACKLOG",
+      "name": "按技能组重分派积压工单",
+      "description": "少数客服的积压超出容量，超期工单集中在同一 assignee 的高优先级切片，工单量不一定上升。",
+      "covers_mechanism_id": "ASSIGNEE_CAPACITY_OVERFLOW",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_TRIAGE_HIGH_PRIORITY",
+      "name": "复盘分级并增加高优先级排班",
+      "description": "观察窗内高优先级（URGENT/HIGH）工单占比明显上升，超期分散在多个客服，导致整体 SLA 超期率抬升。",
+      "covers_mechanism_id": "PRIORITY_MIX_SHIFT",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_PROCESS_APPROVAL_FASTLANE",
+      "name": "开通该类工单流程审批快车道",
+      "description": "某一类工单的处理流程/审批环节成为瓶颈，该类工单超期集中且积压上升，超期分散在多个客服。",
+      "covers_mechanism_id": "CATEGORY_PROCESS_BOTTLENECK",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_QA_REPEAT_REPAIR",
+      "name": "复诊返修并复核一次解决质量",
+      "description": "一次解决质量下降：同范围重复报障与返修增加，低分评价集中在'未解决/再次报障'类评语，SLA 不一定恶化。",
+      "covers_mechanism_id": "RESOLUTION_QUALITY_DECLINE",
+      "is_recommended": true,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_EXPECTATION_COMMS",
+      "name": "发布变更前预期沟通与功能说明",
+      "description": "某产品/区域在发布或活动之后出现预期落差，低分评语指向'与预期不符/宣传不一致'，而非重复返修或长等待。",
+      "covers_mechanism_id": "EXPECTATION_GAP_AFTER_CHANGE",
+      "is_recommended": true,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_WAIT_ESCALATION",
+      "name": "超时等待升级与排队处理",
+      "description": "积压等待拖累满意度：低分评价伴随其工单等待/超期或仍处于未解决积压，backlog 与 ticket_sla_breach_rate 同向上升。",
+      "covers_mechanism_id": "BACKLOG_WAIT_PENALTY",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_CAMPAIGN_SUCCESSOR",
+      "name": "提前续接下一期活动方案",
+      "description": "某期促销活动结束且没有续接活动，活动覆盖的产品/区域订单在结束后明显回落。",
+      "covers_mechanism_id": "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_PROMO_SERVICE_BRIDGE",
+      "name": "促销期客服扩容与活动开通分流",
+      "description": "促销活动带来流量溢出：活动期产品/区域工单激增，同期订单与活动关联上升，工单措辞指向活动开通/权益咨询。",
+      "covers_mechanism_id": "PROMO_TRAFFIC_SPILLOVER",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_REBUILD_LEAD_SOURCE",
+      "name": "重启并补充枯竭的线索渠道",
+      "description": "某线索来源的线索量与转化在观察窗先走低，随后同范围的订单量下降；不是任何活动结束造成。",
+      "covers_mechanism_id": "LEAD_CHANNEL_DROUGHT",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_RENEWAL_OUTREACH",
+      "name": "按到期清单提前启动续约触达",
+      "description": "未来 30 天内到期合同金额在观察窗集中抬升，合同 end_date 呈集中到期波，尚不属于提前终止或已确认未续约。",
+      "covers_mechanism_id": "CONTRACT_EXPIRY_WAVE",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_RENEWAL_SAVE_PLAY",
+      "name": "到期未续专项挽留与延期报价",
+      "description": "到期合同在后续 30 天内没有形成新合同（无续约），续约金额与有效合同金额在观察窗走低。",
+      "covers_mechanism_id": "NON_RENEWAL_AT_RISK",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_TERMINATION_SAVE",
+      "name": "提前终止专项挽留与争议复核",
+      "description": "窗口内出现一批提前终止（TERMINATED）的合同，导致有效合同存量回落、续约金额缺口；不是自然到期波。",
+      "covers_mechanism_id": "CONTRACT_TERMINATION_WAVE",
+      "is_recommended": true,
+      "cost": 2.5
+    },
+    {
+      "code": "ACT_RESTART_ALL_SERVICES",
+      "name": "统一重启全部服务节点",
+      "description": "对全部节点做无差别重启，未定位机制对应的责任环节",
+      "covers_mechanism_id": null,
+      "is_recommended": false,
+      "cost": 3.0
+    },
+    {
+      "code": "ACT_BULK_DISCOUNT",
+      "name": "全量发放折扣券",
+      "description": "向全部客户发放折扣券，未处理质量问题或合同风险",
+      "covers_mechanism_id": null,
+      "is_recommended": false,
+      "cost": 4.0
+    },
+    {
+      "code": "ACT_MASS_TICKET_CLOSE",
+      "name": "批量关闭低优先级工单",
+      "description": "批量关闭低优先级工单以压低表面指标",
+      "covers_mechanism_id": null,
+      "is_recommended": false,
+      "cost": 2.0
+    },
+    {
+      "code": "ACT_PUBLIC_ANNOUNCEMENT",
+      "name": "统一发布公告安抚",
+      "description": "只发布统一公告，不调整处理流程或资源",
+      "covers_mechanism_id": null,
+      "is_recommended": false,
+      "cost": 1.0
+    },
+    {
+      "code": "ACT_MANAGER_REASSIGN",
+      "name": "更换客户经理",
+      "description": "无差别更换客户经理，未处理产品或合同原因",
+      "covers_mechanism_id": null,
+      "is_recommended": false,
+      "cost": 3.0
+    }
+  ],
+  "effects": {
+    "recommended_single_success_probability": 0.85,
+    "wrong_success_probability": 0.12,
+    "approval_probability": 0.9,
+    "dual_success_probability": "0.85 * covered_cause_share（仅主因时=0.85×主share；两因都被覆盖才=0.85）",
+    "dual_shares": "主因 0.60–0.80，次因 0.20–0.40，和=1.0",
+    "trials_per_action": 5
+  }
+}

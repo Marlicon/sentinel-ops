@@ -1,0 +1,4666 @@
+{
+  "dictionaryVersion": "sentinelops_data_v2.catalog.1.0.0",
+  "datasetVersion": "sentinelops_data_v2",
+  "generatorVersion": "2.0.0",
+  "randomSeed": 20261221,
+  "asOfDate": "2026-09-30",
+  "window": {
+    "start": "2025-07-01",
+    "end": "2026-09-30"
+  },
+  "conventions": {
+    "time": "所有日期为业务日期；固定 as_of_date=2026-09-30。查询时间用字面量，不使用运行当天/NOW()。",
+    "money": "金额单位元、DECIMAL(12,2)；total_amount 是订单金额快照，monthly_price 是产品月单价。",
+    "ratio": "ticket_sla_breach_rate / lead_conversion_rate 的 value 为 0/1，AVG(value) 得 0–1 比率；展示为百分比时乘 100。",
+    "contractVersion": "contract_sla_term / contract_penalty_tier 已按 version_id 存生效快照，直接 join 当前有效 version，不要跨版本重复累加。",
+    "derivedMetrics": "agent_metric_daily 是 10 个指标的派生观测表，禁止 sql-query；指标查询走 POST /api/v1/queries。"
+  },
+  "tables": [
+    {
+      "name": "enterprise_customer",
+      "businessName": "企业客户",
+      "description": "政企客户主数据；每行一家企业。",
+      "grain": "一行 = 一家企业客户",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 144,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "企业主键，其他表的 enterprise_id 指向它",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": 1,
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "企业展示名称",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "客户企业01",
+          "sampleValues": [
+            "客户企业01",
+            "客户企业02",
+            "客户企业03"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "credit_code",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "统一社会信用代码（演示环境为虚构值）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "91440000MASK0001X",
+          "sampleValues": [
+            "91440000MASK0001X",
+            "91440000MASK0002X",
+            "91440000MASK0003X"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "industry",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "行业",
+          "semanticType": "enum",
+          "enumValues": [
+            "制造",
+            "金融",
+            "政务",
+            "医疗",
+            "教育",
+            "物流"
+          ],
+          "unit": null,
+          "example": "制造",
+          "sampleValues": [
+            "制造",
+            "金融",
+            "政务"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "所属大区",
+          "semanticType": "enum",
+          "enumValues": [
+            "华东",
+            "华南",
+            "华北",
+            "西南",
+            "华中",
+            "东北"
+          ],
+          "unit": null,
+          "example": "华南",
+          "sampleValues": [
+            "华南",
+            "华东",
+            "华北"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "企业状态",
+          "semanticType": "enum",
+          "enumValues": [
+            "ACTIVE",
+            "INACTIVE"
+          ],
+          "unit": null,
+          "example": "ACTIVE",
+          "sampleValues": [
+            "ACTIVE",
+            "INACTIVE"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "建档时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-01 00:00:00",
+          "sampleValues": [
+            "2025-07-01 00:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "最近更新资料时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-01 00:00:00",
+          "sampleValues": [
+            "2025-07-01 00:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "product_package",
+      "businessName": "产品套餐",
+      "description": "可销售的运营商产品目录；8 个产品编码沿用既有定义。",
+      "grain": "一行 = 一个产品套餐",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 8,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "产品主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": 1,
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "产品编码",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "IOT-BASE",
+          "sampleValues": [
+            "IOT-BASE",
+            "IOT-PRO",
+            "CLOUD-ECS"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "产品名称",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "物联网基础套件",
+          "sampleValues": [
+            "物联网基础套件",
+            "物联网高级套件",
+            "云主机套餐"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(1000)",
+          "nullable": false,
+          "description": "产品说明",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "设备接入、设备影子与基础监控服务",
+          "sampleValues": [
+            "设备接入、设备影子与基础监控服务",
+            "大规模设备接入、固件版本管理与高级分析",
+            "弹性云主机、镜像与基础运维支持"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "billing_cycle",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "计费周期",
+          "semanticType": "enum",
+          "enumValues": [
+            "MONTHLY",
+            "YEARLY"
+          ],
+          "unit": null,
+          "example": "MONTHLY",
+          "sampleValues": [
+            "MONTHLY"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "monthly_price",
+          "type": "DECIMAL(12,2)",
+          "nullable": false,
+          "description": "月单价（元/月）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "元/月",
+          "example": 3159.43,
+          "sampleValues": [
+            "3159.43",
+            "7101.44",
+            "3871.32"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "target_customer_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "适用客户类型",
+          "semanticType": "enum",
+          "enumValues": [
+            "ENTERPRISE"
+          ],
+          "unit": null,
+          "example": "ENTERPRISE",
+          "sampleValues": [
+            "ENTERPRISE"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "产品状态",
+          "semanticType": "enum",
+          "enumValues": [
+            "DRAFT",
+            "ON_SALE",
+            "OFF_SALE"
+          ],
+          "unit": null,
+          "example": "ON_SALE",
+          "sampleValues": [
+            "ON_SALE",
+            "OFF_SALE"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "产品建档时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-06-01 09:00:00",
+          "sampleValues": [
+            "2025-06-01 09:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "marketing_campaign",
+      "businessName": "营销活动",
+      "description": "区域营销活动；活动按区域投放，订单可在活动期内引用。",
+      "grain": "一行 = 一个区域营销活动",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 118,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "活动主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": 1,
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "campaign_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "活动名称",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "华东202507期折扣营销活动01",
+          "sampleValues": [
+            "华东202507期折扣营销活动01",
+            "华东202509期优惠券营销活动02",
+            "华东202511期推荐营销活动03"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "campaign_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "活动类型",
+          "semanticType": "enum",
+          "enumValues": [
+            "DISCOUNT",
+            "COUPON",
+            "REFERRAL"
+          ],
+          "unit": null,
+          "example": "DISCOUNT",
+          "sampleValues": [
+            "DISCOUNT",
+            "COUPON",
+            "REFERRAL"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "活动投放区域；订单活动关联必须同区域",
+          "semanticType": "enum",
+          "enumValues": [
+            "华东",
+            "华南",
+            "华北",
+            "西南",
+            "华中",
+            "东北"
+          ],
+          "unit": null,
+          "example": "华东",
+          "sampleValues": [
+            "华东",
+            "华南",
+            "华北"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": "v1 为 marketing_campaign 新增的列（旧表没有区域），满足活动关联同区域校验。"
+        },
+        {
+          "name": "discount_rate",
+          "type": "DECIMAL(5,2)",
+          "nullable": true,
+          "description": "折扣系数：0.90=九折，1.00=原价，NULL=无折扣",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": 0.9,
+          "sampleValues": [
+            "0.80",
+            "0.77",
+            "0.86"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "start_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "活动开始时间（含）",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-01 00:00:00",
+          "sampleValues": [
+            "2025-07-01 00:00:00",
+            "2025-09-05 00:00:00",
+            "2025-11-10 00:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "end_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "活动结束时间（含）",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-08-25 23:59:59",
+          "sampleValues": [
+            "2025-08-25 23:59:59",
+            "2025-10-31 23:59:59",
+            "2026-01-05 23:59:59"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "活动状态：DRAFT 未投放、ACTIVE 统计日进行中、ENDED 已结束",
+          "semanticType": "enum",
+          "enumValues": [
+            "DRAFT",
+            "ACTIVE",
+            "ENDED"
+          ],
+          "unit": null,
+          "example": "ENDED",
+          "sampleValues": [
+            "ENDED",
+            "ACTIVE",
+            "DRAFT"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_by",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "创建活动的平台运营 user_account.id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "活动创建时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-06-21 00:00:00",
+          "sampleValues": [
+            "2025-06-21 00:00:00",
+            "2025-08-25 00:00:00",
+            "2025-10-29 00:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "user_account",
+      "businessName": "用户账号",
+      "description": "平台登录账号与业务参照用户；v1 基线只有两个 OPS_ADMIN 可登录账号。",
+      "grain": "一行 = 一个用户/参照用户",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 16,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "SENSITIVE",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "用户主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": 1,
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "所属企业；NULL=平台人员",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "登录名",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "ops_admin",
+          "sampleValues": [
+            "ops_admin",
+            "ops_admin_2",
+            "manager_01"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "display_name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "显示名称",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "平台运营管理员",
+          "sampleValues": [
+            "平台运营管理员",
+            "平台运营复核员",
+            "客户经理01"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "description": "密码摘要；敏感列，禁止 sql-query 查询",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": true,
+          "note": "V1 敏感列黑名单：text2sql_allowed=false。"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "账号状态",
+          "semanticType": "enum",
+          "enumValues": [
+            "ACTIVE",
+            "LOCKED",
+            "DISABLED"
+          ],
+          "unit": null,
+          "example": "ACTIVE",
+          "sampleValues": [
+            "ACTIVE"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "账号创建时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-06-01 09:00:00",
+          "sampleValues": [
+            "2025-06-01 09:00:00",
+            "2025-06-15 09:00:00",
+            "2025-06-20 09:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "user_role",
+      "businessName": "用户角色",
+      "description": "账号—角色多对多关系；v1 基线只给 2 个 OPS_ADMIN 账号授予角色。",
+      "grain": "一行 = 一个账号的一个角色",
+      "primaryKey": [
+        "user_id",
+        "role_code"
+      ],
+      "timeColumn": null,
+      "rowCount": 2,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "user_account.id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "role_code",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "角色码",
+          "semanticType": "enum",
+          "enumValues": [
+            "OPS_ADMIN",
+            "CUSTOMER_MANAGER",
+            "ENTERPRISE_ADMIN",
+            "SERVICE_AGENT"
+          ],
+          "unit": null,
+          "example": "OPS_ADMIN",
+          "sampleValues": [
+            "OPS_ADMIN"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "customer_manager_assignment",
+      "businessName": "客户经理分配",
+      "description": "客户经理与企业客户的负责关系；v1 每家企业恰好 1 位基线经理。",
+      "grain": "一行 = 一个企业—经理分配",
+      "primaryKey": [
+        "enterprise_id",
+        "manager_id"
+      ],
+      "timeColumn": null,
+      "rowCount": 144,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": "demo_manager overlay 另追加 12 条分配，不计入基线 72 条。",
+      "columns": [
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "enterprise_customer.id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "manager_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "客户经理参照用户 user_account.id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "4",
+          "sampleValues": [
+            "4",
+            "5",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "assigned_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "分配时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-05 09:30:00",
+          "sampleValues": [
+            "2025-07-05 09:30:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "sales_lead",
+      "businessName": "销售线索",
+      "description": "客户经理前期跟进线索；每条线索属于一家企业、一名经理。",
+      "grain": "一行 = 一条销售线索",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 1096,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "SENSITIVE",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "线索主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "线索所属企业",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "3",
+          "sampleValues": [
+            "3",
+            "5",
+            "7"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "manager_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "跟进经理（该企业已分配经理）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "3",
+          "sampleValues": [
+            "3",
+            "4",
+            "5"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "线索来源",
+          "semanticType": "enum",
+          "enumValues": [
+            "WEB_CAMPAIGN",
+            "PARTNER",
+            "EXHIBITION",
+            "REFERRAL",
+            "OUTBOUND"
+          ],
+          "unit": null,
+          "example": "WEB_CAMPAIGN",
+          "sampleValues": [
+            "WEB_CAMPAIGN",
+            "EXHIBITION",
+            "OUTBOUND"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contact_name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "联系人姓名",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "赵敏",
+          "sampleValues": [
+            "赵敏",
+            "吴迪",
+            "马超"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contact_phone",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "联系人手机号；敏感列，禁止 sql-query 查询",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": true,
+          "note": "V1 敏感列黑名单：text2sql_allowed=false。"
+        },
+        {
+          "name": "stage",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "线索阶段",
+          "semanticType": "enum",
+          "enumValues": [
+            "NEW",
+            "QUALIFIED",
+            "PROPOSAL",
+            "WON",
+            "LOST"
+          ],
+          "unit": null,
+          "example": "QUALIFIED",
+          "sampleValues": [
+            "WON",
+            "LOST",
+            "NEW"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "next_follow_up_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "description": "下一次跟进时间；已成交/已流失为 NULL，其余不晚于 as_of",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-09-30 10:00:00",
+          "sampleValues": [
+            "2025-09-30 10:00:00",
+            "2026-09-13 10:00:00",
+            "2025-10-22 10:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "线索创建时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-10-25 15:03:29",
+          "sampleValues": [
+            "2025-10-25 15:03:29",
+            "2025-12-12 15:16:56",
+            "2025-09-21 16:38:27"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "线索最近更新时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-10-30 17:03:29",
+          "sampleValues": [
+            "2025-10-30 17:03:29",
+            "2025-12-15 18:16:56",
+            "2025-10-04 22:38:27"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "sales_order",
+      "businessName": "销售订单",
+      "description": "产品订购记录；所有指标与合同都从订单链路出发。",
+      "grain": "一行 = 一笔订单",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": "ordered_at",
+      "rowCount": 4173,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "订单主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "订单编号，唯一",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "SO-000001",
+          "sampleValues": [
+            "SO-000001",
+            "SO-000002",
+            "SO-000003"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "下单企业",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "product_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "产品",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "4",
+          "sampleValues": [
+            "4",
+            "1",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "manager_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "负责该企业的客户经理",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "4",
+          "sampleValues": [
+            "4",
+            "5",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "campaign_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "关联活动；必须同区域且下单时间在活动期内；允许 NULL",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "10",
+          "sampleValues": [
+            "10",
+            "12",
+            "14"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "nullable": false,
+          "description": "订购数量",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "套",
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "10",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(12,2)",
+          "nullable": false,
+          "description": "订单金额快照（元）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "元",
+          "example": "673649.34",
+          "sampleValues": [
+            "673649.34",
+            "583862.66",
+            "113739.48"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "nullable": false,
+          "description": "乐观锁/状态流转版本号",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "0",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "订单状态",
+          "semanticType": "enum",
+          "enumValues": [
+            "PENDING_APPROVAL",
+            "APPROVED",
+            "REJECTED",
+            "CANCELLED"
+          ],
+          "unit": null,
+          "example": "APPROVED",
+          "sampleValues": [
+            "APPROVED",
+            "PENDING_APPROVAL",
+            "REJECTED"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "ordered_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "下单时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-24 12:09:05",
+          "sampleValues": [
+            "2025-07-24 12:09:05",
+            "2025-07-02 11:45:51",
+            "2026-09-30 15:38:35"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "最近状态更新时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-26 13:09:05",
+          "sampleValues": [
+            "2025-07-26 13:09:05",
+            "2025-07-03 19:45:51",
+            "2026-09-30 23:59:59"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "service_contract",
+      "businessName": "服务合同",
+      "description": "订单审批通过后生成的履约合同；v1 与 APPROVED 订单严格 1:1。",
+      "grain": "一行 = 一份合同（同时对应一张已批准订单）",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": "start_date",
+      "rowCount": 3021,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "合同主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "合同号，唯一；文档/条款表通过它关联",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001",
+          "sampleValues": [
+            "CT-00001",
+            "CT-100001",
+            "CT-100002"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "来源订单；唯一，只有 APPROVED 订单有合同",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "4"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "合同所属企业，必须与订单企业一致",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "合同生效日",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-07-29",
+          "sampleValues": [
+            "2025-07-29",
+            "2025-07-06",
+            "2025-11-16"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "合同到期日（含）",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2026-07-29",
+          "sampleValues": [
+            "2026-07-29",
+            "2027-07-05",
+            "2028-11-15"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(12,2)",
+          "nullable": false,
+          "description": "合同金额（元）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "元",
+          "example": "673649.34",
+          "sampleValues": [
+            "673649.34",
+            "583862.66",
+            "239712.13"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "合同状态（as_of 时点）；v1 不产生 DRAFT",
+          "semanticType": "enum",
+          "enumValues": [
+            "ACTIVE",
+            "EXPIRED",
+            "TERMINATED"
+          ],
+          "unit": null,
+          "example": "ACTIVE",
+          "sampleValues": [
+            "EXPIRED",
+            "ACTIVE",
+            "TERMINATED"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "service_ticket",
+      "businessName": "服务工单",
+      "description": "合同履约后的客户报障/服务请求；SLA 与满意度指标的事实表。",
+      "grain": "一行 = 一张工单",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": "created_at",
+      "rowCount": 13209,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "工单主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "ticket_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "工单编号，唯一",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "TK-000001",
+          "sampleValues": [
+            "TK-000001",
+            "TK-000002",
+            "TK-000003"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "报障企业",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "关联合同；非空 ≥95%，且合同企业必须一致",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "3",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_by",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "创建人工单的参照用户 user_account.id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "15",
+          "sampleValues": [
+            "15",
+            "16"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "assignee_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "处理客服参照用户 user_account.id；非空 ≥95%",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "10",
+          "sampleValues": [
+            "10",
+            "9",
+            "14"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "问题类别",
+          "semanticType": "enum",
+          "enumValues": [
+            "CLOUD",
+            "IOT",
+            "NETWORK",
+            "ACCOUNT"
+          ],
+          "unit": null,
+          "example": "CLOUD",
+          "sampleValues": [
+            "CLOUD",
+            "NETWORK",
+            "IOT"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "priority",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "优先级",
+          "semanticType": "enum",
+          "enumValues": [
+            "LOW",
+            "NORMAL",
+            "HIGH",
+            "URGENT"
+          ],
+          "unit": null,
+          "example": "NORMAL",
+          "sampleValues": [
+            "NORMAL",
+            "URGENT",
+            "LOW"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "工单摘要",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "云主机访问超时",
+          "sampleValues": [
+            "云主机访问超时",
+            "出口带宽利用率过高",
+            "云资源监控数据缺失"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(2000)",
+          "nullable": false,
+          "description": "问题详细描述",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "云数据库连接池告警，部分查询响应明显变慢。",
+          "sampleValues": [
+            "云数据库连接池告警，部分查询响应明显变慢。",
+            "跨区域访问偶发失败，需要协助定位路由。",
+            "云资源监控面板缺少最近数小时的数据。"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "工单状态",
+          "semanticType": "enum",
+          "enumValues": [
+            "OPEN",
+            "IN_PROGRESS",
+            "RESOLVED",
+            "CLOSED"
+          ],
+          "unit": null,
+          "example": "CLOSED",
+          "sampleValues": [
+            "CLOSED",
+            "OPEN",
+            "RESOLVED"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "nullable": false,
+          "description": "乐观锁/状态流转版本号",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "3",
+          "sampleValues": [
+            "3",
+            "0",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "sla_deadline",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "SLA 截止时间，恒晚于 created_at",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-11-04 01:54:19",
+          "sampleValues": [
+            "2025-11-04 01:54:19",
+            "2026-07-19 08:17:04",
+            "2026-02-20 16:23:03"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "resolved_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "description": "实际解决时间；RESOLVED/CLOSED 非空，OPEN/IN_PROGRESS 为空",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-11-03 17:36:19",
+          "sampleValues": [
+            "2025-11-03 17:36:19",
+            "2026-07-19 05:33:04",
+            "2025-11-05 17:10:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "工单创建时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-11-03 01:54:19",
+          "sampleValues": [
+            "2025-11-03 01:54:19",
+            "2026-07-19 04:17:04",
+            "2026-02-20 12:23:03"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "工单最近更新时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-11-03 17:36:19",
+          "sampleValues": [
+            "2025-11-03 17:36:19",
+            "2026-07-19 05:33:04",
+            "2026-02-20 14:23:03"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "ticket_satisfaction",
+      "businessName": "工单满意度",
+      "description": "已关闭工单的客户评价；每单最多一条。",
+      "grain": "一行 = 一条工单评价",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": "created_at",
+      "rowCount": 4383,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "评价主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "ticket_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "service_ticket.id，唯一；只对应 CLOSED 工单",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "14",
+          "sampleValues": [
+            "14",
+            "24",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "score",
+          "type": "TINYINT",
+          "nullable": false,
+          "description": "满意度评分（1 最低，5 最高）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "分（1–5）",
+          "example": "5",
+          "sampleValues": [
+            "5",
+            "2",
+            "4"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "comment",
+          "type": "VARCHAR(1000)",
+          "nullable": true,
+          "description": "评价内容",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "响应迅速，处理专业，非常满意。",
+          "sampleValues": [
+            "响应迅速，处理专业，非常满意。",
+            "响应及时但根因未彻底解决。",
+            "处理及时，问题已解决，满意。"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "评价时间，晚于工单 resolved_at",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2025-10-30 08:13:02",
+          "sampleValues": [
+            "2025-10-30 08:13:02",
+            "2025-09-22 21:56:41",
+            "2026-07-21 04:17:04"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "agent_metric_daily",
+      "businessName": "指标日表（派生）",
+      "description": "由 v1 业务事实按冻结口径离线计算的派生分析数据；不属于 sql-query 表白名单。",
+      "grain": "一行 = 一条事实观测或一条逐日存量快照（不是独立随机数）",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": "stat_date",
+      "rowCount": 1929692,
+      "text2sqlAllowed": false,
+      "text2sql_allowed": false,
+      "sensitivity": "INTERNAL",
+      "note": "V1 禁止 sql-query 访问；继续走既有 /api/v1/queries 指标接口。",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "行主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "归属企业 id（事实所属企业；不再按区域硬编码 1/2）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "metric_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "指标目录 id（10 个之一）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "stat_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "统计日期/业务日期",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "description": "企业所在区域（物化维度）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "industry",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "description": "企业所属行业（物化维度）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "description": "工单类别（仅工单类指标）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "description": "产品编码（订单/工单类指标；视图别名 product）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "campaign_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "活动 id（订单类指标；视图别名 campaign）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "priority",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "description": "工单优先级（仅工单类指标）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "assignee_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "description": "工单处理人 id（仅工单类指标）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "value",
+          "type": "DECIMAL(18,4)",
+          "nullable": false,
+          "description": "指标观测值：计数/金额=1或金额，0/1标记或评分；聚合用 SUM 或 AVG",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "anomaly_case_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "description": "异常案例标注（若有）；正常行为 NULL",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "agent_runtime_anomaly",
+      "businessName": "运行态异常事件",
+      "description": "冻结指标数据后生成的异常案例运行态视图；不含 ground truth。不属于 sql-query 表白名单。",
+      "grain": "一行 = 一个异常案例",
+      "primaryKey": [
+        "case_id"
+      ],
+      "timeColumn": "detected_at",
+      "rowCount": 260,
+      "text2sqlAllowed": false,
+      "text2sql_allowed": false,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "case_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "异常案例 id，唯一",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "归属企业；平台级范围=0（不按区域硬编码企业）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "detected_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "检出时间（基线窗口内）",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "window_start",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "异常观察窗口开始",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "window_end",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "异常观察窗口结束",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "metric_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "指标 id",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "metric_name",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "description": "指标中文名",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "scope_json",
+          "type": "JSON",
+          "nullable": false,
+          "description": "异常范围 JSON（region/industry 等取值均存在于基线）",
+          "semanticType": "json",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "observed_value",
+          "type": "DECIMAL(18,4)",
+          "nullable": true,
+          "description": "观察窗口指标值（可由 agent_metric_daily 回查）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "baseline_value",
+          "type": "DECIMAL(18,4)",
+          "nullable": true,
+          "description": "基线窗口指标值（可由 agent_metric_daily 回查）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "deviation_ratio",
+          "type": "DECIMAL(18,4)",
+          "nullable": true,
+          "description": "相对基线偏离比例",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "zscore",
+          "type": "DECIMAL(18,4)",
+          "nullable": true,
+          "description": "相对基线波动显著性",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "symptom_text",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "面向用户的异常症状描述",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "contract_document",
+      "businessName": "合同文档主数据",
+      "description": "合同文档级主数据；一份合同号一份主文档，24 份文档覆盖 24 家客户。",
+      "grain": "一行 = 一份合同文档（contract_no 唯一）",
+      "primaryKey": [
+        "document_id"
+      ],
+      "timeColumn": null,
+      "rowCount": 24,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "document_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "文档主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "doc-64f0b5be5a52",
+          "sampleValues": [
+            "doc-64f0b5be5a52",
+            "doc-9901b428ba23",
+            "doc-792f38ee39a9"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "合同号，唯一，对应 service_contract.contract_no",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001",
+          "sampleValues": [
+            "CT-00001",
+            "CT-00003",
+            "CT-00005"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "enterprise_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "客户企业 id，必须与合同所属企业一致",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "customer_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "客户名称",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "客户企业01",
+          "sampleValues": [
+            "客户企业01",
+            "客户企业02",
+            "客户企业03"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "doc_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "description": "文档类型",
+          "semanticType": "enum",
+          "enumValues": [
+            "MAIN"
+          ],
+          "unit": null,
+          "example": "MAIN",
+          "sampleValues": [
+            "MAIN"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "confidentiality",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "description": "密级",
+          "semanticType": "enum",
+          "enumValues": [
+            "内部",
+            "机密"
+          ],
+          "unit": null,
+          "example": "内部",
+          "sampleValues": [
+            "内部",
+            "机密"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "tenant",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "租户标识（演示环境 default）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "default",
+          "sampleValues": [
+            "default"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "入库时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2026-12-21 10:00:00",
+          "sampleValues": [
+            "2026-12-21 10:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "description": "最近更新时间",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2026-12-21 10:00:00",
+          "sampleValues": [
+            "2026-12-21 10:00:00"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "contract_version",
+      "businessName": "合同版本",
+      "description": "主合同与补充协议版本；锚点 23 个版本 + 新增 14 份主合同 = 37 个版本。",
+      "grain": "一行 = 某合同的一个版本（V1.0 主合同，V2.0/V3.0 补充协议）",
+      "primaryKey": [
+        "version_id"
+      ],
+      "timeColumn": "effective_from",
+      "rowCount": 37,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "SENSITIVE",
+      "note": null,
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "版本主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-19e9e0cb4579",
+          "sampleValues": [
+            "ver-19e9e0cb4579",
+            "ver-5ecb55d44f81",
+            "ver-ba1fb9ee7dc6"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "document_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "所属合同文档 contract_document.document_id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "doc-64f0b5be5a52",
+          "sampleValues": [
+            "doc-64f0b5be5a52",
+            "doc-9901b428ba23",
+            "doc-792f38ee39a9"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "合同号（冗余便于关联，与 document/service_contract 一致）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001",
+          "sampleValues": [
+            "CT-00001",
+            "CT-00003",
+            "CT-00005"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "description": "版本号（V1.0/…）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "V2.0",
+          "sampleValues": [
+            "V2.0",
+            "V3.0",
+            "V1.0"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "doc_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "description": "版本类型 MAIN=主合同，SUPPLEMENT=补充协议",
+          "semanticType": "enum",
+          "enumValues": [
+            "MAIN",
+            "SUPPLEMENT"
+          ],
+          "unit": null,
+          "example": "SUPPLEMENT",
+          "sampleValues": [
+            "SUPPLEMENT",
+            "MAIN"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "effective_from",
+          "type": "DATE",
+          "nullable": false,
+          "description": "本版本生效日（含）",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2026-01-25",
+          "sampleValues": [
+            "2026-01-25",
+            "2026-05-25",
+            "2025-07-29"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "effective_to",
+          "type": "DATE",
+          "nullable": false,
+          "description": "本版本截至日（含）；补充协议继承或调整主合同终止日",
+          "semanticType": "time",
+          "enumValues": null,
+          "unit": null,
+          "example": "2026-07-29",
+          "sampleValues": [
+            "2026-07-29",
+            "2026-08-16",
+            "2026-08-29"
+          ],
+          "isTimeField": true,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "page_count",
+          "type": "INT",
+          "nullable": false,
+          "description": "原文页数",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "页",
+          "example": "3",
+          "sampleValues": [
+            "3",
+            "2",
+            "18"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_path",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "description": "原文受控存储相对路径；敏感，禁止 sql-query 查询",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": true,
+          "note": "V1 敏感列黑名单：text2sql_allowed=false。"
+        },
+        {
+          "name": "source_name",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "description": "原文文件名",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001_V2.0_supplement.pdf",
+          "sampleValues": [
+            "CT-00001_V2.0_supplement.pdf",
+            "CT-00001_V3.0_supplement.docx",
+            "CT-00001_V1.0_main.pdf"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "sha256",
+          "type": "CHAR(64)",
+          "nullable": false,
+          "description": "原文文件 SHA-256，与归档 manifest 一致",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "3fe449acfa4ae445574213381669b3fe1feae8144f578d171d4a162956404dce",
+          "sampleValues": [
+            "3fe449acfa4ae445574213381669b3fe1feae8144f578d171d4a162956404dce",
+            "9ade00d79d9c26c9c51f71acc6522ddeec724e23d0a4981dcf7e38ed314a2bec",
+            "97a86b22ad57d0085a6f33ebcdb766b678ad4a69a30d3d124549afa5be72a77c"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "tables_json",
+          "type": "JSON",
+          "nullable": true,
+          "description": "原文表格（caption/page/rows）结构化快照；仅供归档，不在 SQL 白名单",
+          "semanticType": "json",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": false,
+          "text2sql_allowed": false,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "contract_clause",
+      "businessName": "合同条款",
+      "description": "合同条款全文与定位；正文/条款号/页码保持原文锚点不变。",
+      "grain": "一行 = 一个版本的一条条款",
+      "primaryKey": [
+        "clause_id"
+      ],
+      "timeColumn": null,
+      "rowCount": 5151,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": null,
+      "columns": [
+        {
+          "name": "clause_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "description": "条款主键（version_id:clause_no）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-002898dfa0e7:1.1",
+          "sampleValues": [
+            "ver-002898dfa0e7:1.1",
+            "ver-002898dfa0e7:1.2",
+            "ver-002898dfa0e7:1.3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "contract_version.version_id",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-002898dfa0e7",
+          "sampleValues": [
+            "ver-002898dfa0e7",
+            "ver-081cdb2ceba2",
+            "ver-19e9e0cb4579"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "clause_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "条款号（如 1.1、6.2）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "1.1",
+          "sampleValues": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "article_no",
+          "type": "INT",
+          "nullable": false,
+          "description": "条号",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "article_title",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "description": "条标题",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "修订背景与范围",
+          "sampleValues": [
+            "修订背景与范围",
+            "服务级别与考核衔接",
+            "费用、赔付与结算衔接"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "条款全文（原文文本）",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "将主合同表 1 中 P1 响应时限由 15 分钟 调整为 10 分钟，自 2026-01-02 起执行。",
+          "sampleValues": [
+            "将主合同表 1 中 P1 响应时限由 15 分钟 调整为 10 分钟，自 2026-01-02 起执行。",
+            "本补充协议由甲方客户企业06与乙方在华南就主合同 CT-00011 的履行事项协商签署，仅变更前款所列事项，主合同其他条款继续有效。",
+            "本补充协议未重新定义的术语，与主合同及附件中的定义具有相同含义。"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "page",
+          "type": "INT",
+          "nullable": false,
+          "description": "条款所在页码（原文）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "页",
+          "example": "2",
+          "sampleValues": [
+            "2",
+            "3",
+            "4"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "sort_key",
+          "type": "INT",
+          "nullable": false,
+          "description": "条款在版本内顺序",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "raw_label",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "解析时原始标签（原文锚点）",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": null,
+          "sampleValues": [],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "confidence",
+          "type": "DECIMAL(5,4)",
+          "nullable": false,
+          "description": "条款抽取置信度 0–1",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "1.0000",
+          "sampleValues": [
+            "1.0000"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "contract_sla_term",
+      "businessName": "合同 SLA/赔付参数（版本生效快照）",
+      "description": "每个版本生效日的完整有效值快照：继承前版并应用补充协议显式变更。",
+      "grain": "一行 = 一个合同版本的一个 term_code",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 259,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": "可用性/响应等时限 value_num 统一为分钟；monthly_availability 的 value_num 为百分数数值（99.50 表示 99.50%）。",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "合同号",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001",
+          "sampleValues": [
+            "CT-00001",
+            "CT-00003",
+            "CT-00005"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "版本（快照所属版本）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-ba1fb9ee7dc6",
+          "sampleValues": [
+            "ver-ba1fb9ee7dc6",
+            "ver-19e9e0cb4579",
+            "ver-5ecb55d44f81"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "term_code",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "条款参数编码",
+          "semanticType": "enum",
+          "enumValues": [
+            "monthly_availability",
+            "p1_response",
+            "p1_recovery",
+            "p2_response",
+            "p3_response",
+            "penalty_single_incident_cap",
+            "penalty_annual_cap"
+          ],
+          "unit": null,
+          "example": "monthly_availability",
+          "sampleValues": [
+            "monthly_availability",
+            "p1_response",
+            "p1_recovery"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "term_name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "参数中文名",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "月度可用性目标",
+          "sampleValues": [
+            "月度可用性目标",
+            "P1 响应时限",
+            "P1 恢复时限"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "value_text",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "原文取值文本（如 99.50%、15 分钟、2 小时）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "99.50%",
+          "sampleValues": [
+            "99.50%",
+            "15 分钟",
+            "2 小时"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "value_num",
+          "type": "DECIMAL(12,2)",
+          "nullable": false,
+          "description": "可比较数值：可用性单位 %，时限统一换算为分钟，上限单位 %",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "99.50",
+          "sampleValues": [
+            "99.50",
+            "15.00",
+            "120.00"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "数值单位：%、分钟",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "%",
+          "sampleValues": [
+            "%",
+            "分钟"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "cycle",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "统计周期（自然月/单次事件/单次事故/年度累计）",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "自然月",
+          "sampleValues": [
+            "自然月",
+            "单次事件",
+            "单次事故"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_clause_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "description": "本值来源条款号",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "4.1",
+          "sampleValues": [
+            "4.1",
+            "6.2",
+            "1.1"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_page",
+          "type": "INT",
+          "nullable": false,
+          "description": "本值来源页码",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "页",
+          "example": "5",
+          "sampleValues": [
+            "5",
+            "7",
+            "2"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "本值最初设定的版本（补充协议覆盖时指向补充协议版本）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-ba1fb9ee7dc6",
+          "sampleValues": [
+            "ver-ba1fb9ee7dc6",
+            "ver-19e9e0cb4579",
+            "ver-5ecb55d44f81"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "contract_penalty_tier",
+      "businessName": "合同服务费减免阶梯（版本生效快照）",
+      "description": "按生效版本可用性目标给出的 4 档连续、不重叠区间；[availability_min, availability_max] 的开闭由 lower/upper_inclusive 指明。",
+      "grain": "一行 = 一个合同版本的一档赔付阶梯",
+      "primaryKey": [
+        "id"
+      ],
+      "timeColumn": null,
+      "rowCount": 148,
+      "text2sqlAllowed": true,
+      "text2sql_allowed": true,
+      "sensitivity": "INTERNAL",
+      "note": "v1 决策：补充协议提高/调整月度可用性目标时，赔付阶梯边界按 目标、目标-0.50、目标-1.00 同式重算（档位比例照主合同表 2）。",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "description": "主键",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "contract_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "合同号",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "CT-00001",
+          "sampleValues": [
+            "CT-00001",
+            "CT-00003",
+            "CT-00005"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "版本（快照所属版本）",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-ba1fb9ee7dc6",
+          "sampleValues": [
+            "ver-ba1fb9ee7dc6",
+            "ver-19e9e0cb4579",
+            "ver-5ecb55d44f81"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "tier_order",
+          "type": "INT",
+          "nullable": false,
+          "description": "档位顺序 1=达标档 2/3/4=未达标逐级档",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "2",
+            "3"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "availability_min",
+          "type": "DECIMAL(6,2)",
+          "nullable": false,
+          "description": "可用性区间下界（%），0 表示无最低可用性下限",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "%",
+          "example": "99.50",
+          "sampleValues": [
+            "99.50",
+            "99.00",
+            "98.50"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "availability_max",
+          "type": "DECIMAL(6,2)",
+          "nullable": false,
+          "description": "可用性区间上界（%），100 表示无更高上限",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "%",
+          "example": "100.00",
+          "sampleValues": [
+            "100.00",
+            "99.50",
+            "99.00"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "lower_inclusive",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "description": "是否包含下界（1=闭，0=开）",
+          "semanticType": "flag",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "upper_inclusive",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "description": "是否包含上界（1=闭，0=开）",
+          "semanticType": "flag",
+          "enumValues": null,
+          "unit": null,
+          "example": "1",
+          "sampleValues": [
+            "1",
+            "0"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "reduction_pct",
+          "type": "DECIMAL(5,2)",
+          "nullable": false,
+          "description": "服务费减免比例（%）",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "%",
+          "example": "0.00",
+          "sampleValues": [
+            "0.00",
+            "5.00",
+            "10.00"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "description": "档位说明（原文）",
+          "semanticType": "text",
+          "enumValues": null,
+          "unit": null,
+          "example": "达标，不减免",
+          "sampleValues": [
+            "达标，不减免",
+            "按当月服务费计算"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "range_label",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "原文/规范化区间表达式",
+          "semanticType": "dimension",
+          "enumValues": null,
+          "unit": null,
+          "example": "A ≥ 99.50%",
+          "sampleValues": [
+            "A ≥ 99.50%",
+            "99.00% ≤ A < 99.50%",
+            "98.50% ≤ A < 99.00%"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_page",
+          "type": "INT",
+          "nullable": false,
+          "description": "阶梯表来源页码",
+          "semanticType": "measure",
+          "enumValues": null,
+          "unit": "页",
+          "example": "7",
+          "sampleValues": [
+            "7",
+            "2",
+            "4"
+          ],
+          "isTimeField": false,
+          "isMeasure": true,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        },
+        {
+          "name": "source_version_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "description": "推导本档边界的可用性目标来源版本",
+          "semanticType": "id",
+          "enumValues": null,
+          "unit": null,
+          "example": "ver-ba1fb9ee7dc6",
+          "sampleValues": [
+            "ver-ba1fb9ee7dc6",
+            "ver-19e9e0cb4579",
+            "ver-3559b8aec572"
+          ],
+          "isTimeField": false,
+          "isMeasure": false,
+          "text2sqlAllowed": true,
+          "text2sql_allowed": true,
+          "sensitive": false,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "sales_order",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业的订单",
+      "joinSql": "enterprise_customer.id = sales_order.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "service_contract",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业的合同",
+      "joinSql": "enterprise_customer.id = service_contract.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "service_ticket",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业的工单",
+      "joinSql": "enterprise_customer.id = service_ticket.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "sales_lead",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业的线索",
+      "joinSql": "enterprise_customer.id = sales_lead.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "customer_manager_assignment",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业—经理分配（v1 每企业 1 行）",
+      "joinSql": "enterprise_customer.id = customer_manager_assignment.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "user_account",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业账号/参照用户",
+      "joinSql": "enterprise_customer.id = user_account.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "enterprise_customer",
+      "fromColumn": "id",
+      "toTable": "contract_document",
+      "toColumn": "enterprise_id",
+      "cardinality": "1:N",
+      "description": "企业的合同文档",
+      "joinSql": "enterprise_customer.id = contract_document.enterprise_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "product_package",
+      "fromColumn": "id",
+      "toTable": "sales_order",
+      "toColumn": "product_id",
+      "cardinality": "1:N",
+      "description": "产品的订单",
+      "joinSql": "product_package.id = sales_order.product_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "marketing_campaign",
+      "fromColumn": "id",
+      "toTable": "sales_order",
+      "toColumn": "campaign_id",
+      "cardinality": "1:N（可空）",
+      "description": "订单引用的营销活动",
+      "joinSql": "marketing_campaign.id = sales_order.campaign_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "sales_order",
+      "toColumn": "manager_id",
+      "cardinality": "1:N",
+      "description": "订单负责经理",
+      "joinSql": "user_account.id = sales_order.manager_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "sales_lead",
+      "toColumn": "manager_id",
+      "cardinality": "1:N",
+      "description": "线索跟进经理",
+      "joinSql": "user_account.id = sales_lead.manager_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "customer_manager_assignment",
+      "toColumn": "manager_id",
+      "cardinality": "1:N",
+      "description": "经理负责企业",
+      "joinSql": "user_account.id = customer_manager_assignment.manager_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "marketing_campaign",
+      "toColumn": "created_by",
+      "cardinality": "1:N",
+      "description": "活动创建人",
+      "joinSql": "user_account.id = marketing_campaign.created_by",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "service_ticket",
+      "toColumn": "created_by",
+      "cardinality": "1:N",
+      "description": "工单创建人",
+      "joinSql": "user_account.id = service_ticket.created_by",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "user_account",
+      "fromColumn": "id",
+      "toTable": "service_ticket",
+      "toColumn": "assignee_id",
+      "cardinality": "1:N（可空）",
+      "description": "工单处理客服",
+      "joinSql": "user_account.id = service_ticket.assignee_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "sales_order",
+      "fromColumn": "id",
+      "toTable": "service_contract",
+      "toColumn": "order_id",
+      "cardinality": "1:1",
+      "description": "已批准订单唯一合同",
+      "joinSql": "sales_order.id = service_contract.order_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "service_contract",
+      "fromColumn": "id",
+      "toTable": "service_ticket",
+      "toColumn": "contract_id",
+      "cardinality": "1:N（可空）",
+      "description": "工单关联合同",
+      "joinSql": "service_contract.id = service_ticket.contract_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "service_ticket",
+      "fromColumn": "id",
+      "toTable": "ticket_satisfaction",
+      "toColumn": "ticket_id",
+      "cardinality": "1:0..1",
+      "description": "已关闭工单至多一条评价",
+      "joinSql": "service_ticket.id = ticket_satisfaction.ticket_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "service_contract",
+      "fromColumn": "contract_no",
+      "toTable": "contract_document",
+      "toColumn": "contract_no",
+      "cardinality": "1:0..1",
+      "description": "有长文文档的合同：24 份",
+      "joinSql": "service_contract.contract_no = contract_document.contract_no",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "service_contract",
+      "fromColumn": "contract_no",
+      "toTable": "contract_version",
+      "toColumn": "contract_no",
+      "cardinality": "1:N",
+      "description": "合同的全部版本（主合同+补充协议）",
+      "joinSql": "service_contract.contract_no = contract_version.contract_no",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "contract_document",
+      "fromColumn": "document_id",
+      "toTable": "contract_version",
+      "toColumn": "document_id",
+      "cardinality": "1:N",
+      "description": "文档的全部版本",
+      "joinSql": "contract_document.document_id = contract_version.document_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "contract_version",
+      "fromColumn": "version_id",
+      "toTable": "contract_clause",
+      "toColumn": "version_id",
+      "cardinality": "1:N",
+      "description": "版本的条款",
+      "joinSql": "contract_version.version_id = contract_clause.version_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "contract_version",
+      "fromColumn": "version_id",
+      "toTable": "contract_sla_term",
+      "toColumn": "version_id",
+      "cardinality": "1:N",
+      "description": "版本的 SLA 参数生效快照",
+      "joinSql": "contract_version.version_id = contract_sla_term.version_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "contract_version",
+      "fromColumn": "version_id",
+      "toTable": "contract_penalty_tier",
+      "toColumn": "version_id",
+      "cardinality": "1:N",
+      "description": "版本的赔付阶梯生效快照",
+      "joinSql": "contract_version.version_id = contract_penalty_tier.version_id",
+      "usableInSqlV1": true
+    },
+    {
+      "fromTable": "contract_version",
+      "fromColumn": "contract_no",
+      "toTable": "contract_document",
+      "toColumn": "contract_no",
+      "cardinality": "N:1",
+      "description": "版本所属合同号",
+      "joinSql": "contract_version.contract_no = contract_document.contract_no",
+      "usableInSqlV1": true
+    }
+  ],
+  "metricCatalog": [
+    {
+      "metricId": "sales_order_count",
+      "domain": "SALES",
+      "metricName": "销售订单数",
+      "definition": "统计期内销售订单笔数，四态全部计入；按 ordered_at 的业务日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "product",
+        "campaign",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "sales-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "product",
+        "campaign",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(ordered_at)",
+      "unit": "笔",
+      "businessDefinition": "统计期内 sales_order 行数。状态口径为全部四态（PENDING_APPROVAL/APPROVED/REJECTED/CANCELLED），不是只算已批准订单；日期口径为 DATE(ordered_at)。",
+      "grain": "一笔订单一行观测，value=1；聚合 SUM(value)",
+      "formula": "COUNT(sales_order.id) WHERE DATE(ordered_at) BETWEEN start AND end",
+      "commonMistakes": [
+        "不要只筛 APPROVED；获批订单数是另一个子集口径。",
+        "status 没有 COMPLETED。"
+      ]
+    },
+    {
+      "metricId": "sales_amount_by_product",
+      "domain": "SALES",
+      "metricName": "产品订单金额",
+      "definition": "统计期内订单金额合计（total_amount），按 ordered_at 的业务日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "product",
+        "campaign",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "sales-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "product",
+        "campaign",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(ordered_at)",
+      "unit": "元",
+      "businessDefinition": "统计期内 sales_order.total_amount 之和，四态订单均计入；可按产品编码（维度名 product）分组。金额是订单快照 total_amount，不是 product_package.monthly_price。",
+      "grain": "一笔订单一行观测，value=total_amount；聚合 SUM(value)",
+      "formula": "SUM(sales_order.total_amount) WHERE DATE(ordered_at) BETWEEN start AND end",
+      "commonMistakes": [
+        "不要用 product_package.monthly_price 代替订单 total_amount。",
+        "折扣已体现在 total_amount 快照中。"
+      ]
+    },
+    {
+      "metricId": "ticket_count",
+      "domain": "SERVICE",
+      "metricName": "服务工单数",
+      "definition": "统计期内新建的服务工单数，按 created_at 的业务日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "service-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(created_at)",
+      "unit": "张",
+      "businessDefinition": "统计期内 service_ticket 行数，四态工单全部计入；按 DATE(created_at) 归属。",
+      "grain": "一张工单一行观测，value=1；聚合 SUM(value)",
+      "formula": "COUNT(service_ticket.id) WHERE DATE(created_at) BETWEEN start AND end",
+      "commonMistakes": [
+        "状态四态全部计入，不要默认只算 OPEN。"
+      ]
+    },
+    {
+      "metricId": "active_contract_amount",
+      "domain": "CONTRACT",
+      "metricName": "有效合同金额",
+      "definition": "统计日处于有效期内且未终止的合同金额存量（逐日快照的均值/合计按日值）。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "contract-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "按日存量（start_date..end_date，截至 as_of）",
+      "unit": "元",
+      "businessDefinition": "对每个统计日 d，取 service_contract 中 start_date<=d<=end_date 且 status<>'TERMINATED' 的 amount 之和。EXPIRED 指截至 as_of 已到期，其在有效期内的历史日期仍计入当日有效合同金额。",
+      "grain": "一合同一日一行存量快照，value=amount；聚合 SUM(value) 得到该日合同金额存量",
+      "formula": "每日 SUM(amount) WHERE start_date<=d<=end_date AND status<>'TERMINATED'",
+      "commonMistakes": [
+        "时间范围跨多天时，SUM(value) 是每日存量之和，不是任一天的有效金额；取某日存量请把 stat_date 限定为单日。",
+        "不能把多个 contract_version 当多份合同；此指标来自 service_contract，一份合同一行。"
+      ]
+    },
+    {
+      "metricId": "ticket_sla_breach_rate",
+      "domain": "SERVICE",
+      "metricName": "SLA超期率",
+      "definition": "已解决/已关闭工单中 resolved_at > sla_deadline 的占比，按解决日的业务日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date"
+      ],
+      "aggregation": "avg",
+      "owner": "service-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(resolved_at)",
+      "unit": "比例（0–1）",
+      "businessDefinition": "分母为状态 RESOLVED/CLOSED 的工单（有解决时间）；分子为 resolved_at 晚于 sla_deadline 的工单。按 DATE(resolved_at) 归属。OPEN/IN_PROGRESS 且未解决的不在分母。每张工单一行 0/1，value 的 AVG 即比率（不是对日比率再平均）。",
+      "grain": "一张已解决/已关闭工单一行 0/1；聚合 AVG(value)",
+      "formula": "AVG(CASE WHEN resolved_at > sla_deadline THEN 1 ELSE 0 END) OVER 已解决/已关闭工单",
+      "commonMistakes": [
+        "不要用 ticket_count 作分母（它包含 OPEN/IN_PROGRESS）；分母是 RESOLVED/CLOSED。",
+        "SLA 超期率是 AVG(value)，跨切片不可直接相加。"
+      ]
+    },
+    {
+      "metricId": "ticket_satisfaction_avg",
+      "domain": "SERVICE",
+      "metricName": "工单满意度均分",
+      "definition": "已关闭工单的满意度评价分数均值，按评价时间的业务日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date"
+      ],
+      "aggregation": "avg",
+      "owner": "service-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(ticket_satisfaction.created_at)",
+      "unit": "分（1–5）",
+      "businessDefinition": "对 ticket_satisfaction.score（1–5）取平均，按 DATE(ticket_satisfaction.created_at) 归属；只覆盖有评价的 CLOSED 工单，没有评价的工单不补 0。",
+      "grain": "一条满意度评价一行，value=score；聚合 AVG(value)",
+      "formula": "AVG(ticket_satisfaction.score) WHERE DATE(s.created_at) BETWEEN start AND end",
+      "commonMistakes": [
+        "不要用全部工单数作分母；只有已评价工单参与均值。",
+        "不能用 satisfaction 行数反推全部 CLOSED 工单数。"
+      ]
+    },
+    {
+      "metricId": "contract_expiring_amount",
+      "domain": "CONTRACT",
+      "metricName": "到期合同金额",
+      "definition": "统计日在有效期内且未来 30 天内到期（不含已终止）的合同金额。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "contract-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "按日存量窗口（stat_date..stat_date+30 天内到期）",
+      "unit": "元",
+      "businessDefinition": "对每个统计日 d，取 start_date<=d<=end_date 且 status<>'TERMINATED' 且 0 < end_date-d <= 30 天的合同 amount 之和。",
+      "grain": "一合同一日一行到期窗口快照，value=amount；聚合 SUM(value) 得到该日到期金额",
+      "formula": "每日 SUM(amount) WHERE start_date<=d<=end_date AND 0<DATEDIFF(end_date,d)<=30 AND status<>'TERMINATED'",
+      "commonMistakes": [
+        "跨多天时 SUM(value) 是每日到期金额之和；取某日到期金额请限定 stat_date 为单日。",
+        "不要只按 status='ACTIVE' 过滤，否则无法得到历史日期。"
+      ]
+    },
+    {
+      "metricId": "lead_conversion_rate",
+      "domain": "SALES",
+      "metricName": "线索转化率",
+      "definition": "WON 线索数 / 全部线索数，按线索创建日期归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "stat_date"
+      ],
+      "aggregation": "avg",
+      "owner": "sales-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(sales_lead.created_at)",
+      "unit": "比例（0–1）",
+      "businessDefinition": "以每条 sales_lead 一行 0/1（stage='WON' 为 1，其余四态为 0）；AVG(value)=WON/全部线索。按 DATE(sales_lead.created_at) 归属。不是 WON/(WON+QUALIFIED)。",
+      "grain": "一条线索一行 0/1；聚合 AVG(value)",
+      "formula": "AVG(CASE WHEN stage='WON' THEN 1 ELSE 0 END) OVER sales_lead",
+      "commonMistakes": [
+        "分母是全部线索，不是仅 NEW/QUALIFIED。",
+        "比率指标用 AVG(value)，不要 SUM。"
+      ]
+    },
+    {
+      "metricId": "renewal_amount",
+      "domain": "CONTRACT",
+      "metricName": "续约金额",
+      "definition": "原合同到期后 30 天内生效的新合同金额（同一企业），按新合同生效日归属。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "contract-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "DATE(c.start_date)（新合同生效日）",
+      "unit": "元",
+      "businessDefinition": "若同一企业存在另一份非 TERMINATED 合同 p，使其 end_date < c.start_date 且 (c.start_date - p.end_date)<=30 天，则 c 是一条续约合同，在 DATE(c.start_date) 记 c.amount。每份新合同最多记一次。",
+      "grain": "一份续约合同一行，value=amount；聚合 SUM(value)",
+      "formula": "SUM(c.amount) WHERE EXISTS p 同企业、p.status<>'TERMINATED'、0<DATEDIFF(c.start_date,p.end_date)<=30",
+      "commonMistakes": [
+        "不是所有合同金额，只有满足 30 天内续约识别规则的新合同。",
+        "原合同 TERMINATED 不算正常到期续约。"
+      ]
+    },
+    {
+      "metricId": "ticket_backlog_count",
+      "domain": "SERVICE",
+      "metricName": "工单积压量",
+      "definition": "截至统计日结束仍未关闭的工单存量（按终态回推的逐日快照）。",
+      "allowedDimensions": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date"
+      ],
+      "aggregation": "sum",
+      "owner": "service-ops",
+      "version": 2,
+      "allowedFilters": [
+        "region",
+        "industry",
+        "category",
+        "priority",
+        "assignee_id",
+        "product",
+        "stat_date",
+        "anomaly_case_id"
+      ],
+      "timeDimension": "stat_date",
+      "eventTimeBasis": "按日存量（创建日..退出日/as_of）",
+      "unit": "张",
+      "businessDefinition": "对每张工单从创建日到退出日逐日计 1：CLOSED 在 resolved_at 当日退出（统计 d<DATE(resolved_at)）；RESOLVED 仍计（状态未关闭）；OPEN/IN_PROGRESS 自创建日起一直计到 as_of。按企业/类别/优先级/处理人/产品切片。",
+      "grain": "一张未关闭工单一日一行，value=1；聚合 SUM(value) 得到该日积压量",
+      "formula": "每日 SUM(1) OVER 工单：DATE(created_at)<=d AND (status!='CLOSED' OR d<DATE(resolved_at))",
+      "commonMistakes": [
+        "跨多天时 SUM(value) 是每日积压量之和；取某日积压请把 stat_date 限定为单日。",
+        "CLOSED 工单在 resolved_at 日退出；RESOLVED 未关闭仍计。"
+      ]
+    }
+  ],
+  "metricCatalogVersion": "sentinelops_metrics_v1.0.0",
+  "metricDefinitionVersion": 2,
+  "contractTermCodes": [
+    {
+      "termCode": "monthly_availability",
+      "termName": "月度可用性目标",
+      "unit": "%",
+      "cycle": "自然月",
+      "meaning": "月度可用性目标（%）；数值 99.50 表示 99.50%"
+    },
+    {
+      "termCode": "p1_response",
+      "termName": "P1 响应时限",
+      "unit": "分钟",
+      "cycle": "单次事件",
+      "meaning": "P1 响应时限（分钟，原文可能以小时表述已换算）"
+    },
+    {
+      "termCode": "p1_recovery",
+      "termName": "P1 恢复时限",
+      "unit": "分钟",
+      "cycle": "单次事件",
+      "meaning": "P1 恢复时限（分钟）"
+    },
+    {
+      "termCode": "p2_response",
+      "termName": "P2 响应时限",
+      "unit": "分钟",
+      "cycle": "单次事件",
+      "meaning": "P2 响应时限（分钟）"
+    },
+    {
+      "termCode": "p3_response",
+      "termName": "P3 响应时限",
+      "unit": "分钟",
+      "cycle": "单次事件",
+      "meaning": "P3 响应时限（分钟）"
+    },
+    {
+      "termCode": "penalty_single_incident_cap",
+      "termName": "单次事故减免上限",
+      "unit": "%",
+      "cycle": "单次事故",
+      "meaning": "单次事故减免上限（当月服务费 %）"
+    },
+    {
+      "termCode": "penalty_annual_cap",
+      "termName": "年度累计减免上限",
+      "unit": "%",
+      "cycle": "年度累计",
+      "meaning": "年度累计减免上限（%）"
+    }
+  ],
+  "text2sqlWhitelist": {
+    "tables": [
+      "enterprise_customer",
+      "product_package",
+      "marketing_campaign",
+      "user_account",
+      "user_role",
+      "customer_manager_assignment",
+      "sales_lead",
+      "sales_order",
+      "service_contract",
+      "service_ticket",
+      "ticket_satisfaction",
+      "contract_document",
+      "contract_version",
+      "contract_clause",
+      "contract_sla_term",
+      "contract_penalty_tier"
+    ],
+    "excludedTables": [
+      "agent_metric_daily",
+      "agent_runtime_anomaly"
+    ],
+    "excludedColumns": [
+      {
+        "table": "user_account",
+        "column": "password_hash",
+        "sensitive": true,
+        "reason": "V1 敏感列黑名单：text2sql_allowed=false。"
+      },
+      {
+        "table": "sales_lead",
+        "column": "contact_phone",
+        "sensitive": true,
+        "reason": "V1 敏感列黑名单：text2sql_allowed=false。"
+      },
+      {
+        "table": "contract_version",
+        "column": "source_path",
+        "sensitive": true,
+        "reason": "V1 敏感列黑名单：text2sql_allowed=false。"
+      },
+      {
+        "table": "contract_version",
+        "column": "tables_json",
+        "sensitive": false,
+        "reason": "不在 text2sql 白名单"
+      }
+    ],
+    "functions": {
+      "aggregates": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MIN",
+        "MAX"
+      ],
+      "scalar": [
+        "ROUND",
+        "ABS",
+        "COALESCE",
+        "NULLIF",
+        "DATE",
+        "DATE_FORMAT",
+        "YEAR",
+        "MONTH",
+        "QUARTER",
+        "DAY"
+      ],
+      "notes": [
+        "COUNT(*) 允许；SELECT * / table.* 投影禁止，必须显式列出白名单列。",
+        "日期/时间条件用字面量（如 '2026-09-30'），禁止 NOW()/CURRENT_DATE 等非确定函数。",
+        "聚合函数仅允许上述 5 类；标量/日期函数仅允许上述 10 个；新增需评审。"
+      ]
+    },
+    "sqlSubsetReference": "项目二_Text2SQL只读查询接口边界_20261218.md §4（单条 SELECT；允许 JOIN/WHERE/GROUP BY/HAVING/ORDER BY/LIMIT/聚合/DISTINCT；禁止 CTE/UNION/子查询/窗口函数/视图嵌套/注释绕过/多语句/SELECT *）。",
+    "sensitiveNotExposed": [
+      "user_account.password_hash",
+      "sales_lead.contact_phone",
+      "contract_version.source_path",
+      "contract_version.tables_json"
+    ]
+  },
+  "text2sql_allowed_functions": {
+    "aggregates": [
+      "COUNT",
+      "SUM",
+      "AVG",
+      "MIN",
+      "MAX"
+    ],
+    "scalar": [
+      "ROUND",
+      "ABS",
+      "COALESCE",
+      "NULLIF",
+      "DATE",
+      "DATE_FORMAT",
+      "YEAR",
+      "MONTH",
+      "QUARTER",
+      "DAY"
+    ],
+    "notes": [
+      "COUNT(*) 允许；SELECT * / table.* 投影禁止，必须显式列出白名单列。",
+      "日期/时间条件用字面量（如 '2026-09-30'），禁止 NOW()/CURRENT_DATE 等非确定函数。",
+      "聚合函数仅允许上述 5 类；标量/日期函数仅允许上述 10 个；新增需评审。"
+    ]
+  },
+  "text2sql_allowed_tables": [
+    "enterprise_customer",
+    "product_package",
+    "marketing_campaign",
+    "user_account",
+    "user_role",
+    "customer_manager_assignment",
+    "sales_lead",
+    "sales_order",
+    "service_contract",
+    "service_ticket",
+    "ticket_satisfaction",
+    "contract_document",
+    "contract_version",
+    "contract_clause",
+    "contract_sla_term",
+    "contract_penalty_tier"
+  ],
+  "commonPitfalls": [
+    "agent_metric_daily / agent_runtime_anomaly 不在 sql-query 白名单，指标走既有 /api/v1/queries 接口。",
+    "service_contract 与订单是 1:1：只统计已批准订单产生的合同，非批准订单没有合同。",
+    "同一合同可能有多个 contract_version（主合同+补充协议）；按 as_of_date 取当前有效版本时用 effective_from <= 日期 AND effective_to >= 日期，并按 effective_from DESC（同日起按 version DESC）取一条，不能把多版本当多份合同重复相加。",
+    "contract_sla_term / contract_penalty_tier 已按 version_id 存每个版本生效日的完整快照；查当前版本参数直接 join version 快照，不要再对多个版本 SUM。",
+    "contract_document 只覆盖 24 份主合同；其余 service_contract 只有主数据，没有长文/条款。",
+    "sales_order.status 用 PENDING_APPROVAL/APPROVED/REJECTED/CANCELLED；没有 COMPLETED。",
+    "活动关联 campaign_id 可空；有活动订单必须同区域且 ordered_at 在 start_at..end_at 内。",
+    "工单合同 contract_id / assignee_id 可空；ticket_satisfaction 只覆盖部分 CLOSED 工单（720/936），不要用评价数反推全量工单。",
+    "指标时间统一按 dataAsOf=2026-09-30 与业务日期字面量；禁止 NOW()/CURRENT_DATE。",
+    "折扣系数 discount_rate：0.90 表示九折；不是减免 90%。",
+    "合同可用性 value_num 是百分数数值（99.50 表示 99.50%），不是 0–1 比例；SLA 时限 value_num 统一为分钟。",
+    "contract_penalty_tier 边界含闭开标志：lower_inclusive/upper_inclusive=1 闭、0 开；区间连续覆盖 0–100，不重叠。"
+  ]
+}

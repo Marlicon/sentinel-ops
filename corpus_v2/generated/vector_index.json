@@ -1,0 +1,15 @@
+{
+  "backend": "sqlite_vec",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "doc_count": 4183,
+  "dimension": 512,
+  "index_path": "corpus_v2\\generated\\vector_index.sqlite",
+  "index_sha256": "ffa4136fb8907b9611291243f4f2a074d51269945aeecfd8a91bf7a849982f16",
+  "sync": {
+    "added": 4183,
+    "updated": 0,
+    "removed": 0,
+    "unchanged": 0,
+    "embedded": 4183
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "real_model_chat_end_to_end_rerun",
+  "generated_at": "2026-12-22T12:13:32",
+  "status": "ok",
+  "boundary": "单次真实模型 /chat 全栈冒烟（对话补强+一句话月报最终工作树）：full+project_one+auth，Router→Agent→query_database→ProjectOne MySQL v2→sql_result；不是统计评测",
+  "auth": {
+    "mode": "full",
+    "data_source": "project_one",
+    "user": "demo_ops_admin",
+    "roles": [
+      "OPS_ADMIN"
+    ]
+  },
+  "question": "数据截至 2026-09-30：统计服务工单中当前状态为 IN_PROGRESS（处理中）的工单，按处理人 assignee_id 分组统计工单数量，按工单数量降序排列取前 5 名，返回 assignee_id、工单数量两列。口径为当前处于 IN_PROGRESS 状态的工单存量（非新建工单数），不做时间窗过滤，只按状态筛选 IN_PROGRESS。",
+  "router": {
+    "task_type": "query",
+    "confidence": 0.93
+  },
+  "conversation_id": "conv-071626c7c890",
+  "awaiting_approval": false,
+  "message_status": "done",
+  "model": "deepseek-v4.1-flash",
+  "iterations": 4,
+  "tool_call_count": 6,
+  "tool_names": [
+    "list_dimensions",
+    "get_metric_definition",
+    "get_metric_definition",
+    "get_metric_definition",
+    "search_knowledge",
+    "query_database"
+  ],
+  "prompt_tokens": 18549,
+  "completion_tokens": 2283,
+  "total_tokens": 20832,
+  "latency_ms": 17299,
+  "stop_reason": "final_answer",
+  "sql_result": {
+    "status": "answered",
+    "query_id": "t2s-20261222-5c11c60aace2",
+    "execution_ms": 74,
+    "dataset_version": "sentinelops_data_v2",
+    "data_as_of": "2026-09-30",
+    "row_count": 5,
+    "truncated": true,
+    "columns": [
+      {
+        "name": "assignee_id",
+        "type": "BIGINT"
+      },
+      {
+        "name": "ticket_count",
+        "type": "BIGINT"
+      }
+    ],
+    "rows": [
+      [
+        10,
+        229
+      ],
+      [
+        12,
+        221
+      ],
+      [
+        14,
+        205
+      ],
+      [
+        13,
+        185
+      ],
+      [
+        9,
+        174
+      ]
+    ],
+    "sql": "SELECT t.assignee_id AS assignee_id, COUNT(*) AS ticket_count FROM service_ticket AS t WHERE t.status = 'IN_PROGRESS' GROUP BY t.assignee_id ORDER BY ticket_count DESC, t.assignee_id ASC LIMIT 5",
+    "usage": {
+      "prompt_tokens": 2726,
+      "completion_tokens": 430,
+      "total_tokens": 3156,
+      "llm_http_calls": 1,
+      "sql_calls": 1,
+      "attempt_count": 1,
+      "llm_ms": 3852,
+      "tool_ms": 956,
+      "latency_ms": 4856,
+      "model": "deepseek-v4.1-flash",
+      "temperature": 0.0
+    },
+    "error": null
+  },
+  "artifacts": [
+    {
+      "type": "evidence",
+      "title": "引用 5 条"
+    },
+    {
+      "type": "sql_result",
+      "title": "SQL 查询结果 · 5 行"
+    }
+  ]
+}

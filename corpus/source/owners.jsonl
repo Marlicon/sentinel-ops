@@ -1,0 +1,15 @@
+{"user_id": 3, "display_name": "客户经理01", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 4, "display_name": "客户经理02", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 5, "display_name": "客户经理03", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 6, "display_name": "客户经理04", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 7, "display_name": "客户经理05", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 8, "display_name": "客户经理06", "role_code": "CUSTOMER_MANAGER", "assigned_enterprises": 12, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 9, "display_name": "客服专员01", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 10, "display_name": "客服专员02", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 11, "display_name": "客服专员03", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 12, "display_name": "客服专员04", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 13, "display_name": "客服专员05", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"user_id": 14, "display_name": "客服专员06", "role_code": "SERVICE_AGENT", "assigned_enterprises": 0, "source_refs": ["customer_manager_assignment", "user_role", "service_ticket.assignee_id"]}
+{"owner": "contract-ops", "role_code": "METRIC_OWNER", "source_refs": ["baseline_v1/catalog/metric_catalog.json#owner"]}
+{"owner": "sales-ops", "role_code": "METRIC_OWNER", "source_refs": ["baseline_v1/catalog/metric_catalog.json#owner"]}
+{"owner": "service-ops", "role_code": "METRIC_OWNER", "source_refs": ["baseline_v1/catalog/metric_catalog.json#owner"]}

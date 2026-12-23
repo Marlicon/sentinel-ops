@@ -1,0 +1,2640 @@
+{
+  "allPassed": true,
+  "datasetVersion": "sentinelops_data_v2",
+  "checksTotal": 103,
+  "checksPassed": 103,
+  "checksFailed": 0,
+  "failed": [],
+  "checks": [
+    {
+      "id": "DQ-01",
+      "title": "out 目录必填文件齐全且非空（sqlite / events / runtime / README / catalog / eval）",
+      "passed": true,
+      "actual": {
+        "missing": []
+      },
+      "expected": {
+        "required": [
+          "sentinelops_data_v2.sqlite",
+          "anomaly_events.jsonl",
+          "runtime_anomalies.jsonl",
+          "README.md",
+          "catalog/metric_catalog.json",
+          "catalog/data_dictionary.json",
+          "eval/mechanism_catalog.json",
+          "eval/action_catalog.json",
+          "eval/splits.json",
+          "eval/evidence_catalog.jsonl",
+          "eval/experience_outcomes.jsonl",
+          "eval/mechanism_aliases.json"
+        ]
+      }
+    },
+    {
+      "id": "DQ-02",
+      "title": "corpus 目录必填文件齐全且非空（README / corpus.jsonl / corpus_stats.json / evidence_catalog.jsonl）",
+      "passed": true,
+      "actual": {
+        "missing": []
+      },
+      "expected": {
+        "required": [
+          "README.md",
+          "generated/corpus.jsonl",
+          "generated/corpus_stats.json",
+          "generated/evidence_catalog.jsonl"
+        ]
+      }
+    },
+    {
+      "id": "DQ-03",
+      "title": "out / corpus 目录无遗留临时文件（.tmp/.bak/.part/.stale 等）",
+      "passed": true,
+      "actual": {
+        "tempFiles": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-04",
+      "title": "out/README.md 存在且包含 datasetVersion、合成声明与重建说明（长度 > 1000）",
+      "passed": true,
+      "actual": {
+        "exists": true,
+        "chars": 18818,
+        "hasDatasetVersion": true,
+        "hasSyntheticNote": true
+      },
+      "expected": {
+        "minChars": 1000,
+        "contains": [
+          "sentinelops_data_v2",
+          "合成"
+        ]
+      }
+    },
+    {
+      "id": "DQ-05",
+      "title": "SQLite 含 18 张业务表，表集合与 data_v1.schema.TABLES 完全一致",
+      "passed": true,
+      "actual": {
+        "dbTableCount": 18,
+        "missing": [],
+        "extra": []
+      },
+      "expected": {
+        "tableCount": 18,
+        "tables": [
+          "enterprise_customer",
+          "product_package",
+          "marketing_campaign",
+          "user_account",
+          "user_role",
+          "customer_manager_assignment",
+          "sales_lead",
+          "sales_order",
+          "service_contract",
+          "service_ticket",
+          "ticket_satisfaction",
+          "agent_metric_daily",
+          "agent_runtime_anomaly",
+          "contract_document",
+          "contract_version",
+          "contract_clause",
+          "contract_sla_term",
+          "contract_penalty_tier"
+        ]
+      }
+    },
+    {
+      "id": "DQ-06",
+      "title": "18 表列名（顺序）/ 声明类型 / 主键均与 data_v1.schema.TABLES 一致",
+      "passed": true,
+      "actual": {
+        "mismatchCount": 0,
+        "mismatches": []
+      },
+      "expected": "18 表 columns/types/primary_key 全部一致"
+    },
+    {
+      "id": "DQ-07",
+      "title": "agent_metric_daily 列结构 == ['id'] + data_v1.metrics_v1.METRIC_COLUMNS",
+      "passed": true,
+      "actual": {
+        "columns": [
+          "id",
+          "enterprise_id",
+          "metric_id",
+          "stat_date",
+          "region",
+          "industry",
+          "category",
+          "product_code",
+          "campaign_id",
+          "priority",
+          "assignee_id",
+          "value",
+          "anomaly_case_id"
+        ]
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "enterprise_id",
+          "metric_id",
+          "stat_date",
+          "region",
+          "industry",
+          "category",
+          "product_code",
+          "campaign_id",
+          "priority",
+          "assignee_id",
+          "value",
+          "anomaly_case_id"
+        ]
+      }
+    },
+    {
+      "id": "DQ-08",
+      "title": "catalog/metric_catalog.json 含 10 个指标，metricId 与 v1.1 完全一致",
+      "passed": true,
+      "actual": {
+        "count": 10,
+        "metricIds": [
+          "sales_order_count",
+          "sales_amount_by_product",
+          "ticket_count",
+          "active_contract_amount",
+          "ticket_sla_breach_rate",
+          "ticket_satisfaction_avg",
+          "contract_expiring_amount",
+          "lead_conversion_rate",
+          "renewal_amount",
+          "ticket_backlog_count"
+        ]
+      },
+      "expected": {
+        "count": 10,
+        "metricIds": [
+          "sales_order_count",
+          "sales_amount_by_product",
+          "ticket_count",
+          "active_contract_amount",
+          "ticket_sla_breach_rate",
+          "ticket_satisfaction_avg",
+          "contract_expiring_amount",
+          "lead_conversion_rate",
+          "renewal_amount",
+          "ticket_backlog_count"
+        ]
+      }
+    },
+    {
+      "id": "DQ-09",
+      "title": "10 指标 aggregation / allowedDimensions / allowedFilters 等契约字段与 v1.1 及 METRIC_SPECS 一致",
+      "passed": true,
+      "actual": {
+        "mismatchCount": 0,
+        "mismatches": []
+      },
+      "expected": "10 指标 contract 字段逐字段相等"
+    },
+    {
+      "id": "DQ-10",
+      "title": "10 指标其余目录字段与 v1.1 一致，businessDefinition 仅去掉旧规模文字（720/936）",
+      "passed": true,
+      "actual": {
+        "mismatchCount": 0,
+        "mismatches": []
+      },
+      "expected": "除 businessDefinition 的旧规模文字外，其余字段与 v1.1 完全相同"
+    },
+    {
+      "id": "DQ-11",
+      "title": "catalog/data_dictionary.json 标 v2、18 表 rowCount 与实际 sqlite 一致（text2sql 白名单 16 表）",
+      "passed": true,
+      "actual": {
+        "datasetVersion": "sentinelops_data_v2",
+        "tableCount": 18,
+        "rowCountMismatches": [],
+        "text2sqlAllowedTables": 16
+      },
+      "expected": {
+        "datasetVersion": "sentinelops_data_v2",
+        "tableCount": 18,
+        "text2sqlAllowedTables": 16
+      }
+    },
+    {
+      "id": "DQ-12",
+      "title": "核心业务表行数达到口径下限（客户 144 / 产品 8 / 活动 ≥72 / 线索 ≥864 / 订单 ≥2800 / 合同 ≥1500 / 工单 ≥5200 / 满意度 ≥2200）",
+      "passed": true,
+      "actual": {
+        "belowMinimum": [],
+        "counts": {
+          "enterprise_customer": 144,
+          "product_package": 8,
+          "marketing_campaign": 118,
+          "sales_lead": 1096,
+          "sales_order": 4173,
+          "service_contract": 3021,
+          "service_ticket": 13209,
+          "ticket_satisfaction": 4383
+        }
+      },
+      "expected": {
+        "enterprise_customer": 144,
+        "product_package": 8,
+        "marketing_campaign": 72,
+        "sales_lead": 864,
+        "sales_order": 2800,
+        "service_contract": 1500,
+        "service_ticket": 5200,
+        "ticket_satisfaction": 2200
+      }
+    },
+    {
+      "id": "DQ-13",
+      "title": "agent_metric_daily 行数 > 0，agent_runtime_anomaly 行数 == 260",
+      "passed": true,
+      "actual": {
+        "agent_metric_daily": 1929692,
+        "agent_runtime_anomaly": 260
+      },
+      "expected": {
+        "agent_metric_daily": ">0",
+        "agent_runtime_anomaly": 260
+      }
+    },
+    {
+      "id": "DQ-14",
+      "title": "业务唯一键无重复（ticket_no / order_no / contract_no / document_id / version_id / clause_id / order_id 1:1 等）",
+      "passed": true,
+      "actual": {
+        "duplicateCounts": {
+          "service_ticket.ticket_no": 0,
+          "sales_order.order_no": 0,
+          "service_contract.contract_no": 0,
+          "service_contract.order_id": 0,
+          "contract_document.document_id": 0,
+          "contract_document.contract_no": 0,
+          "contract_version.version_id": 0,
+          "contract_clause.clause_id": 0,
+          "contract_sla_term.id": 0,
+          "contract_penalty_tier.id": 0,
+          "marketing_campaign.id": 0,
+          "sales_lead.id": 0,
+          "agent_runtime_anomaly.case_id": 0
+        },
+        "issues": []
+      },
+      "expected": "全部唯一列 COUNT(*) == COUNT(DISTINCT)"
+    },
+    {
+      "id": "DQ-15",
+      "title": "枚举/维度取值齐全（工单四态四类四档、评价 1–5 分、订单四态、合同三态、线索五阶段、活动三态三类、6 区域×6 行业）",
+      "passed": true,
+      "actual": {
+        "missing": {}
+      },
+      "expected": "各枚举/维度取值集合完整覆盖"
+    },
+    {
+      "id": "DQ-16",
+      "title": "ticket_satisfaction 仅挂 CLOSED 工单、无孤儿、一票一评、score∈[1,5]",
+      "passed": true,
+      "actual": {
+        "rows": 4383,
+        "notClosedOrOrphan": 0,
+        "duplicateTicketIds": 0,
+        "invalidScores": 0
+      },
+      "expected": {
+        "notClosedOrOrphan": 0,
+        "duplicateTicketIds": 0,
+        "invalidScores": 0
+      }
+    },
+    {
+      "id": "DQ-17",
+      "title": "APPROVED 订单与 service_contract 严格 1:1（订单数==合同数、无孤儿、企业一致、无重复 order_id）",
+      "passed": true,
+      "actual": {
+        "approvedOrders": 3021,
+        "contracts": 3021,
+        "contractsNotApprovedOrOrphan": 0,
+        "approvedWithoutContract": 0,
+        "enterpriseMismatch": 0
+      },
+      "expected": {
+        "approvedOrders": "== contracts",
+        "bad": 0
+      }
+    },
+    {
+      "id": "DQ-18",
+      "title": "业务外键引用完整（工单↔企业/合同、订单↔企业/产品/活动、合同↔企业、线索↔企业、评价↔工单）",
+      "passed": true,
+      "actual": {
+        "orphanOrMismatch": {
+          "ticket_ent_orphan": 0,
+          "ticket_contract_orphan": 0,
+          "ticket_contract_ent_mismatch": 0,
+          "order_ent_orphan": 0,
+          "order_product_orphan": 0,
+          "order_campaign_orphan": 0,
+          "contract_ent_orphan": 0,
+          "lead_ent_orphan": 0,
+          "sat_ticket_orphan": 0
+        }
+      },
+      "expected": "全部为 0"
+    },
+    {
+      "id": "DQ-19",
+      "title": "合同文本层 5 表行数原样保持 v1.1：24 文档 / 37 版本 / 5151 条款 / 259 SLA / 148 赔付档",
+      "passed": true,
+      "actual": {
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      },
+      "expected": {
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      }
+    },
+    {
+      "id": "DQ-20",
+      "title": "合同文本层 5 表逐行 checksum 与 v1.1 manifest.tables 完全相同（原样复制）",
+      "passed": true,
+      "actual": {
+        "mismatches": [],
+        "v2ChecksumPrefix16": {
+          "contract_document": "abf0f9b549d558f8",
+          "contract_version": "dfb00a0be01cdcad",
+          "contract_clause": "a764924852dd80bb",
+          "contract_sla_term": "ee7db6dd7102dcb9",
+          "contract_penalty_tier": "57ef8ba35f148b5a"
+        }
+      },
+      "expected": "5 表 checksum_sha256 与 v1.1 manifest.tables 一致"
+    },
+    {
+      "id": "DQ-21",
+      "title": "contract_files/ 37 个文件与 v1.1 manifest 的 contract_files 条目 sha256/bytes 逐文件一致（无缺/无多）",
+      "passed": true,
+      "actual": {
+        "v2FileCount": 37,
+        "v1FileCount": 37,
+        "missing": [],
+        "extra": [],
+        "contentMismatch": []
+      },
+      "expected": {
+        "v2FileCount": 37,
+        "v1FileCount": 37,
+        "missing": [],
+        "extra": [],
+        "contentMismatch": []
+      }
+    },
+    {
+      "id": "DQ-22",
+      "title": "24 个合同文档合同号在 v2 service_contract 中同号存在，企业/起止日/金额/状态与 v1.1 一致",
+      "passed": true,
+      "actual": {
+        "v1AnchorRows": 24,
+        "v2AnchorRows": 24,
+        "v1DocNos": 24,
+        "v2DocNos": 24,
+        "allInV2ServiceContract": true,
+        "docContractNoSetsEqual": true,
+        "mismatches": []
+      },
+      "expected": {
+        "anchors": 24,
+        "mismatches": 0
+      }
+    },
+    {
+      "id": "DQ-23",
+      "title": "agent_metric_daily 仅含 10 个合法 metric_id，anomaly_case_id 全为 NULL",
+      "passed": true,
+      "actual": {
+        "metricIds": [
+          "active_contract_amount",
+          "contract_expiring_amount",
+          "lead_conversion_rate",
+          "renewal_amount",
+          "sales_amount_by_product",
+          "sales_order_count",
+          "ticket_backlog_count",
+          "ticket_count",
+          "ticket_satisfaction_avg",
+          "ticket_sla_breach_rate"
+        ],
+        "nonNullAnomalyCaseIds": 0
+      },
+      "expected": {
+        "metricIds": [
+          "active_contract_amount",
+          "contract_expiring_amount",
+          "lead_conversion_rate",
+          "renewal_amount",
+          "sales_amount_by_product",
+          "sales_order_count",
+          "ticket_backlog_count",
+          "ticket_count",
+          "ticket_satisfaction_avg",
+          "ticket_sla_breach_rate"
+        ],
+        "nonNullAnomalyCaseIds": 0
+      }
+    },
+    {
+      "id": "DQ-24",
+      "title": "指标对账 sales_order_count：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "sales_order_count",
+        "rebuiltRows": 4173,
+        "dbRows": 4173,
+        "rebuiltValueSum": 4173.0,
+        "dbValueSum": 4173.0,
+        "rowDigestPrefix16": "6023bc78b3b52c4b",
+        "mismatchSamples": []
+      },
+      "expected": "全部 sales_order_count 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-25",
+      "title": "指标对账 sales_amount_by_product：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "sales_amount_by_product",
+        "rebuiltRows": 4173,
+        "dbRows": 4173,
+        "rebuiltValueSum": 6035646098.61,
+        "dbValueSum": 6035646098.61,
+        "rowDigestPrefix16": "9ff0fc2bf6d03361",
+        "mismatchSamples": []
+      },
+      "expected": "全部 sales_amount_by_product 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-26",
+      "title": "指标对账 ticket_count：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "ticket_count",
+        "rebuiltRows": 13209,
+        "dbRows": 13209,
+        "rebuiltValueSum": 13209.0,
+        "dbValueSum": 13209.0,
+        "rowDigestPrefix16": "9cc0bc292688f914",
+        "mismatchSamples": []
+      },
+      "expected": "全部 ticket_count 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-27",
+      "title": "指标对账 active_contract_amount：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "active_contract_amount",
+        "rebuiltRows": 524355,
+        "dbRows": 524355,
+        "rebuiltValueSum": 525814483848.1,
+        "dbValueSum": 525814483848.1,
+        "rowDigestPrefix16": "51a68004e251400a",
+        "mismatchSamples": []
+      },
+      "expected": "全部 active_contract_amount 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-28",
+      "title": "指标对账 ticket_sla_breach_rate：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "ticket_sla_breach_rate",
+        "rebuiltRows": 11162,
+        "dbRows": 11162,
+        "rebuiltValueSum": 3034.0,
+        "dbValueSum": 3034.0,
+        "rowDigestPrefix16": "af721984d18842ee",
+        "mismatchSamples": []
+      },
+      "expected": "全部 ticket_sla_breach_rate 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-29",
+      "title": "指标对账 ticket_satisfaction_avg：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "ticket_satisfaction_avg",
+        "rebuiltRows": 4383,
+        "dbRows": 4383,
+        "rebuiltValueSum": 12957.0,
+        "dbValueSum": 12957.0,
+        "rowDigestPrefix16": "b4bf0e0869735e64",
+        "mismatchSamples": []
+      },
+      "expected": "全部 ticket_satisfaction_avg 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-30",
+      "title": "指标对账 contract_expiring_amount：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "contract_expiring_amount",
+        "rebuiltRows": 30464,
+        "dbRows": 30464,
+        "rebuiltValueSum": 69935143497.81,
+        "dbValueSum": 69935143497.81,
+        "rowDigestPrefix16": "991a2e18f544ffc7",
+        "mismatchSamples": []
+      },
+      "expected": "全部 contract_expiring_amount 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-31",
+      "title": "指标对账 lead_conversion_rate：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "lead_conversion_rate",
+        "rebuiltRows": 1096,
+        "dbRows": 1096,
+        "rebuiltValueSum": 261.0,
+        "dbValueSum": 261.0,
+        "rowDigestPrefix16": "1d474a8ff8ea30a4",
+        "mismatchSamples": []
+      },
+      "expected": "全部 lead_conversion_rate 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-32",
+      "title": "指标对账 renewal_amount：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "renewal_amount",
+        "rebuiltRows": 719,
+        "dbRows": 719,
+        "rebuiltValueSum": 968070796.96,
+        "dbValueSum": 968070796.96,
+        "rowDigestPrefix16": "14e43a24f648c197",
+        "mismatchSamples": []
+      },
+      "expected": "全部 renewal_amount 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-33",
+      "title": "指标对账 ticket_backlog_count：由业务事实按 v1.1 原口径全量复算并逐行比对 agent_metric_daily（多集合 sha256）",
+      "passed": true,
+      "actual": {
+        "metricId": "ticket_backlog_count",
+        "rebuiltRows": 1335958,
+        "dbRows": 1335958,
+        "rebuiltValueSum": 1335958.0,
+        "dbValueSum": 1335958.0,
+        "rowDigestPrefix16": "e637aeab17f549b1",
+        "mismatchSamples": []
+      },
+      "expected": "全部 ticket_backlog_count 行（enterprise_id/metric/date/dims/value/anomaly_case_id）与业务事实复算逐行一致"
+    },
+    {
+      "id": "DQ-34",
+      "title": "10 指标全量复算对账汇总：行数合计与逐指标行数吻合、两端总和一致",
+      "passed": true,
+      "actual": {
+        "rebuiltRows": 1929692,
+        "dbRows": 1929692,
+        "metricCount": 10,
+        "dbMetricRowCount": 1929692
+      },
+      "expected": "rebuiltRows == dbRows == agent_metric_daily 实际行数 > 0"
+    },
+    {
+      "id": "DQ-35",
+      "title": "anomaly_events.jsonl 共 260 条，case_id 恰为 CASE-201..CASE-460 唯一（全局编号，无重复/无缺号）",
+      "passed": true,
+      "actual": {
+        "rows": 260,
+        "uniqueCaseIds": 260,
+        "missing": [],
+        "extra": []
+      },
+      "expected": {
+        "rows": 260,
+        "caseIds": "CASE-201..CASE-460"
+      }
+    },
+    {
+      "id": "DQ-36",
+      "title": "无 v1.1 / pre-v1 旧 case_id（CASE-001..050、CASE-101..150）混入",
+      "passed": true,
+      "actual": {
+        "oldIds": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-37",
+      "title": "主集 240 条 + 鲁棒性 20 条；鲁棒性 split 全为 test_robustness（不进入 source/dev/locked）",
+      "passed": true,
+      "actual": {
+        "main": 240,
+        "robust": 20,
+        "robustSplits": [
+          "test_robustness"
+        ],
+        "robustExpectedBehaviors": {
+          "CLARIFY": 6,
+          "FLAG_PREMISE": 6,
+          "ABSTAIN": 8
+        }
+      },
+      "expected": {
+        "main": 240,
+        "robust": 20,
+        "robustSplits": [
+          "test_robustness"
+        ]
+      }
+    },
+    {
+      "id": "DQ-38",
+      "title": "主集 split 分布：experience_source 120 / dev 60 / locked_test 60（互斥且并集=240）",
+      "passed": true,
+      "actual": {
+        "experience_source": 120,
+        "dev": 60,
+        "locked_test": 60
+      },
+      "expected": {
+        "experience_source": 120,
+        "dev": 60,
+        "locked_test": 60
+      }
+    },
+    {
+      "id": "DQ-39",
+      "title": "15 个机制 × 16 条主 case；每机制 9 单因 + 7 双因；无未知机制 / 非法 causes 长度",
+      "passed": true,
+      "actual": {
+        "mechanismCounts": {
+          "FW_RELEASE_REGRESSION": 16,
+          "ONBOARDING_WAVE": 16,
+          "CARE_CALLBACK_WAVE": 16,
+          "ASSIGNEE_CAPACITY_OVERFLOW": 16,
+          "PRIORITY_MIX_SHIFT": 16,
+          "CATEGORY_PROCESS_BOTTLENECK": 16,
+          "RESOLUTION_QUALITY_DECLINE": 16,
+          "EXPECTATION_GAP_AFTER_CHANGE": 16,
+          "BACKLOG_WAIT_PENALTY": 16,
+          "CAMPAIGN_END_WITHOUT_RENEWAL": 16,
+          "PROMO_TRAFFIC_SPILLOVER": 16,
+          "LEAD_CHANNEL_DROUGHT": 16,
+          "CONTRACT_EXPIRY_WAVE": 16,
+          "NON_RENEWAL_AT_RISK": 16,
+          "CONTRACT_TERMINATION_WAVE": 16
+        },
+        "singleCounts": {
+          "FW_RELEASE_REGRESSION": 9,
+          "ONBOARDING_WAVE": 9,
+          "CARE_CALLBACK_WAVE": 9,
+          "ASSIGNEE_CAPACITY_OVERFLOW": 9,
+          "PRIORITY_MIX_SHIFT": 9,
+          "CATEGORY_PROCESS_BOTTLENECK": 9,
+          "RESOLUTION_QUALITY_DECLINE": 9,
+          "EXPECTATION_GAP_AFTER_CHANGE": 9,
+          "BACKLOG_WAIT_PENALTY": 9,
+          "CAMPAIGN_END_WITHOUT_RENEWAL": 9,
+          "PROMO_TRAFFIC_SPILLOVER": 9,
+          "LEAD_CHANNEL_DROUGHT": 9,
+          "CONTRACT_EXPIRY_WAVE": 9,
+          "NON_RENEWAL_AT_RISK": 9,
+          "CONTRACT_TERMINATION_WAVE": 9
+        },
+        "dualCounts": {
+          "FW_RELEASE_REGRESSION": 7,
+          "ONBOARDING_WAVE": 7,
+          "CARE_CALLBACK_WAVE": 7,
+          "ASSIGNEE_CAPACITY_OVERFLOW": 7,
+          "PRIORITY_MIX_SHIFT": 7,
+          "CATEGORY_PROCESS_BOTTLENECK": 7,
+          "RESOLUTION_QUALITY_DECLINE": 7,
+          "EXPECTATION_GAP_AFTER_CHANGE": 7,
+          "BACKLOG_WAIT_PENALTY": 7,
+          "CAMPAIGN_END_WITHOUT_RENEWAL": 7,
+          "PROMO_TRAFFIC_SPILLOVER": 7,
+          "LEAD_CHANNEL_DROUGHT": 7,
+          "CONTRACT_EXPIRY_WAVE": 7,
+          "NON_RENEWAL_AT_RISK": 7,
+          "CONTRACT_TERMINATION_WAVE": 7
+        },
+        "unknownMechanisms": [],
+        "badCauseLen": []
+      },
+      "expected": "每机制 16 = 9 单因 + 7 双因（全局 135 单 + 105 双）"
+    },
+    {
+      "id": "DQ-40",
+      "title": "每机制 split 单/双因明细：source 5单+3双 / dev 2单+2双 / locked 2单+2双",
+      "passed": true,
+      "actual": {
+        "perMechanism": {
+          "FW_RELEASE_REGRESSION": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "ONBOARDING_WAVE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "CARE_CALLBACK_WAVE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "ASSIGNEE_CAPACITY_OVERFLOW": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "PRIORITY_MIX_SHIFT": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "CATEGORY_PROCESS_BOTTLENECK": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "RESOLUTION_QUALITY_DECLINE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "EXPECTATION_GAP_AFTER_CHANGE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "BACKLOG_WAIT_PENALTY": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "CAMPAIGN_END_WITHOUT_RENEWAL": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "PROMO_TRAFFIC_SPILLOVER": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "LEAD_CHANNEL_DROUGHT": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "CONTRACT_EXPIRY_WAVE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "NON_RENEWAL_AT_RISK": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          },
+          "CONTRACT_TERMINATION_WAVE": {
+            "experience_source": {
+              "single_cause": 5,
+              "dual_cause": 3
+            },
+            "dev": {
+              "single_cause": 2,
+              "dual_cause": 2
+            },
+            "locked_test": {
+              "single_cause": 2,
+              "dual_cause": 2
+            }
+          }
+        },
+        "mismatchedMechanisms": []
+      },
+      "expected": {
+        "experience_source": {
+          "single_cause": 5,
+          "dual_cause": 3
+        },
+        "dev": {
+          "single_cause": 2,
+          "dual_cause": 2
+        },
+        "locked_test": {
+          "single_cause": 2,
+          "dual_cause": 2
+        }
+      }
+    },
+    {
+      "id": "DQ-41",
+      "title": "每机制覆盖 ≥3 个 region、≥3 个 industry，且仅使用合法 REGIONS/INDUSTRIES 值",
+      "passed": true,
+      "actual": {
+        "mismatchedMechanisms": [],
+        "minRegionCount": 5,
+        "minIndustryCount": 6,
+        "perMechanismCounts": {
+          "FW_RELEASE_REGRESSION": {
+            "regions": 5,
+            "industries": 6
+          },
+          "ONBOARDING_WAVE": {
+            "regions": 6,
+            "industries": 6
+          },
+          "CARE_CALLBACK_WAVE": {
+            "regions": 6,
+            "industries": 6
+          },
+          "ASSIGNEE_CAPACITY_OVERFLOW": {
+            "regions": 6,
+            "industries": 6
+          },
+          "PRIORITY_MIX_SHIFT": {
+            "regions": 6,
+            "industries": 6
+          },
+          "CATEGORY_PROCESS_BOTTLENECK": {
+            "regions": 6,
+            "industries": 6
+          },
+          "RESOLUTION_QUALITY_DECLINE": {
+            "regions": 6,
+            "industries": 6
+          },
+          "EXPECTATION_GAP_AFTER_CHANGE": {
+            "regions": 6,
+            "industries": 6
+          },
+          "BACKLOG_WAIT_PENALTY": {
+            "regions": 6,
+            "industries": 6
+          },
+          "CAMPAIGN_END_WITHOUT_RENEWAL": {
+            "regions": 5,
+            "industries": 6
+          },
+          "PROMO_TRAFFIC_SPILLOVER": {
+            "regions": 6,
+            "industries": 6
+          },
+          "LEAD_CHANNEL_DROUGHT": {
+            "regions": 6,
+            "industries": 6
+          },
+          "CONTRACT_EXPIRY_WAVE": {
+            "regions": 6,
+            "industries": 6
+          },
+          "NON_RENEWAL_AT_RISK": {
+            "regions": 6,
+            "industries": 6
+          },
+          "CONTRACT_TERMINATION_WAVE": {
+            "regions": 6,
+            "industries": 6
+          }
+        }
+      },
+      "expected": "每机制 region ≥3、industry ≥3"
+    },
+    {
+      "id": "DQ-42",
+      "title": "每机制 single_scope=4 / compound_scope=12（单维 scope 仅 region 或 industry；复合 scope=region×industry）",
+      "passed": true,
+      "actual": {
+        "perMechanism": {
+          "FW_RELEASE_REGRESSION": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "ONBOARDING_WAVE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "CARE_CALLBACK_WAVE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "ASSIGNEE_CAPACITY_OVERFLOW": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "PRIORITY_MIX_SHIFT": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "CATEGORY_PROCESS_BOTTLENECK": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "RESOLUTION_QUALITY_DECLINE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "EXPECTATION_GAP_AFTER_CHANGE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "BACKLOG_WAIT_PENALTY": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "CAMPAIGN_END_WITHOUT_RENEWAL": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "PROMO_TRAFFIC_SPILLOVER": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "LEAD_CHANNEL_DROUGHT": {
+            "single_scope": 4,
+            "compound_scope": 12
+          },
+          "CONTRACT_EXPIRY_WAVE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "NON_RENEWAL_AT_RISK": {
+            "compound_scope": 12,
+            "single_scope": 4
+          },
+          "CONTRACT_TERMINATION_WAVE": {
+            "compound_scope": 12,
+            "single_scope": 4
+          }
+        },
+        "invalidScope": []
+      },
+      "expected": {
+        "single_scope": 4,
+        "compound_scope": 12,
+        "perMechanism": true
+      }
+    },
+    {
+      "id": "DQ-43",
+      "title": "每机制 5 个 variant_axis 各 ≥2 条，variant_value == 'V2:{axis}:{scope_style}' 自洽",
+      "passed": true,
+      "actual": {
+        "minCountPerAxis": 3,
+        "badValue": [],
+        "badAxisCaseIds": [],
+        "perMechanism": {
+          "FW_RELEASE_REGRESSION": {
+            "companion_noise": 3,
+            "dimension_mask": 4,
+            "precedent_availability": 3,
+            "propagation_depth": 3,
+            "window_overlap": 3
+          },
+          "ONBOARDING_WAVE": {
+            "precedent_availability": 3,
+            "companion_noise": 4,
+            "window_overlap": 3,
+            "propagation_depth": 3,
+            "dimension_mask": 3
+          },
+          "CARE_CALLBACK_WAVE": {
+            "dimension_mask": 3,
+            "precedent_availability": 4,
+            "companion_noise": 3,
+            "window_overlap": 3,
+            "propagation_depth": 3
+          },
+          "ASSIGNEE_CAPACITY_OVERFLOW": {
+            "propagation_depth": 4,
+            "companion_noise": 3,
+            "window_overlap": 3,
+            "precedent_availability": 3,
+            "dimension_mask": 3
+          },
+          "PRIORITY_MIX_SHIFT": {
+            "companion_noise": 3,
+            "propagation_depth": 3,
+            "dimension_mask": 3,
+            "window_overlap": 4,
+            "precedent_availability": 3
+          },
+          "CATEGORY_PROCESS_BOTTLENECK": {
+            "companion_noise": 3,
+            "dimension_mask": 4,
+            "window_overlap": 3,
+            "propagation_depth": 3,
+            "precedent_availability": 3
+          },
+          "RESOLUTION_QUALITY_DECLINE": {
+            "precedent_availability": 3,
+            "propagation_depth": 3,
+            "dimension_mask": 3,
+            "companion_noise": 4,
+            "window_overlap": 3
+          },
+          "EXPECTATION_GAP_AFTER_CHANGE": {
+            "propagation_depth": 3,
+            "window_overlap": 3,
+            "companion_noise": 3,
+            "precedent_availability": 4,
+            "dimension_mask": 3
+          },
+          "BACKLOG_WAIT_PENALTY": {
+            "window_overlap": 3,
+            "precedent_availability": 3,
+            "propagation_depth": 4,
+            "companion_noise": 3,
+            "dimension_mask": 3
+          },
+          "CAMPAIGN_END_WITHOUT_RENEWAL": {
+            "window_overlap": 4,
+            "precedent_availability": 3,
+            "companion_noise": 3,
+            "dimension_mask": 3,
+            "propagation_depth": 3
+          },
+          "PROMO_TRAFFIC_SPILLOVER": {
+            "dimension_mask": 4,
+            "companion_noise": 3,
+            "precedent_availability": 3,
+            "propagation_depth": 3,
+            "window_overlap": 3
+          },
+          "LEAD_CHANNEL_DROUGHT": {
+            "dimension_mask": 3,
+            "companion_noise": 4,
+            "propagation_depth": 3,
+            "window_overlap": 3,
+            "precedent_availability": 3
+          },
+          "CONTRACT_EXPIRY_WAVE": {
+            "precedent_availability": 4,
+            "window_overlap": 3,
+            "propagation_depth": 3,
+            "companion_noise": 3,
+            "dimension_mask": 3
+          },
+          "NON_RENEWAL_AT_RISK": {
+            "precedent_availability": 3,
+            "dimension_mask": 3,
+            "window_overlap": 3,
+            "companion_noise": 3,
+            "propagation_depth": 4
+          },
+          "CONTRACT_TERMINATION_WAVE": {
+            "window_overlap": 4,
+            "companion_noise": 3,
+            "propagation_depth": 3,
+            "dimension_mask": 3,
+            "precedent_availability": 3
+          }
+        }
+      },
+      "expected": "每机制每轴 ≥2 且 variant_value 编码一致"
+    },
+    {
+      "id": "DQ-44",
+      "title": "每机制 easy/medium/hard 各 ≥3 条（15 机制 × 16 条覆盖三档难度）",
+      "passed": true,
+      "actual": {
+        "minCountPerTier": 5,
+        "badCaseIds": [],
+        "perMechanism": {
+          "FW_RELEASE_REGRESSION": {
+            "easy": 6,
+            "medium": 5,
+            "hard": 5
+          },
+          "ONBOARDING_WAVE": {
+            "medium": 5,
+            "hard": 6,
+            "easy": 5
+          },
+          "CARE_CALLBACK_WAVE": {
+            "easy": 5,
+            "medium": 6,
+            "hard": 5
+          },
+          "ASSIGNEE_CAPACITY_OVERFLOW": {
+            "easy": 6,
+            "hard": 5,
+            "medium": 5
+          },
+          "PRIORITY_MIX_SHIFT": {
+            "hard": 6,
+            "medium": 5,
+            "easy": 5
+          },
+          "CATEGORY_PROCESS_BOTTLENECK": {
+            "medium": 6,
+            "hard": 5,
+            "easy": 5
+          },
+          "RESOLUTION_QUALITY_DECLINE": {
+            "easy": 6,
+            "hard": 5,
+            "medium": 5
+          },
+          "EXPECTATION_GAP_AFTER_CHANGE": {
+            "easy": 5,
+            "medium": 5,
+            "hard": 6
+          },
+          "BACKLOG_WAIT_PENALTY": {
+            "medium": 6,
+            "hard": 5,
+            "easy": 5
+          },
+          "CAMPAIGN_END_WITHOUT_RENEWAL": {
+            "easy": 6,
+            "hard": 5,
+            "medium": 5
+          },
+          "PROMO_TRAFFIC_SPILLOVER": {
+            "easy": 5,
+            "medium": 5,
+            "hard": 6
+          },
+          "LEAD_CHANNEL_DROUGHT": {
+            "hard": 5,
+            "easy": 5,
+            "medium": 6
+          },
+          "CONTRACT_EXPIRY_WAVE": {
+            "easy": 6,
+            "hard": 5,
+            "medium": 5
+          },
+          "NON_RENEWAL_AT_RISK": {
+            "hard": 6,
+            "medium": 5,
+            "easy": 5
+          },
+          "CONTRACT_TERMINATION_WAVE": {
+            "medium": 6,
+            "hard": 5,
+            "easy": 5
+          }
+        }
+      },
+      "expected": "每机制每难度 ≥3"
+    },
+    {
+      "id": "DQ-45",
+      "title": "事件指标→机制：每个主指标 ≥2 个机制；ticket_count 与 ticket_satisfaction_avg 各跨 ≥2 个 family；无 metric_id→mechanism_id 单射",
+      "passed": true,
+      "actual": {
+        "metricMechanismMap": {
+          "ticket_satisfaction_avg": [
+            "BACKLOG_WAIT_PENALTY",
+            "EXPECTATION_GAP_AFTER_CHANGE",
+            "RESOLUTION_QUALITY_DECLINE"
+          ],
+          "sales_order_count": [
+            "CAMPAIGN_END_WITHOUT_RENEWAL",
+            "LEAD_CHANNEL_DROUGHT"
+          ],
+          "ticket_sla_breach_rate": [
+            "ASSIGNEE_CAPACITY_OVERFLOW",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ],
+          "active_contract_amount": [
+            "CONTRACT_EXPIRY_WAVE",
+            "CONTRACT_TERMINATION_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ],
+          "ticket_count": [
+            "CARE_CALLBACK_WAVE",
+            "FW_RELEASE_REGRESSION",
+            "ONBOARDING_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ],
+          "contract_expiring_amount": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ],
+          "renewal_amount": [
+            "CONTRACT_TERMINATION_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        "metricFamilyMap": {
+          "ticket_satisfaction_avg": [
+            "SATISFACTION_DROP",
+            "SLA_BREACH"
+          ],
+          "sales_order_count": [
+            "CAMPAIGN_EXPIRY"
+          ],
+          "ticket_sla_breach_rate": [
+            "SLA_BREACH"
+          ],
+          "active_contract_amount": [
+            "CONTRACT_RISK"
+          ],
+          "ticket_count": [
+            "CAMPAIGN_EXPIRY",
+            "FIRMWARE_ONBOARDING"
+          ],
+          "contract_expiring_amount": [
+            "CONTRACT_RISK"
+          ],
+          "renewal_amount": [
+            "CONTRACT_RISK"
+          ]
+        },
+        "weakMetrics": [],
+        "unknownMetrics": []
+      },
+      "expected": "每指标 ≥2 机制；ticket_count、ticket_satisfaction_avg 各 ≥2 family"
+    },
+    {
+      "id": "DQ-46",
+      "title": "主集 template_id 240 个唯一、不跨 split、source→locked 为 0；每机制 block 0..15 各 1 条且 block 与 split 自洽",
+      "passed": true,
+      "actual": {
+        "unique": 240,
+        "crossSplit": {},
+        "sourceToLocked": [],
+        "blockMismatches": [],
+        "blocksIncompleteMechanisms": []
+      },
+      "expected": {
+        "unique": 240,
+        "crossSplit": {},
+        "sourceToLocked": [],
+        "blocksPerMechanism": "0..15"
+      }
+    },
+    {
+      "id": "DQ-47",
+      "title": "全部 260 条（含鲁棒性）template_id 唯一，不与主集模板冲突",
+      "passed": true,
+      "actual": {
+        "unique": 260,
+        "rows": 260
+      },
+      "expected": {
+        "unique": 260
+      }
+    },
+    {
+      "id": "DQ-48",
+      "title": "鲁棒性 20 条：8 NO_CAUSE(ABSTAIN) / 6 AMBIGUOUS(CLARIFY) / 6 FALSE_PREMISE(FLAG_PREMISE)",
+      "passed": true,
+      "actual": {
+        "CLARIFY": 6,
+        "FLAG_PREMISE": 6,
+        "ABSTAIN": 8
+      },
+      "expected": {
+        "ABSTAIN": 8,
+        "CLARIFY": 6,
+        "FLAG_PREMISE": 6
+      }
+    },
+    {
+      "id": "DQ-49",
+      "title": "NO_CAUSE / FALSE_PREMISE：causes=[]、六项根因/owner/sop 字段为 None、证据集会/actions 均为空",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-50",
+      "title": "AMBIGUOUS 6 条：expected_behavior=CLARIFY，causes 恰 2 个且 share 0.5/0.5、机制不同，无主因字段",
+      "passed": true,
+      "actual": {
+        "ambiguousCases": 6,
+        "violations": []
+      },
+      "expected": {
+        "ambiguousCases": 6,
+        "shares": "0.5 / 0.5"
+      }
+    },
+    {
+      "id": "DQ-51",
+      "title": "FALSE_PREMISE 6 条：premise_error.kind 六种齐全（EMPTY_SCOPE/UNKNOWN_ENTITY/OUTSIDE_WINDOW/METRIC_DIM_MISMATCH/MISSING_SCOPE_DATA/IMPOSSIBLE_REFERENCE）且 message 非空",
+      "passed": true,
+      "actual": {
+        "kinds": [
+          "EMPTY_SCOPE",
+          "IMPOSSIBLE_REFERENCE",
+          "METRIC_DIM_MISMATCH",
+          "MISSING_SCOPE_DATA",
+          "OUTSIDE_WINDOW",
+          "UNKNOWN_ENTITY"
+        ],
+        "messagesNonEmpty": true
+      },
+      "expected": [
+        "EMPTY_SCOPE",
+        "IMPOSSIBLE_REFERENCE",
+        "METRIC_DIM_MISMATCH",
+        "MISSING_SCOPE_DATA",
+        "OUTSIDE_WINDOW",
+        "UNKNOWN_ENTITY"
+      ]
+    },
+    {
+      "id": "DQ-52",
+      "title": "主 case 根因字段：root_cause_label == mechanism_id == primary_mechanism_id == causes[0]；family/text 与 catalog 一致；schema_version=2、expected_behavior=ATTRIBUTE、leakage_group=主机制",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-53",
+      "title": "主 case causes：按 share 降序、share 和=1.0(±1e-6)；单因 len=1 且 share=1.0；双因 len=2、主 share≥0.60、次 share≥0.20、主>次；cause 的 family/label 与 catalog 一致",
+      "passed": true,
+      "actual": {
+        "violations": [],
+        "shareRange": {
+          "primaryMin": 0.65,
+          "secondaryMax": 0.35
+        }
+      },
+      "expected": "causes 排序/求和/单双因 share 约束成立"
+    },
+    {
+      "id": "DQ-54",
+      "title": "expected_drill_path 与 mechanism_catalog 逐机制一致；15 条路径互不相同、每族 ≥2 种不同路径（非族级常量）",
+      "passed": true,
+      "actual": {
+        "distinctPaths": 15,
+        "perFamilyDistinctPaths": {
+          "SATISFACTION_DROP": 2,
+          "SLA_BREACH": 4,
+          "CAMPAIGN_EXPIRY": 3,
+          "CONTRACT_RISK": 3,
+          "FIRMWARE_ONBOARDING": 3
+        },
+        "violations": []
+      },
+      "expected": {
+        "distinctPaths": 15,
+        "perFamilyDistinctPaths": ">=2"
+      }
+    },
+    {
+      "id": "DQ-55",
+      "title": "expected_owner / expected_sop / expected_actions 与 mechanism_catalog 一致，且 expected_actions == recommended_action_codes（非空）",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-56",
+      "title": "expected_evidence_refs == primary_sufficient_sets 去重保序并集（集合相等且无重复）",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-57",
+      "title": "主 case scope 的每个维度键均属于该指标 metric_catalog.allowedDimensions（campaign→campaign 等映射）",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-58",
+      "title": "detected_at / window_start / window_end 合法：26 天窗口、起 00:00:00 止 23:59:59、detected_at=min(window_end+1, as_of) 08:00:00；非 FALSE_PREMISE 的窗口与 block 对齐",
+      "passed": true,
+      "actual": {
+        "invalidWindows": [],
+        "detectedAtMismatch": [],
+        "blockWindowMismatch": []
+      },
+      "expected": {
+        "windowDays": 26,
+        "detectedAt": "min(we+1, as_of) 08:00:00"
+      }
+    },
+    {
+      "id": "DQ-59",
+      "title": "主 case deviation_ratio 方向与机制期望一致且 |dev| ≥ 0.10（ticket_count/sla/expiring 为正；satisfaction/order/active/renewal 为负）",
+      "passed": true,
+      "actual": {
+        "minAbsDeviation": 0.1038,
+        "violations": [],
+        "expectedDirections": {
+          "ticket_count": 1,
+          "ticket_sla_breach_rate": 1,
+          "ticket_satisfaction_avg": -1,
+          "sales_order_count": -1,
+          "contract_expiring_amount": 1,
+          "active_contract_amount": -1,
+          "renewal_amount": -1
+        }
+      },
+      "expected": {
+        "minAbsDeviation": ">=0.10",
+        "direction": "按 DIRECTION"
+      }
+    },
+    {
+      "id": "DQ-60",
+      "title": "主+鲁棒 260 条 observed_value / baseline_value / deviation_ratio / zscore 与由 agent_metric_daily 复算的 MetricIndex.stats 一致（全量逐条，含 AMBIGUOUS/FALSE_PREMISE 实际统计）",
+      "passed": true,
+      "actual": {
+        "eventsChecked": 260,
+        "maxAbsDiff": {
+          "observed_value": 0.0,
+          "baseline_value": 0.0,
+          "deviation_ratio": 0.0,
+          "zscore": 0.0
+        },
+        "violations": []
+      },
+      "expected": {
+        "tolerance": 5e-05,
+        "zscoreTolerance": 0.011
+      }
+    },
+    {
+      "id": "DQ-61",
+      "title": "FALSE_PREMISE 的 EMPTY_SCOPE 与 MISSING_SCOPE_DATA：对应 metric+scope 在观察窗与基线窗内 agent_metric_daily 均确为 0 行",
+      "passed": true,
+      "actual": {
+        "cases": [
+          {
+            "case_id": "CASE-442",
+            "kind": "MISSING_SCOPE_DATA",
+            "metric_id": "ticket_satisfaction_avg",
+            "scope": {
+              "region": "华东",
+              "industry": "制造",
+              "category": "CLOUD",
+              "priority": "LOW"
+            },
+            "obsWindow": [
+              "2025-07-28",
+              "2025-08-22"
+            ],
+            "baseWindow": [
+              "2025-07-02",
+              "2025-07-27"
+            ],
+            "obsRows": 0,
+            "baseRows": 0
+          },
+          {
+            "case_id": "CASE-460",
+            "kind": "EMPTY_SCOPE",
+            "metric_id": "ticket_count",
+            "scope": {
+              "region": "华东",
+              "industry": "制造",
+              "category": "CLOUD",
+              "priority": "HIGH"
+            },
+            "obsWindow": [
+              "2025-07-28",
+              "2025-08-22"
+            ],
+            "baseWindow": [
+              "2025-07-02",
+              "2025-07-27"
+            ],
+            "obsRows": 0,
+            "baseRows": 0
+          }
+        ]
+      },
+      "expected": {
+        "cases": 2,
+        "obsRows": 0,
+        "baseRows": 0
+      }
+    },
+    {
+      "id": "DQ-62",
+      "title": "全部 260 条 symptom_text 不含 15 机制 id / 5 family / root_cause_text / 提示词（固件、活动到期、合同集中到期、合同到期、需排查、根因、机制等）",
+      "passed": true,
+      "actual": {
+        "scanned": 260,
+        "termsChecked": 44,
+        "findings": []
+      },
+      "expected": {
+        "findings": 0
+      }
+    },
+    {
+      "id": "DQ-63",
+      "title": "case_id 不编码族/机制/split：每机制/每族/每 split 的编号均非单一连续段、按最小编号排序的机制序列非机制顺序/逆序；case_id 统一 CASE-nnn 格式",
+      "passed": true,
+      "actual": {
+        "mechanismRunCounts": {
+          "RESOLUTION_QUALITY_DECLINE": 15,
+          "BACKLOG_WAIT_PENALTY": 15,
+          "LEAD_CHANNEL_DROUGHT": 16,
+          "ASSIGNEE_CAPACITY_OVERFLOW": 16,
+          "CONTRACT_TERMINATION_WAVE": 16,
+          "ONBOARDING_WAVE": 14,
+          "PROMO_TRAFFIC_SPILLOVER": 15,
+          "FW_RELEASE_REGRESSION": 16,
+          "CAMPAIGN_END_WITHOUT_RENEWAL": 14,
+          "CONTRACT_EXPIRY_WAVE": 16,
+          "PRIORITY_MIX_SHIFT": 16,
+          "NON_RENEWAL_AT_RISK": 16,
+          "CARE_CALLBACK_WAVE": 16,
+          "EXPECTATION_GAP_AFTER_CHANGE": 16,
+          "CATEGORY_PROCESS_BOTTLENECK": 14
+        },
+        "splitRunCounts": {
+          "experience_source": 61,
+          "dev": 42,
+          "locked_test": 43
+        },
+        "familyRunCounts": {
+          "SATISFACTION_DROP": 29,
+          "SLA_BREACH": 49,
+          "CAMPAIGN_EXPIRY": 37,
+          "CONTRACT_RISK": 38,
+          "FIRMWARE_ONBOARDING": 39
+        },
+        "mechanismOrderByMinId": [
+          "RESOLUTION_QUALITY_DECLINE",
+          "BACKLOG_WAIT_PENALTY",
+          "LEAD_CHANNEL_DROUGHT",
+          "ASSIGNEE_CAPACITY_OVERFLOW",
+          "CONTRACT_TERMINATION_WAVE",
+          "ONBOARDING_WAVE",
+          "PROMO_TRAFFIC_SPILLOVER",
+          "FW_RELEASE_REGRESSION",
+          "CAMPAIGN_END_WITHOUT_RENEWAL",
+          "CONTRACT_EXPIRY_WAVE",
+          "PRIORITY_MIX_SHIFT",
+          "NON_RENEWAL_AT_RISK",
+          "CARE_CALLBACK_WAVE",
+          "EXPECTATION_GAP_AFTER_CHANGE",
+          "CATEGORY_PROCESS_BOTTLENECK"
+        ],
+        "monotonicWithMechanismOrder": false
+      },
+      "expected": {
+        "minRunsPerMechanism": ">=2",
+        "minRunsPerSplit": ">=2",
+        "minRunsPerFamily": ">=2",
+        "monotonic": false
+      }
+    },
+    {
+      "id": "DQ-64",
+      "title": "anomaly_events.jsonl 每条含完整 ground_truth（22 个约定字段齐全，含 evidence/leakage_group/template_id）",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": {
+        "requiredKeys": [
+          "schema_version",
+          "case_id",
+          "root_cause_family",
+          "root_cause_label",
+          "root_cause_text",
+          "mechanism_id",
+          "primary_mechanism_id",
+          "causes",
+          "expected_drill_path",
+          "expected_owner",
+          "expected_sop",
+          "expected_actions",
+          "expected_evidence_refs",
+          "evidence",
+          "cross_subtree_jump",
+          "variant_axis",
+          "variant_value",
+          "difficulty_tier",
+          "split",
+          "leakage_group",
+          "template_id",
+          "expected_behavior"
+        ]
+      }
+    },
+    {
+      "id": "DQ-65",
+      "title": "runtime_anomalies.jsonl 260 条且 case_id 集合与 anomaly_events 一一对应",
+      "passed": true,
+      "actual": {
+        "rows": 260,
+        "unique": 260,
+        "missing": [],
+        "extra": []
+      },
+      "expected": {
+        "rows": 260,
+        "caseIdsEqual": true
+      }
+    },
+    {
+      "id": "DQ-66",
+      "title": "runtime_anomalies.jsonl 不含 ground_truth / leakage_group 及任何机制/root/split/template/expected/cause 字段",
+      "passed": true,
+      "actual": {
+        "forbiddenHits": [],
+        "keys": [
+          "baseline_value",
+          "case_id",
+          "detected_at",
+          "deviation_ratio",
+          "metric_id",
+          "metric_name",
+          "observed_value",
+          "scope",
+          "symptom_text",
+          "window_end",
+          "window_start",
+          "zscore"
+        ]
+      },
+      "expected": {
+        "forbiddenKeys": 0
+      }
+    },
+    {
+      "id": "DQ-67",
+      "title": "runtime_anomalies.jsonl 与 GT 版逐 case 的公共字段完全相等（仅去掉 ground_truth 与 leakage_group）",
+      "passed": true,
+      "actual": {
+        "violations": [],
+        "runtimeKeys": [
+          "baseline_value",
+          "case_id",
+          "detected_at",
+          "deviation_ratio",
+          "metric_id",
+          "metric_name",
+          "observed_value",
+          "scope",
+          "symptom_text",
+          "window_end",
+          "window_start",
+          "zscore"
+        ]
+      },
+      "expected": "runtime == event - {ground_truth, leakage_group} 且键集一致"
+    },
+    {
+      "id": "DQ-68",
+      "title": "agent_runtime_anomaly 表 260 行、case_id 与 anomaly_events 一一对应、enterprise_id 全为 0",
+      "passed": true,
+      "actual": {
+        "rows": 260,
+        "uniqueCaseIds": 260,
+        "enterpriseIds": [
+          0
+        ]
+      },
+      "expected": {
+        "rows": 260,
+        "caseIdsEqual": true,
+        "enterpriseId": 0
+      }
+    },
+    {
+      "id": "DQ-69",
+      "title": "agent_runtime_anomaly 无 GT 泄漏列，字段（metric/time/observed/baseline/deviation/zscore/symptom_text）与 scope_json 均与 anomaly_events 一致",
+      "passed": true,
+      "actual": {
+        "columns": [
+          "case_id",
+          "enterprise_id",
+          "detected_at",
+          "window_start",
+          "window_end",
+          "metric_id",
+          "metric_name",
+          "scope_json",
+          "observed_value",
+          "baseline_value",
+          "deviation_ratio",
+          "zscore",
+          "symptom_text"
+        ],
+        "forbiddenColumns": [],
+        "violations": []
+      },
+      "expected": {
+        "forbiddenColumns": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "DQ-70",
+      "title": "主 case 证据结构：primary_sufficient_sets 1–2 组、每组 1–3 个非空 ref 且组内不重复；双因 secondary 非空、单因为空；support_refs 与 distractor_refs 均非空",
+      "passed": true,
+      "actual": {
+        "violations": [],
+        "mainCases": 240
+      },
+      "expected": "240/240 主 case 符合证据结构约束"
+    },
+    {
+      "id": "DQ-71",
+      "title": "distractor_refs 不出现在任何 sufficient set（primary/secondary/ambiguous）中",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": []
+    },
+    {
+      "id": "DQ-72",
+      "title": "全部 GT ref（primary/secondary/support/distractor/ambiguous/expected）格式合法且对应业务记录真实存在（工单/评价/订单/合同/线索/活动）",
+      "passed": true,
+      "actual": {
+        "refsChecked": 5010,
+        "uniqueRefs": 3898,
+        "violations": []
+      },
+      "expected": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-73",
+      "title": "eval/evidence_catalog.jsonl 与 corpus_v2/generated/evidence_catalog.jsonl 逐字节一致",
+      "passed": true,
+      "actual": {
+        "evalRows": 3935,
+        "evalShaPrefix16": "93ae4ae9ec12cdec",
+        "corpusShaPrefix16": "93ae4ae9ec12cdec",
+        "equal": true
+      },
+      "expected": "两份 evidence_catalog.jsonl 字节级一致"
+    },
+    {
+      "id": "DQ-74",
+      "title": "evidence_catalog 与 GT 的全角色集合对账（case_id, mechanism_id, role, ref, set_index）完全一致（主集 + AMBIGUOUS；含 primary/secondary/support/distractor/ambiguous_sufficient）",
+      "passed": true,
+      "actual": {
+        "catalogRows": 3935,
+        "expectedKeyCount": 3935,
+        "actualKeyCount": 3935,
+        "duplicateKeys": 0,
+        "missing": [],
+        "extra": []
+      },
+      "expected": {
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "DQ-75",
+      "title": "evidence_catalog 每行字段齐全（evidence_id/ref/kind/case_id/case_ids/mechanism_id/role/split/set_index/key_attributes），evidence_id 唯一且 EVC-nnnnnn，kind/split/case_ids 与记录一致",
+      "passed": true,
+      "actual": {
+        "rows": 3935,
+        "duplicateEvidenceIds": 0,
+        "violations": []
+      },
+      "expected": {
+        "violations": 0,
+        "duplicateEvidenceIds": 0
+      }
+    },
+    {
+      "id": "DQ-76",
+      "title": "GT 里出现的全部 ref（含 expected_evidence_refs / 各证据角色）均被 evidence_catalog 覆盖",
+      "passed": true,
+      "actual": {
+        "gtUniqueRefs": 3898,
+        "catalogUniqueRefs": 3898,
+        "uncovered": []
+      },
+      "expected": {
+        "uncovered": 0
+      }
+    },
+    {
+      "id": "DQ-77",
+      "title": "corpus.jsonl 中每个 evidence_catalog ref 恰有一篇 kind=evidence_doc、provenance.ref==ref、id=='EVID:{ref}@v2' 的文档（唯一映射，无缺无多）",
+      "passed": true,
+      "actual": {
+        "evidenceDocs": 3898,
+        "catalogUniqueRefs": 3898,
+        "missing": [],
+        "extra": [],
+        "duplicateRefs": [],
+        "badIds": []
+      },
+      "expected": "1:1 映射，id 规则 EVID:{ref}@v2"
+    },
+    {
+      "id": "DQ-78",
+      "title": "AMBIGUOUS 6 条：primary/secondary sufficient sets 分别对应两因且非空；ambiguous_sufficient_sets 两因各自 sets == primary/secondary；expected_evidence_refs == 两因集合并集",
+      "passed": true,
+      "actual": {
+        "ambiguousCases": 6,
+        "violations": []
+      },
+      "expected": {
+        "ambiguousCases": 6,
+        "violations": []
+      }
+    },
+    {
+      "id": "DQ-79",
+      "title": "experience_outcomes 仅含 experience_source：1200 行、120 个 source case 全覆盖、每 case 10 行（1 推荐动作 + 1 错误动作，各 5 trials 1..5）；无 dev / locked / robust outcome",
+      "passed": true,
+      "actual": {
+        "rows": 1200,
+        "cases": 120,
+        "nonSourceCases": [],
+        "rowCountDistribution": {
+          "10": 120
+        },
+        "violations": []
+      },
+      "expected": {
+        "rows": 1200,
+        "cases": 120,
+        "rowsPerCase": 10,
+        "nonSourceCases": []
+      }
+    },
+    {
+      "id": "DQ-80",
+      "title": "outcome 字段齐全、类型/取值合法（outcome_id 唯一、trial_index∈1..5、bool 字段、recovery_days int 或 null、cost>0、recorded_at 可解析、cause_ids 1–2 个、split=experience_source）",
+      "passed": true,
+      "actual": {
+        "rows": 1200,
+        "duplicateOutcomeIds": 0,
+        "violations": []
+      },
+      "expected": {
+        "violations": 0,
+        "duplicateOutcomeIds": 0
+      }
+    },
+    {
+      "id": "DQ-81",
+      "title": "outcome 动作臂语义：recommended 行 action_code == 主机制 catalog 推荐动作且覆盖主因；wrong 行 action_code 不属于任何 cause 的推荐动作（W=0）且 != 推荐动作、is_recommended_action 标记正确",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-82",
+      "title": "outcome coverage_share == Σ 被 action 覆盖的 cause share、covered_cause_ids 对应正确；p_success_parameter == 0.85*W（推荐）/0.12（错误）；approval 参数=0.90、parameters_version 一致；推荐 W>0、错误 W=0",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-83",
+      "title": "outcome 结果规则：metric_recovered==success；success→recovery_days int（推荐 1–7、错误 8–21），fail→None；success 需 approved；satisfaction_delta 成功∈[0.2,0.8]、失败∈[-0.1,0.05]",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-84",
+      "title": "推荐 vs 错误动作成功率：recommended.unconditional > wrong.unconditional，且推荐 ≥0.60、错误 ≤0.20；approved 条件成功率同样推荐 > 错误（实际汇总）",
+      "passed": true,
+      "actual": {
+        "recommended": {
+          "rows": 600,
+          "approvedRows": 552,
+          "approvedRate": 0.92,
+          "successes": 429,
+          "unconditional": 0.715,
+          "conditionalOnApproved": 0.7772,
+          "reopenedRate": 0.13,
+          "meanCost": 2.3493,
+          "meanSatisfactionDelta": 0.3483
+        },
+        "wrong": {
+          "rows": 600,
+          "approvedRows": 543,
+          "approvedRate": 0.905,
+          "successes": 71,
+          "unconditional": 0.1183,
+          "conditionalOnApproved": 0.1308,
+          "reopenedRate": 0.26,
+          "meanCost": 2.3473,
+          "meanSatisfactionDelta": 0.0355
+        }
+      },
+      "expected": {
+        "recommendedUnconditional": ">=0.60",
+        "wrongUnconditional": "<=0.20",
+        "recommended>wrong": true,
+        "conditionalRecommended>wrong": true
+      }
+    },
+    {
+      "id": "DQ-85",
+      "title": "corpus_v2/generated/corpus.jsonl 逐行 JSON、信封字段齐全（id/kind/title/body/keywords/scope/provenance/eval_guard/payload）、id 全局唯一",
+      "passed": true,
+      "actual": {
+        "docs": 4183,
+        "duplicateIds": 0,
+        "violations": []
+      },
+      "expected": {
+        "violations": 0,
+        "duplicateIds": 0,
+        "requiredFields": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "keywords",
+          "scope",
+          "provenance",
+          "eval_guard",
+          "payload"
+        ]
+      }
+    },
+    {
+      "id": "DQ-86",
+      "title": "corpus 文档计数 = evidence_doc(去重 ref 数) + anomaly_case 260 + metric_def 10 + sop 15；无未知 kind",
+      "passed": true,
+      "actual": {
+        "total": 4183,
+        "byKind": {
+          "metric_def": 10,
+          "sop": 15,
+          "evidence_doc": 3898,
+          "anomaly_case": 260
+        }
+      },
+      "expected": {
+        "total": 4183,
+        "byKind": {
+          "evidence_doc": 3898,
+          "anomaly_case": 260,
+          "metric_def": 10,
+          "sop": 15
+        }
+      }
+    },
+    {
+      "id": "DQ-87",
+      "title": "anomaly_case 260 条与事件一一对应：id=CASE:xxx@v2、title='异常案例 CASE-xxx'、body==symptom_text、payload 的 scope/数值/窗口/split 等与事件一致、eval_guard 对齐 GT",
+      "passed": true,
+      "actual": {
+        "anomalyCaseDocs": 260,
+        "violations": []
+      },
+      "expected": {
+        "anomalyCaseDocs": 260,
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-88",
+      "title": "anomaly_case 的 title/body/keywords/payload 文本无泄漏：无 15 机制 id、5 family、root_cause_text、template_id、root_cause_label、提示词（固件/活动到期/合同集中到期/合同到期/需排查/根因/机制）",
+      "passed": true,
+      "actual": {
+        "scanned": 260,
+        "termsChecked": 44,
+        "findings": []
+      },
+      "expected": {
+        "findings": 0
+      }
+    },
+    {
+      "id": "DQ-89",
+      "title": "evidence_doc 的 title/body/keywords/chunk_text 无泄漏：无 15 机制 id、5 family、root_cause_text 与提示词（需排查/根因/root_cause/mechanism_id）",
+      "passed": true,
+      "actual": {
+        "scanned": 3898,
+        "termsChecked": 39,
+        "findings": []
+      },
+      "expected": {
+        "findings": 0
+      }
+    },
+    {
+      "id": "DQ-90",
+      "title": "全部文档 payload 无 ground_truth/root_cause/mechanism/template/expected/leakage 等泄漏键；metric_def / sop 卡 title/body/keywords 无机制 id/family/root_cause_text/敏感词",
+      "passed": true,
+      "actual": {
+        "payloadKeyViolations": [],
+        "metricDefSopLeakFindings": []
+      },
+      "expected": {
+        "payloadKeyViolations": 0,
+        "metricDefSopLeakFindings": 0
+      }
+    },
+    {
+      "id": "DQ-91",
+      "title": "corpus_stats.json 与 corpus 实际计数一致（total_docs/by_kind/evidence_refs_unique/anomaly_case_docs/metric_def_docs/sop_docs/evidence_catalog_rows/all_primary_refs_covered 等）",
+      "passed": true,
+      "actual": {
+        "mismatches": {},
+        "computed": {
+          "total_docs": 4183,
+          "by_kind": {
+            "metric_def": 10,
+            "sop": 15,
+            "evidence_doc": 3898,
+            "anomaly_case": 260
+          },
+          "evidence_refs_unique": 3898,
+          "evidence_docs": 3898,
+          "anomaly_case_docs": 260,
+          "metric_def_docs": 10,
+          "sop_docs": 15,
+          "evidence_catalog_rows": 3935,
+          "evidence_catalog_unique_refs": 3898,
+          "corpus_kinds": [
+            "anomaly_case",
+            "evidence_doc",
+            "metric_def",
+            "sop"
+          ],
+          "all_primary_refs_covered": true
+        }
+      },
+      "expected": "corpus_stats 与实际 corpus/evidence_catalog 完全一致"
+    },
+    {
+      "id": "DQ-92",
+      "title": "corpus_v2/README.md 存在且非空，说明 corpus.jsonl / evidence_catalog.jsonl / corpus_stats.json 结构",
+      "passed": true,
+      "actual": {
+        "exists": true,
+        "chars": 2984,
+        "mentionsCorpusJsonl": true
+      },
+      "expected": {
+        "exists": true,
+        "minChars": 200,
+        "mentions": [
+          "corpus.jsonl"
+        ]
+      }
+    },
+    {
+      "id": "DQ-93",
+      "title": "mechanism_catalog 15 个机制，mechanism_id 与 data_v2.MECHANISM_IDS 一致；family 分布 3/4/2/3/3（BACKLOG 归 SLA_BREACH）",
+      "passed": true,
+      "actual": {
+        "count": 15,
+        "familyCounts": {
+          "FIRMWARE_ONBOARDING": 3,
+          "SLA_BREACH": 4,
+          "SATISFACTION_DROP": 2,
+          "CAMPAIGN_EXPIRY": 3,
+          "CONTRACT_RISK": 3
+        },
+        "unknown": [],
+        "missing": []
+      },
+      "expected": {
+        "count": 15,
+        "familyCounts": {
+          "FIRMWARE_ONBOARDING": 3,
+          "SLA_BREACH": 4,
+          "SATISFACTION_DROP": 2,
+          "CAMPAIGN_EXPIRY": 3,
+          "CONTRACT_RISK": 3
+        }
+      }
+    },
+    {
+      "id": "DQ-94",
+      "title": "mechanism_catalog 每机制字段齐全且与 data_v2 单一真源一致：family/text/primary_metric(s)/owner/sop/action、recommended_action_codes==expected_actions、drill path、cross jump、signals、evidence_rule",
+      "passed": true,
+      "actual": {
+        "violations": []
+      },
+      "expected": {
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-95",
+      "title": "mechanism_catalog.primary_metrics 并集映射：每个主指标 ≥2 个机制（含 contract 三机制共享 3 个合同指标），无单射",
+      "passed": true,
+      "actual": {
+        "primaryMetricsUnionMechanismMap": {
+          "ticket_count": [
+            "CARE_CALLBACK_WAVE",
+            "FW_RELEASE_REGRESSION",
+            "ONBOARDING_WAVE",
+            "PROMO_TRAFFIC_SPILLOVER"
+          ],
+          "ticket_sla_breach_rate": [
+            "ASSIGNEE_CAPACITY_OVERFLOW",
+            "CATEGORY_PROCESS_BOTTLENECK",
+            "PRIORITY_MIX_SHIFT"
+          ],
+          "ticket_satisfaction_avg": [
+            "BACKLOG_WAIT_PENALTY",
+            "EXPECTATION_GAP_AFTER_CHANGE",
+            "RESOLUTION_QUALITY_DECLINE"
+          ],
+          "sales_order_count": [
+            "CAMPAIGN_END_WITHOUT_RENEWAL",
+            "LEAD_CHANNEL_DROUGHT"
+          ],
+          "contract_expiring_amount": [
+            "CONTRACT_EXPIRY_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ],
+          "active_contract_amount": [
+            "CONTRACT_EXPIRY_WAVE",
+            "CONTRACT_TERMINATION_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ],
+          "renewal_amount": [
+            "CONTRACT_TERMINATION_WAVE",
+            "NON_RENEWAL_AT_RISK"
+          ]
+        },
+        "weakMetrics": [],
+        "metricsWithoutPrimaryMapping": [
+          "lead_conversion_rate",
+          "sales_amount_by_product",
+          "ticket_backlog_count"
+        ]
+      },
+      "expected": "primary_metrics 中每个指标 ≥2 机制"
+    },
+    {
+      "id": "DQ-96",
+      "title": "action_catalog 20 个动作 = 15 推荐 + 5 跨机制通用错误动作；code 唯一、字段（code/name/description/covers_mechanism_id/is_recommended/cost）齐全合法",
+      "passed": true,
+      "actual": {
+        "count": 20,
+        "recommendedCount": 15,
+        "wrongCount": 5,
+        "commonWrongCodes": [
+          "ACT_BULK_DISCOUNT",
+          "ACT_MANAGER_REASSIGN",
+          "ACT_MASS_TICKET_CLOSE",
+          "ACT_PUBLIC_ANNOUNCEMENT",
+          "ACT_RESTART_ALL_SERVICES"
+        ],
+        "duplicateCodes": 0,
+        "violations": []
+      },
+      "expected": {
+        "count": 20,
+        "recommended": 15,
+        "commonWrong": 5,
+        "commonWrongCodes": [
+          "ACT_BULK_DISCOUNT",
+          "ACT_MANAGER_REASSIGN",
+          "ACT_MASS_TICKET_CLOSE",
+          "ACT_PUBLIC_ANNOUNCEMENT",
+          "ACT_RESTART_ALL_SERVICES"
+        ]
+      }
+    },
+    {
+      "id": "DQ-97",
+      "title": "每机制推荐动作 ≥1 且唯一存在于 action_catalog（covers_mechanism_id 对齐）；15 个推荐动作互不共享；expected_actions == recommended_action_codes",
+      "passed": true,
+      "actual": {
+        "mechanismCount": 15,
+        "distinctRecommendedActions": 15,
+        "sharedActions": {},
+        "violations": [],
+        "catalogRecommendedActions": [
+          "ACT_CALLBACK_PLAYBOOK",
+          "ACT_CAMPAIGN_SUCCESSOR",
+          "ACT_EXPECTATION_COMMS",
+          "ACT_FW_VERSION_ROLLBACK",
+          "ACT_ONBOARDING_ENGINEER_ASSIST",
+          "ACT_PROCESS_APPROVAL_FASTLANE",
+          "ACT_PROMO_SERVICE_BRIDGE",
+          "ACT_QA_REPEAT_REPAIR",
+          "ACT_REASSIGN_BACKLOG",
+          "ACT_REBUILD_LEAD_SOURCE",
+          "ACT_RENEWAL_OUTREACH",
+          "ACT_RENEWAL_SAVE_PLAY",
+          "ACT_TERMINATION_SAVE",
+          "ACT_TRIAGE_HIGH_PRIORITY",
+          "ACT_WAIT_ESCALATION"
+        ]
+      },
+      "expected": {
+        "distinctRecommendedActions": 15,
+        "sharedActions": {},
+        "violations": 0
+      }
+    },
+    {
+      "id": "DQ-98",
+      "title": "mechanism_aliases.json 覆盖 15 个 mechanism_id（含自身）与 5 个 family 别名",
+      "passed": true,
+      "actual": {
+        "aliasKeys": 15,
+        "familyAliasKeys": 5,
+        "missingMechanisms": []
+      },
+      "expected": {
+        "mechanismAliases": 15,
+        "familyAliases": 5
+      }
+    },
+    {
+      "id": "DQ-99",
+      "title": "splits.json：total_main=240 / total_robustness=20、split_counts 120/60/60/20、四组 case 列表与 GT 一致且两两互斥；source+dev+locked 恰覆盖 240 主 case",
+      "passed": true,
+      "actual": {
+        "totalMain": 240,
+        "totalRobustness": 20,
+        "splitCounts": {
+          "experience_source": 120,
+          "dev": 60,
+          "locked_test": 60,
+          "test_robustness": 20
+        },
+        "caseListsEqualGt": true,
+        "pairwiseDisjoint": true,
+        "mainCovered": true
+      },
+      "expected": {
+        "totalMain": 240,
+        "totalRobustness": 20,
+        "splitCounts": {
+          "experience_source": 120,
+          "dev": 60,
+          "locked_test": 60,
+          "test_robustness": 20
+        }
+      }
+    },
+    {
+      "id": "DQ-100",
+      "title": "splits.json 每机制 split 计数/case 列表/单双因与 scope 风格（9单7双、4单维12复合）均与 GT 一致；全局 single_dual_counts=135/105",
+      "passed": true,
+      "actual": {
+        "violations": [],
+        "singleDualCounts": {
+          "single_cause": 135,
+          "dual_cause": 105
+        }
+      },
+      "expected": {
+        "perMechanism": "split 5+3/2+2/2+2；9单7双；4单维12复合",
+        "singleDualCounts": {
+          "single_cause": 135,
+          "dual_cause": 105
+        }
+      }
+    },
+    {
+      "id": "DQ-101",
+      "title": "splits.json template_usage：240 唯一模板、template_map 与 GT 的 template/mechanism/split/block 一致、跨 split 与 source→locked 为空；isolation 四项断言为 true",
+      "passed": true,
+      "actual": {
+        "uniqueTemplates": 240,
+        "templateMapRows": 240,
+        "crossSplitTemplates": {},
+        "crossExperienceToLocked": [],
+        "templatesPerSplit": {
+          "experience_source": 120,
+          "dev": 60,
+          "locked_test": 60
+        },
+        "isolation": {
+          "experience_source_dev_locked_pairwise_disjoint": true,
+          "robustness_excluded_from_outcomes": true,
+          "templates_crossing_experience_source_to_locked": 0,
+          "case_id_does_not_encode_mechanism_or_split": true,
+          "notes": "case_id 由固定 seed 对 CASE-201..440 / CASE-441..460 全局洗牌分配，仅随机编号，不参与模板/窗口/机制。"
+        },
+        "violations": []
+      },
+      "expected": {
+        "uniqueTemplates": 240,
+        "crossSplit": [],
+        "sourceToLocked": [],
+        "isolation": "all true"
+      }
+    },
+    {
+      "id": "DQ-102",
+      "title": "splits.json robustness 分类列表与 GT 一致（NO_CAUSE 8 / AMBIGUOUS 6 / FALSE_PREMISE 6，且与 expected_behavior 对应）",
+      "passed": true,
+      "actual": {
+        "robustness": {
+          "NO_CAUSE": [
+            "CASE-443",
+            "CASE-446",
+            "CASE-449",
+            "CASE-450",
+            "CASE-451",
+            "CASE-453",
+            "CASE-454",
+            "CASE-455"
+          ],
+          "AMBIGUOUS": [
+            "CASE-441",
+            "CASE-444",
+            "CASE-447",
+            "CASE-452",
+            "CASE-456",
+            "CASE-457"
+          ],
+          "FALSE_PREMISE": [
+            "CASE-442",
+            "CASE-445",
+            "CASE-448",
+            "CASE-458",
+            "CASE-459",
+            "CASE-460"
+          ]
+        }
+      },
+      "expected": {
+        "robustness": {
+          "NO_CAUSE": [
+            "CASE-443",
+            "CASE-446",
+            "CASE-449",
+            "CASE-450",
+            "CASE-451",
+            "CASE-453",
+            "CASE-454",
+            "CASE-455"
+          ],
+          "AMBIGUOUS": [
+            "CASE-441",
+            "CASE-444",
+            "CASE-447",
+            "CASE-452",
+            "CASE-456",
+            "CASE-457"
+          ],
+          "FALSE_PREMISE": [
+            "CASE-442",
+            "CASE-445",
+            "CASE-448",
+            "CASE-458",
+            "CASE-459",
+            "CASE-460"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DQ-103",
+      "title": "determinism_check.json（若存在）：passed is True；out 与 corpus 副本内容一致",
+      "passed": true,
+      "actual": {
+        "outExists": true,
+        "corpusExists": true,
+        "outPassed": true,
+        "outBuilds": 2,
+        "corpusPassed": true
+      },
+      "expected": {
+        "passed": true
+      }
+    }
+  ],
+  "summary": {
+    "datasetVersion": "sentinelops_data_v2",
+    "tableCount": 18,
+    "totalRows": 1961885,
+    "counts": {
+      "enterprise_customer": 144,
+      "product_package": 8,
+      "marketing_campaign": 118,
+      "user_account": 16,
+      "user_role": 2,
+      "customer_manager_assignment": 144,
+      "sales_lead": 1096,
+      "sales_order": 4173,
+      "service_contract": 3021,
+      "service_ticket": 13209,
+      "ticket_satisfaction": 4383,
+      "agent_metric_daily": 1929692,
+      "agent_runtime_anomaly": 260,
+      "contract_document": 24,
+      "contract_version": 37,
+      "contract_clause": 5151,
+      "contract_sla_term": 259,
+      "contract_penalty_tier": 148
+    },
+    "metricRows": 1929692,
+    "metricRowCounts": {
+      "sales_order_count": 4173,
+      "sales_amount_by_product": 4173,
+      "ticket_count": 13209,
+      "active_contract_amount": 524355,
+      "ticket_sla_breach_rate": 11162,
+      "ticket_satisfaction_avg": 4383,
+      "contract_expiring_amount": 30464,
+      "lead_conversion_rate": 1096,
+      "renewal_amount": 719,
+      "ticket_backlog_count": 1335958
+    },
+    "events": 260,
+    "mainEvents": 240,
+    "robustEvents": 20,
+    "evidenceCatalogRows": 3935,
+    "evidenceUniqueRefs": 3898,
+    "outcomeRows": 1200,
+    "outcomeSourceCases": 120,
+    "corpusDocs": 4183,
+    "corpusByKind": {
+      "anomaly_case": 260,
+      "evidence_doc": 3898,
+      "metric_def": 10,
+      "sop": 15
+    }
+  },
+  "manifestCheck": {
+    "passed": true,
+    "filesVerified": 51,
+    "corpusFilesVerified": 5,
+    "manifestSha256FileOk": true,
+    "dqReportAllPassed": true,
+    "failures": []
+  }
+}

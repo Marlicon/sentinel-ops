@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "variant": true,
+  "file": "HX-00003_V1.0_main.pdf",
+  "format": "pdf",
+  "contract_no": "HX-00003",
+  "version": "V1.0",
+  "doc_type": "MAIN",
+  "effective_from": "2026-04-01",
+  "effective_to": "2027-03-31",
+  "customer_name": "远岸物流集团股份有限公司",
+  "confidentiality": "机密",
+  "page_count": 2,
+  "expect_ok": true,
+  "expect_scanned": false,
+  "expect_errors_contain": [],
+  "numbering": "mixed",
+  "articles": [
+    {
+      "no": 1,
+      "title": "总则",
+      "page": 2,
+      "kind": "chapter"
+    },
+    {
+      "no": 2,
+      "title": "服务级别",
+      "page": 2,
+      "kind": "chapter"
+    },
+    {
+      "no": 3,
+      "title": "指标定义",
+      "page": 2,
+      "kind": "attachment"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "1.1",
+      "page": 2,
+      "text": "乙方应按照本合同约定向甲方提供数据平台运维服务，并保证服务连续性与数据完整性。",
+      "source": "arabic",
+      "raw_label": "1、",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "1.2",
+      "page": 2,
+      "text": "双方应各自指定项目联系人，联系人变更后应在 3 个工作日内书面通知对方。",
+      "source": "arabic",
+      "raw_label": "2、",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "2.1",
+      "page": 2,
+      "text": "乙方承诺月度可用性不低于 99.95%，统计口径以自然月为准，统计周期总分钟数按自然月实际分钟数计算。",
+      "source": "arabic",
+      "raw_label": "1、",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    },
+    {
+      "id": "3.1",
+      "page": 2,
+      "text": "月度可用性指统计周期内服务可用分钟数占统计周期总分钟数的比例。",
+      "source": "paren",
+      "raw_label": "（一）",
+      "confidence_range": [
+        0.75,
+        0.82
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "caption": "附表 1：服务级别指标",
+      "page": 2,
+      "rows": [
+        [
+          "指标",
+          "目标",
+          "周期"
+        ],
+        [
+          "月度可用性",
+          "99.95%",
+          "自然月"
+        ]
+      ],
+      "captioned": true
+    }
+  ],
+  "warnings_contain": [
+    "ATTACHMENT_SECTION:指标定义"
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "generatedAt": "2026-12-21T20:29:37+08:00",
+  "mysqlContainer": "enterprise-ops-platform-mysql-1",
+  "datasetVersion": "sentinelops_data_v2",
+  "manifestSha256": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4",
+  "packVerification": {
+    "manifestSha256": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4",
+    "dq": {
+      "allPassed": true,
+      "checksPassed": 103,
+      "checksTotal": 103
+    },
+    "determinism": true
+  },
+  "rowCounts": {
+    "actual": {
+      "enterprise_customer": 144,
+      "product_package": 8,
+      "marketing_campaign": 118,
+      "user_account": 20,
+      "user_role": 6,
+      "customer_manager_assignment": 156,
+      "sales_lead": 1096,
+      "sales_order": 4173,
+      "service_contract": 3021,
+      "service_ticket": 13209,
+      "ticket_satisfaction": 4383,
+      "agent_metric_daily": 1929692,
+      "agent_runtime_anomaly": 260,
+      "contract_document": 24,
+      "contract_version": 37,
+      "contract_clause": 5151,
+      "contract_sla_term": 259,
+      "contract_penalty_tier": 148
+    },
+    "expected": {
+      "enterprise_customer": 144,
+      "product_package": 8,
+      "marketing_campaign": 118,
+      "user_account": 20,
+      "user_role": 6,
+      "customer_manager_assignment": 156,
+      "sales_lead": 1096,
+      "sales_order": 4173,
+      "service_contract": 3021,
+      "service_ticket": 13209,
+      "ticket_satisfaction": 4383,
+      "agent_metric_daily": 1929692,
+      "agent_runtime_anomaly": 260,
+      "contract_document": 24,
+      "contract_version": 37,
+      "contract_clause": 5151,
+      "contract_sla_term": 259,
+      "contract_penalty_tier": 148
+    },
+    "overlay": {
+      "user_account": 4,
+      "user_role": 4,
+      "customer_manager_assignment": 12
+    },
+    "baseline": {
+      "enterprise_customer": 144,
+      "product_package": 8,
+      "marketing_campaign": 118,
+      "user_account": 16,
+      "user_role": 2,
+      "customer_manager_assignment": 144,
+      "sales_lead": 1096,
+      "sales_order": 4173,
+      "service_contract": 3021,
+      "service_ticket": 13209,
+      "ticket_satisfaction": 4383,
+      "agent_metric_daily": 1929692,
+      "agent_runtime_anomaly": 260,
+      "contract_document": 24,
+      "contract_version": 37,
+      "contract_clause": 5151,
+      "contract_sla_term": 259,
+      "contract_penalty_tier": 148
+    }
+  },
+  "contractHashes": {
+    "contract_document": {
+      "sqliteRows": 24,
+      "mysqlRows": 24,
+      "sqliteDigest": "1b3a151f2b067bbe5621373fa89dd118e4c21485ff06c044a2cac2d27e29c9c5",
+      "mysqlDigest": "1b3a151f2b067bbe5621373fa89dd118e4c21485ff06c044a2cac2d27e29c9c5",
+      "equal": true
+    },
+    "contract_version": {
+      "sqliteRows": 37,
+      "mysqlRows": 37,
+      "sqliteDigest": "b4bb96019cbe384f0e301ca1a50897dd10fc2c02242d274d90a9656129e4139f",
+      "mysqlDigest": "b4bb96019cbe384f0e301ca1a50897dd10fc2c02242d274d90a9656129e4139f",
+      "equal": true
+    },
+    "contract_clause": {
+      "sqliteRows": 5151,
+      "mysqlRows": 5151,
+      "sqliteDigest": "d4e064149ec835f8f076875ebae5c3b4a3faab264bbeca1774248432f5d1fa76",
+      "mysqlDigest": "d4e064149ec835f8f076875ebae5c3b4a3faab264bbeca1774248432f5d1fa76",
+      "equal": true
+    },
+    "contract_sla_term": {
+      "sqliteRows": 259,
+      "mysqlRows": 259,
+      "sqliteDigest": "a561e87f9e1008024a0c5b93cd6c97381cb0eed76620fbd3dbeb5b1523365ce1",
+      "mysqlDigest": "a561e87f9e1008024a0c5b93cd6c97381cb0eed76620fbd3dbeb5b1523365ce1",
+      "equal": true
+    },
+    "contract_penalty_tier": {
+      "sqliteRows": 148,
+      "mysqlRows": 148,
+      "sqliteDigest": "fe618fac2f817c55a0df5ec4437ddb06d8d6c03138be9e47d2228ffab6c014bf",
+      "mysqlDigest": "fe618fac2f817c55a0df5ec4437ddb06d8d6c03138be9e47d2228ffab6c014bf",
+      "equal": true
+    }
+  },
+  "metricReconciliation": {
+    "active_contract_amount": {
+      "sqlite": {
+        "rows": 524355,
+        "sum": "525814483848.1"
+      },
+      "mysql": {
+        "rows": 524355,
+        "sum": "525814483848.1"
+      },
+      "equal": true
+    },
+    "contract_expiring_amount": {
+      "sqlite": {
+        "rows": 30464,
+        "sum": "69935143497.81"
+      },
+      "mysql": {
+        "rows": 30464,
+        "sum": "69935143497.81"
+      },
+      "equal": true
+    },
+    "lead_conversion_rate": {
+      "sqlite": {
+        "rows": 1096,
+        "sum": "261.0"
+      },
+      "mysql": {
+        "rows": 1096,
+        "sum": "261.0"
+      },
+      "equal": true
+    },
+    "renewal_amount": {
+      "sqlite": {
+        "rows": 719,
+        "sum": "968070796.96"
+      },
+      "mysql": {
+        "rows": 719,
+        "sum": "968070796.96"
+      },
+      "equal": true
+    },
+    "sales_amount_by_product": {
+      "sqlite": {
+        "rows": 4173,
+        "sum": "6035646098.61"
+      },
+      "mysql": {
+        "rows": 4173,
+        "sum": "6035646098.61"
+      },
+      "equal": true
+    },
+    "sales_order_count": {
+      "sqlite": {
+        "rows": 4173,
+        "sum": "4173.0"
+      },
+      "mysql": {
+        "rows": 4173,
+        "sum": "4173.0"
+      },
+      "equal": true
+    },
+    "ticket_backlog_count": {
+      "sqlite": {
+        "rows": 1335958,
+        "sum": "1335958.0"
+      },
+      "mysql": {
+        "rows": 1335958,
+        "sum": "1335958.0"
+      },
+      "equal": true
+    },
+    "ticket_count": {
+      "sqlite": {
+        "rows": 13209,
+        "sum": "13209.0"
+      },
+      "mysql": {
+        "rows": 13209,
+        "sum": "13209.0"
+      },
+      "equal": true
+    },
+    "ticket_satisfaction_avg": {
+      "sqlite": {
+        "rows": 4383,
+        "sum": "12957.0"
+      },
+      "mysql": {
+        "rows": 4383,
+        "sum": "12957.0"
+      },
+      "equal": true
+    },
+    "ticket_sla_breach_rate": {
+      "sqlite": {
+        "rows": 11162,
+        "sum": "3034.0"
+      },
+      "mysql": {
+        "rows": 11162,
+        "sum": "3034.0"
+      },
+      "equal": true
+    }
+  },
+  "anomalyCheck": {
+    "count": 260,
+    "distinct": 260,
+    "caseSetEqual": true
+  },
+  "gatewayMetricDefinitions": {
+    "count": 10,
+    "names": [
+      "active_contract_amount",
+      "contract_expiring_amount",
+      "lead_conversion_rate",
+      "renewal_amount",
+      "sales_amount_by_product",
+      "sales_order_count",
+      "ticket_backlog_count",
+      "ticket_count",
+      "ticket_satisfaction_avg",
+      "ticket_sla_breach_rate"
+    ],
+    "allMatchV2Catalog": true
+  },
+  "allPassed": true,
+  "checksTotal": 22,
+  "checksPassed": 22,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "id": "PACK:manifest-sha256",
+      "title": "manifest.sha256 与 manifest.json 实际 sha256 一致",
+      "passed": true,
+      "actual": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4",
+      "expected": "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4"
+    },
+    {
+      "id": "PACK:dq-passed",
+      "title": "冻结包 DQ allPassed=true",
+      "passed": true,
+      "actual": {
+        "passed": 103,
+        "total": 103
+      }
+    },
+    {
+      "id": "PACK:determinism-passed",
+      "title": "冻结包双跑确定性 passed=true",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "id": "PACK:dataset-version",
+      "title": "冻结包 datasetVersion=sentinelops_data_v2",
+      "passed": true,
+      "actual": "sentinelops_data_v2"
+    },
+    {
+      "id": "MYSQL:row-counts",
+      "title": "MySQL 18 表行数 = manifest 基线 + 四角色 overlay",
+      "passed": true,
+      "actual": {
+        "enterprise_customer": 144,
+        "product_package": 8,
+        "marketing_campaign": 118,
+        "user_account": 20,
+        "user_role": 6,
+        "customer_manager_assignment": 156,
+        "sales_lead": 1096,
+        "sales_order": 4173,
+        "service_contract": 3021,
+        "service_ticket": 13209,
+        "ticket_satisfaction": 4383,
+        "agent_metric_daily": 1929692,
+        "agent_runtime_anomaly": 260,
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      },
+      "expected": {
+        "enterprise_customer": 144,
+        "product_package": 8,
+        "marketing_campaign": 118,
+        "user_account": 20,
+        "user_role": 6,
+        "customer_manager_assignment": 156,
+        "sales_lead": 1096,
+        "sales_order": 4173,
+        "service_contract": 3021,
+        "service_ticket": 13209,
+        "ticket_satisfaction": 4383,
+        "agent_metric_daily": 1929692,
+        "agent_runtime_anomaly": 260,
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      }
+    },
+    {
+      "id": "MYSQL:overlay-counts",
+      "title": "四角色 overlay：4 账号 / 4 角色 / 12 管理分配",
+      "passed": true,
+      "actual": {
+        "user_account": 4,
+        "user_role": 4,
+        "customer_manager_assignment": 12
+      },
+      "expected": {
+        "user_account": 4,
+        "user_role": 4,
+        "customer_manager_assignment": 12
+      }
+    },
+    {
+      "id": "MYSQL:baseline-counts",
+      "title": "剥离 overlay 后 18 表行数 = manifest 基线",
+      "passed": true,
+      "actual": {
+        "enterprise_customer": 144,
+        "product_package": 8,
+        "marketing_campaign": 118,
+        "user_account": 16,
+        "user_role": 2,
+        "customer_manager_assignment": 144,
+        "sales_lead": 1096,
+        "sales_order": 4173,
+        "service_contract": 3021,
+        "service_ticket": 13209,
+        "ticket_satisfaction": 4383,
+        "agent_metric_daily": 1929692,
+        "agent_runtime_anomaly": 260,
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      },
+      "expected": {
+        "enterprise_customer": 144,
+        "product_package": 8,
+        "marketing_campaign": 118,
+        "user_account": 16,
+        "user_role": 2,
+        "customer_manager_assignment": 144,
+        "sales_lead": 1096,
+        "sales_order": 4173,
+        "service_contract": 3021,
+        "service_ticket": 13209,
+        "ticket_satisfaction": 4383,
+        "agent_metric_daily": 1929692,
+        "agent_runtime_anomaly": 260,
+        "contract_document": 24,
+        "contract_version": 37,
+        "contract_clause": 5151,
+        "contract_sla_term": 259,
+        "contract_penalty_tier": 148
+      }
+    },
+    {
+      "id": "MYSQL:overlay-accounts",
+      "title": "四角色演示账号与角色匹配",
+      "passed": true,
+      "actual": [
+        [
+          "demo_ops_admin",
+          "OPS_ADMIN"
+        ],
+        [
+          "demo_manager",
+          "CUSTOMER_MANAGER"
+        ],
+        [
+          "demo_enterprise_admin",
+          "ENTERPRISE_ADMIN"
+        ],
+        [
+          "demo_service_agent",
+          "SERVICE_AGENT"
+        ]
+      ],
+      "expected": [
+        [
+          "demo_ops_admin",
+          "OPS_ADMIN"
+        ],
+        [
+          "demo_manager",
+          "CUSTOMER_MANAGER"
+        ],
+        [
+          "demo_enterprise_admin",
+          "ENTERPRISE_ADMIN"
+        ],
+        [
+          "demo_service_agent",
+          "SERVICE_AGENT"
+        ]
+      ]
+    },
+    {
+      "id": "MYSQL:columns-match-dictionary",
+      "title": "MySQL 18 表列集合 = v2 数据字典列集合",
+      "passed": true,
+      "actual": {
+        "missing": {},
+        "extra": {}
+      },
+      "expected": "missing=[] extra=[]"
+    },
+    {
+      "id": "MYSQL:dictionary-whitelist",
+      "title": "v2 字典允许 16 表 / 142 列",
+      "passed": true,
+      "actual": {
+        "tables": 18,
+        "text2sqlAllowedTables": 16,
+        "text2sqlAllowedColumns": 142
+      },
+      "expected": {
+        "tables": 18,
+        "text2sqlAllowedTables": 16,
+        "text2sqlAllowedColumns": 142
+      }
+    },
+    {
+      "id": "MYSQL:uk-contract-order",
+      "title": "service_contract.order_id 唯一索引 uk_contract_order 存在",
+      "passed": true,
+      "actual": [
+        [
+          "service_contract",
+          "uk_contract_order",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "MYSQL:required-columns",
+      "title": "v2 schema 关键列存在（campaign.region / 两表 version）",
+      "passed": true,
+      "actual": {
+        "marketing_campaign.region": true,
+        "sales_order.version": true,
+        "service_ticket.version": true
+      }
+    },
+    {
+      "id": "MYSQL:CONTRACT-HASH:contract_document",
+      "title": "合同表 contract_document 内容哈希与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": "1b3a151f2b067bbe5621373fa89dd118e4c21485ff06c044a2cac2d27e29c9c5",
+        "mysql": "1b3a151f2b067bbe5621373fa89dd118e4c21485ff06c044a2cac2d27e29c9c5",
+        "rows": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "MYSQL:CONTRACT-HASH:contract_version",
+      "title": "合同表 contract_version 内容哈希与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": "b4bb96019cbe384f0e301ca1a50897dd10fc2c02242d274d90a9656129e4139f",
+        "mysql": "b4bb96019cbe384f0e301ca1a50897dd10fc2c02242d274d90a9656129e4139f",
+        "rows": [
+          37,
+          37
+        ]
+      }
+    },
+    {
+      "id": "MYSQL:CONTRACT-HASH:contract_clause",
+      "title": "合同表 contract_clause 内容哈希与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": "d4e064149ec835f8f076875ebae5c3b4a3faab264bbeca1774248432f5d1fa76",
+        "mysql": "d4e064149ec835f8f076875ebae5c3b4a3faab264bbeca1774248432f5d1fa76",
+        "rows": [
+          5151,
+          5151
+        ]
+      }
+    },
+    {
+      "id": "MYSQL:CONTRACT-HASH:contract_sla_term",
+      "title": "合同表 contract_sla_term 内容哈希与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": "a561e87f9e1008024a0c5b93cd6c97381cb0eed76620fbd3dbeb5b1523365ce1",
+        "mysql": "a561e87f9e1008024a0c5b93cd6c97381cb0eed76620fbd3dbeb5b1523365ce1",
+        "rows": [
+          259,
+          259
+        ]
+      }
+    },
+    {
+      "id": "MYSQL:CONTRACT-HASH:contract_penalty_tier",
+      "title": "合同表 contract_penalty_tier 内容哈希与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": "fe618fac2f817c55a0df5ec4437ddb06d8d6c03138be9e47d2228ffab6c014bf",
+        "mysql": "fe618fac2f817c55a0df5ec4437ddb06d8d6c03138be9e47d2228ffab6c014bf",
+        "rows": [
+          148,
+          148
+        ]
+      }
+    },
+    {
+      "id": "MYSQL:metric-reconciliation",
+      "title": "10 个指标 COUNT/SUM(value) 与 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "active_contract_amount": true,
+        "contract_expiring_amount": true,
+        "lead_conversion_rate": true,
+        "renewal_amount": true,
+        "sales_amount_by_product": true,
+        "sales_order_count": true,
+        "ticket_backlog_count": true,
+        "ticket_count": true,
+        "ticket_satisfaction_avg": true,
+        "ticket_sla_breach_rate": true
+      }
+    },
+    {
+      "id": "MYSQL:metric-row-count",
+      "title": "agent_metric_daily 行数 = manifest",
+      "passed": true,
+      "actual": 1929692,
+      "expected": 1929692
+    },
+    {
+      "id": "MYSQL:anomaly-count-unique",
+      "title": "agent_runtime_anomaly 260 行且 case_id 唯一",
+      "passed": true,
+      "actual": [
+        260,
+        260
+      ],
+      "expected": [
+        260,
+        260
+      ]
+    },
+    {
+      "id": "MYSQL:anomaly-case-set",
+      "title": "agent_runtime_anomaly case_id 集合与冻结 SQLite 一致",
+      "passed": true,
+      "actual": {
+        "sqlite": 260,
+        "mysql": 260,
+        "onlySqlite": [],
+        "onlyMysql": []
+      }
+    },
+    {
+      "id": "GATEWAY:v2-metric-definitions",
+      "title": "gateway_db.metric_definition 为 10 条 v2 定义（ENABLED）",
+      "passed": true,
+      "actual": {
+        "count": 10,
+        "names": [
+          "active_contract_amount",
+          "contract_expiring_amount",
+          "lead_conversion_rate",
+          "renewal_amount",
+          "sales_amount_by_product",
+          "sales_order_count",
+          "ticket_backlog_count",
+          "ticket_count",
+          "ticket_satisfaction_avg",
+          "ticket_sla_breach_rate"
+        ],
+        "satisfactionDefinition": "对 ticket_satisfaction.score（1–5）取平均，按 DATE(ticket_satisfaction.created_at) 归属；只覆盖有评价的 CLOSED 工单，没有评价的工单不补 0。"
+      }
+    }
+  ],
+  "failed": []
+}

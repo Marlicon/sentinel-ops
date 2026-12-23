@@ -1,0 +1,56 @@
+{
+  "kind": "browser_ux_e2e",
+  "status": "ok",
+  "generated_at": "2026-12-22T14:06:00+08:00",
+  "environment": {
+    "browser": "Microsoft Edge (headless, Playwright core 1.60)",
+    "frontend": "Vite dev server 127.0.0.1:5173",
+    "backend": "isolated uvicorn 127.0.0.1:8000 (lite / snapshot; temp conversation, report and checkpoint DBs)",
+    "seed": "25 temp conversations (20 first page + 5 next page), one rich conversation with meta.trace detail / evidence_citations / metric artifact; no model call",
+    "report": "report button invoked the real report service against frozen snapshot; temp report DB"
+  },
+  "checks": {
+    "total": 30,
+    "passed": 30,
+    "items": [
+      "initial page has 20 rows and total 25",
+      "rich conversation is first",
+      "load more button visible",
+      "message-content search finds conversation 03",
+      "title search finds rich conversation",
+      "empty search state",
+      "clearing search restores paginated list",
+      "load more appends remaining 5 unique rows",
+      "load more button hidden at end",
+      "2 trace steps visible",
+      "step detail is collapsed by default",
+      "detail toggle exists",
+      "aria-expanded false before open",
+      "detail shows readable tool fields",
+      "detail does NOT leak hidden reasoning",
+      "usage visible in detail",
+      "toggle expanded true",
+      "collapse hides detail",
+      "evidence citation visible",
+      "metric artifact rendered",
+      "report card generated from existing report service",
+      "rename updates list and current title",
+      "rename persisted on backend",
+      "delete asks confirm dialog",
+      "non-current conversation removed",
+      "current conversation delete clears workspace",
+      "current title resets to new chat",
+      "rich conversation gone from list",
+      "deleted conversation is 404 via API",
+      "no page errors"
+    ]
+  },
+  "expected_network_errors": [
+    "two console 404 resource logs (including explicit post-delete conversation check); no pageerror"
+  ],
+  "not_covered": [
+    "real-model generation in browser (covered separately by eval/chat_e2e_rerun20261222.json)",
+    "cross-browser visual regression / mobile layout",
+    "multi-worker deployment"
+  ]
+}

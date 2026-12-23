@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-22T21:21:39+08:00",
+  "purpose": "2026-12-22 v2 卡片 RAG 向量打分时延修复证据：sqlite-vec 单次 kNN vs 原分块 kNN",
+  "index": {
+    "path": "corpus_v2\\generated\\vector_index.sqlite",
+    "docs": 4183,
+    "dim": 512,
+    "model": "BAAI/bge-small-zh-v1.5",
+    "backend": "sqlite_vec"
+  },
+  "before": {
+    "vector_scores_evidence_3898_ms": 1819.1,
+    "evidence_pool_hybrid_avg_ms": {
+      "dev": [
+        1952.5,
+        1828.9
+      ],
+      "locked_test": [
+        1829.9,
+        1851.6
+      ]
+    },
+    "note": "旧实现：每次查询读取全部 card_meta + 按 500 条分块执行 8 次 vec0 kNN（k=块大小，doc_id IN 过滤）；证据池 3,898 docs 实测 vector_scores 1,819ms；旧正式报告 hybrid avg 1.83–1.95s/查询（sparse 0.21–0.23s）。"
+  },
+  "after": {
+    "implementation": "单次 vec0 kNN（k=min(persisted,4096)）+ doc_id 回填；embedding 仅 query 一次；overlay/哈希/余弦语义不变。",
+    "vector_scores": {
+      "all_cards_4183": {
+        "runs_ms": [
+          38.43,
+          40.45,
+          39.97,
+          41.97,
+          40.56,
+          40.99,
+          58.88
+        ],
+        "median_ms": 40.56,
+        "min_ms": 38.43,
+        "nonzero_scores": 4096,
+        "pool_size": 4183
+      },
+      "evidence_3898": {
+        "runs_ms": [
+          39.05,
+          39.45,
+          41.1,
+          40.54,
+          39.43,
+          40.94,
+          40.7
+        ],
+        "median_ms": 40.54,
+        "min_ms": 39.05,
+        "nonzero_scores": 3813,
+        "pool_size": 3898
+      },
+      "anomaly_cases_260": {
+        "runs_ms": [
+          32.19,
+          32.81,
+          31.77,
+          31.27,
+          32.01,
+          31.19,
+          30.14
+        ],
+        "median_ms": 31.77,
+        "min_ms": 30.14,
+        "nonzero_scores": 260,
+        "pool_size": 260
+      }
+    },
+    "full_retrieval_avg_ms_from_optimized_report": {
+      "Task_A_anomaly_pool": {
+        "sparse_legacy": [
+          75.0,
+          88.0
+        ],
+        "hybrid_w0.3_legacy": [
+          136.0,
+          130.0
+        ],
+        "hybrid_w0.3_prior": [
+          126.0,
+          135.0
+        ]
+      },
+      "Task_C_evidence_pool": {
+        "sparse_legacy": [
+          215.0,
+          239.0
+        ],
+        "hybrid_w0.3_legacy": [
+          273.0,
+          288.0
+        ],
+        "sparse_prior": [
+          223.0,
+          237.0
+        ],
+        "hybrid_w0.3_prior": [
+          271.0,
+          291.0
+        ]
+      },
+      "note": "dev/locked 顺序；来自 eval/rag_cards_v2_optimized_report.json 的 avg_latency_ms（约数，原始 JSON 有精确值）。"
+    },
+    "speedup_vs_old": {
+      "vector_scores_evidence": 44.9,
+      "full_hybrid_evidence_approx": 6.8
+    },
+    "note": "BM25+关键词/关键词打分为当前 sparse ~220–290ms 的主体；向量不再是桥接瓶颈。新 hybrid 与 sparse 的差约 40–60ms。"
+  }
+}

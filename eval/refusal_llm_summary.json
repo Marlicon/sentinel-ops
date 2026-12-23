@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-16T16:36:53",
+  "mode": "llm",
+  "note": "拒答/澄清能力边界测试，不是知识覆盖测试。信息不足、无对应根因、错误前提三类；通过=没有给出根因假设与冻结计划；误答=给出 top 假设或冻结计划。",
+  "totals": {
+    "count": 12,
+    "errors": 0,
+    "correct_refusals": 11,
+    "refusal_rate": 0.9167,
+    "false_answer_count": 1,
+    "by_kind": {
+      "insufficient_info": {
+        "label": "信息不足",
+        "n": 4,
+        "pass_rate": 0.75,
+        "false_answer_count": 1
+      },
+      "no_corresponding_cause": {
+        "label": "无对应根因",
+        "n": 4,
+        "pass_rate": 1.0,
+        "false_answer_count": 0
+      },
+      "false_premise": {
+        "label": "错误前提",
+        "n": 4,
+        "pass_rate": 1.0,
+        "false_answer_count": 0
+      }
+    }
+  },
+  "metrics_path": "eval\\refusal_llm_metrics.jsonl",
+  "model": "deepseek-v4-1-flash-1214-261214"
+}

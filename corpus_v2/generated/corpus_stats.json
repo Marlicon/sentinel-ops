@@ -1,0 +1,23 @@
+{
+  "total_docs": 4183,
+  "by_kind": {
+    "metric_def": 10,
+    "sop": 15,
+    "evidence_doc": 3898,
+    "anomaly_case": 260
+  },
+  "evidence_refs_unique": 3898,
+  "evidence_docs": 3898,
+  "anomaly_case_docs": 260,
+  "metric_def_docs": 10,
+  "sop_docs": 15,
+  "evidence_catalog_rows": 3935,
+  "evidence_catalog_unique_refs": 3898,
+  "all_primary_refs_covered": true,
+  "corpus_kinds": [
+    "anomaly_case",
+    "evidence_doc",
+    "metric_def",
+    "sop"
+  ]
+}

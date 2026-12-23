@@ -1,0 +1,406 @@
+{
+  "schema_version": "rag_cards_v2_business_eval.v1",
+  "generated_at": "2026-12-22T20:20:15",
+  "status": "ok",
+  "dataset_version": "sentinelops_data_v2",
+  "query_mode": "symptom_metric_scope",
+  "splits": [
+    "dev",
+    "locked_test"
+  ],
+  "arms": [
+    "sparse",
+    "hybrid_w0.3",
+    "hybrid_w1.0"
+  ],
+  "top_n": 10,
+  "index_path": "corpus_v2\\generated\\vector_index.sqlite",
+  "vector_backend": "sqlite_vec",
+  "vector_model": "BAAI/bge-small-zh-v1.5",
+  "task_a": {
+    "name": "机制/先例检索（anomaly_case 池；目标同 primary_mechanism_id）",
+    "fresh_retrieval": true,
+    "n_total": 360,
+    "by_split": {
+      "dev": {
+        "sparse": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.2167,
+          "any_same_mechanism@5": 0.6833,
+          "any_same_mechanism@10": 0.8,
+          "precision@5": 0.1767,
+          "precision@10": 0.165,
+          "same_family@5": 0.9167,
+          "mrr@10": 0.378,
+          "avg_latency_ms": 75.7,
+          "p95_latency_ms": 94.0,
+          "vector_used_all": false
+        },
+        "hybrid_w0.3": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.2167,
+          "any_same_mechanism@5": 0.6833,
+          "any_same_mechanism@10": 0.85,
+          "precision@5": 0.1867,
+          "precision@10": 0.18,
+          "same_family@5": 0.9,
+          "mrr@10": 0.3867,
+          "avg_latency_ms": 115.5,
+          "p95_latency_ms": 134.1,
+          "vector_used_all": true
+        },
+        "hybrid_w1.0": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.1667,
+          "any_same_mechanism@5": 0.7,
+          "any_same_mechanism@10": 0.8833,
+          "precision@5": 0.1867,
+          "precision@10": 0.1967,
+          "same_family@5": 0.9,
+          "mrr@10": 0.3603,
+          "avg_latency_ms": 109.6,
+          "p95_latency_ms": 131.9,
+          "vector_used_all": true
+        }
+      },
+      "locked_test": {
+        "sparse": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.1667,
+          "any_same_mechanism@5": 0.8167,
+          "any_same_mechanism@10": 0.9667,
+          "precision@5": 0.23,
+          "precision@10": 0.2233,
+          "same_family@5": 0.9667,
+          "mrr@10": 0.4065,
+          "avg_latency_ms": 80.3,
+          "p95_latency_ms": 103.4,
+          "vector_used_all": false
+        },
+        "hybrid_w0.3": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.1833,
+          "any_same_mechanism@5": 0.8333,
+          "any_same_mechanism@10": 0.9833,
+          "precision@5": 0.24,
+          "precision@10": 0.23,
+          "same_family@5": 0.9667,
+          "mrr@10": 0.4298,
+          "avg_latency_ms": 110.3,
+          "p95_latency_ms": 133.7,
+          "vector_used_all": true
+        },
+        "hybrid_w1.0": {
+          "n": 60,
+          "pool_size_mean": 259,
+          "target_same_mechanism_mean": 15,
+          "chance_precision@5": 0.0579,
+          "chance_any@5": 0.2597,
+          "chance_any@10": 0.4553,
+          "chance_mrr@10": 0.1497,
+          "any_same_mechanism@1": 0.2,
+          "any_same_mechanism@5": 0.9,
+          "any_same_mechanism@10": 1,
+          "precision@5": 0.2633,
+          "precision@10": 0.2533,
+          "same_family@5": 0.9833,
+          "mrr@10": 0.4513,
+          "avg_latency_ms": 110.7,
+          "p95_latency_ms": 132.4,
+          "vector_used_all": true
+        }
+      }
+    },
+    "overall": {
+      "sparse": {
+        "n": 120,
+        "pool_size_mean": 259,
+        "target_same_mechanism_mean": 15,
+        "chance_precision@5": 0.0579,
+        "chance_any@5": 0.2597,
+        "chance_any@10": 0.4553,
+        "chance_mrr@10": 0.1497,
+        "any_same_mechanism@1": 0.1917,
+        "any_same_mechanism@5": 0.75,
+        "any_same_mechanism@10": 0.8833,
+        "precision@5": 0.2033,
+        "precision@10": 0.1942,
+        "same_family@5": 0.9417,
+        "mrr@10": 0.3922,
+        "avg_latency_ms": 78.0,
+        "p95_latency_ms": 102.0,
+        "vector_used_all": false
+      },
+      "hybrid_w0.3": {
+        "n": 120,
+        "pool_size_mean": 259,
+        "target_same_mechanism_mean": 15,
+        "chance_precision@5": 0.0579,
+        "chance_any@5": 0.2597,
+        "chance_any@10": 0.4553,
+        "chance_mrr@10": 0.1497,
+        "any_same_mechanism@1": 0.2,
+        "any_same_mechanism@5": 0.7583,
+        "any_same_mechanism@10": 0.9167,
+        "precision@5": 0.2133,
+        "precision@10": 0.205,
+        "same_family@5": 0.9333,
+        "mrr@10": 0.4083,
+        "avg_latency_ms": 112.9,
+        "p95_latency_ms": 134.1,
+        "vector_used_all": true
+      },
+      "hybrid_w1.0": {
+        "n": 120,
+        "pool_size_mean": 259,
+        "target_same_mechanism_mean": 15,
+        "chance_precision@5": 0.0579,
+        "chance_any@5": 0.2597,
+        "chance_any@10": 0.4553,
+        "chance_mrr@10": 0.1497,
+        "any_same_mechanism@1": 0.1833,
+        "any_same_mechanism@5": 0.8,
+        "any_same_mechanism@10": 0.9417,
+        "precision@5": 0.225,
+        "precision@10": 0.225,
+        "same_family@5": 0.9417,
+        "mrr@10": 0.4058,
+        "avg_latency_ms": 110.2,
+        "p95_latency_ms": 132.1,
+        "vector_used_all": true
+      }
+    },
+    "paired_vs_sparse": {
+      "dev": {
+        "hybrid_w0.3 - sparse": {
+          "any_same_mechanism@5": {
+            "n": 60,
+            "delta": 0.0,
+            "ci95_low": -0.05,
+            "ci95_high": 0.05,
+            "positive_cases": 1,
+            "negative_cases": 1
+          },
+          "precision@5": {
+            "n": 60,
+            "delta": 0.01,
+            "ci95_low": -0.0067,
+            "ci95_high": 0.0267,
+            "positive_cases": 5,
+            "negative_cases": 2
+          },
+          "mrr@10": {
+            "n": 60,
+            "delta": 0.0087,
+            "ci95_low": -0.0035,
+            "ci95_high": 0.0221,
+            "positive_cases": 10,
+            "negative_cases": 8
+          }
+        },
+        "hybrid_w1.0 - sparse": {
+          "any_same_mechanism@5": {
+            "n": 60,
+            "delta": 0.0167,
+            "ci95_low": -0.05,
+            "ci95_high": 0.1,
+            "positive_cases": 3,
+            "negative_cases": 2
+          },
+          "precision@5": {
+            "n": 60,
+            "delta": 0.01,
+            "ci95_low": -0.01,
+            "ci95_high": 0.0333,
+            "positive_cases": 7,
+            "negative_cases": 4
+          },
+          "mrr@10": {
+            "n": 60,
+            "delta": -0.0177,
+            "ci95_low": -0.0612,
+            "ci95_high": 0.0176,
+            "positive_cases": 18,
+            "negative_cases": 14
+          }
+        }
+      },
+      "locked_test": {
+        "hybrid_w0.3 - sparse": {
+          "any_same_mechanism@5": {
+            "n": 60,
+            "delta": 0.0167,
+            "ci95_low": -0.05,
+            "ci95_high": 0.0833,
+            "positive_cases": 3,
+            "negative_cases": 2
+          },
+          "precision@5": {
+            "n": 60,
+            "delta": 0.01,
+            "ci95_low": -0.01,
+            "ci95_high": 0.03,
+            "positive_cases": 6,
+            "negative_cases": 3
+          },
+          "mrr@10": {
+            "n": 60,
+            "delta": 0.0234,
+            "ci95_low": -0.0188,
+            "ci95_high": 0.0661,
+            "positive_cases": 19,
+            "negative_cases": 6
+          }
+        },
+        "hybrid_w1.0 - sparse": {
+          "any_same_mechanism@5": {
+            "n": 60,
+            "delta": 0.0833,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1667,
+            "positive_cases": 6,
+            "negative_cases": 1
+          },
+          "precision@5": {
+            "n": 60,
+            "delta": 0.0333,
+            "ci95_low": 0.0067,
+            "ci95_high": 0.06,
+            "positive_cases": 14,
+            "negative_cases": 3
+          },
+          "mrr@10": {
+            "n": 60,
+            "delta": 0.0448,
+            "ci95_low": -0.0009,
+            "ci95_high": 0.0928,
+            "positive_cases": 22,
+            "negative_cases": 8
+          }
+        }
+      }
+    }
+  },
+  "task_b": {
+    "name": "证据类型覆盖与范围合规（旧 evidence trace 事后重评）",
+    "fresh_retrieval": false,
+    "trace_source": "eval\\rag_cards_v2_metrics.jsonl",
+    "note": "post-hoc reanalysis of old top10 traces；不是新检索跑分；旧报告原样保留。",
+    "n_total": 360,
+    "by_split": {
+      "dev": {
+        "sparse": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.0667,
+          "old_exact_full_set@5": 0.0167,
+          "any_target_type@5": 0.25,
+          "any_target_type@10": 0.3667,
+          "all_target_types@5": 0.1667,
+          "all_target_types@10": 0.2167,
+          "target_type_recall@10": 0.2917,
+          "scope_match_rate@5": 0.8667,
+          "scope_match_rate@10": 0.73
+        },
+        "hybrid_w0.3": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.05,
+          "old_exact_full_set@5": 0.0,
+          "any_target_type@5": 0.2667,
+          "any_target_type@10": 0.4,
+          "all_target_types@5": 0.2,
+          "all_target_types@10": 0.25,
+          "target_type_recall@10": 0.325,
+          "scope_match_rate@5": 0.87,
+          "scope_match_rate@10": 0.73
+        },
+        "hybrid_w1.0": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.05,
+          "old_exact_full_set@5": 0.0,
+          "any_target_type@5": 0.3667,
+          "any_target_type@10": 0.5833,
+          "all_target_types@5": 0.2333,
+          "all_target_types@10": 0.3667,
+          "target_type_recall@10": 0.475,
+          "scope_match_rate@5": 0.8767,
+          "scope_match_rate@10": 0.7817
+        }
+      },
+      "locked_test": {
+        "sparse": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.0667,
+          "old_exact_full_set@5": 0.0,
+          "any_target_type@5": 0.2833,
+          "any_target_type@10": 0.3333,
+          "all_target_types@5": 0.1833,
+          "all_target_types@10": 0.2,
+          "target_type_recall@10": 0.2667,
+          "scope_match_rate@5": 0.92,
+          "scope_match_rate@10": 0.7383
+        },
+        "hybrid_w0.3": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.0667,
+          "old_exact_full_set@5": 0.0,
+          "any_target_type@5": 0.3,
+          "any_target_type@10": 0.4,
+          "all_target_types@5": 0.1833,
+          "all_target_types@10": 0.2667,
+          "target_type_recall@10": 0.3333,
+          "scope_match_rate@5": 0.9167,
+          "scope_match_rate@10": 0.7383
+        },
+        "hybrid_w1.0": {
+          "n": 60,
+          "old_exact_any_ref@5": 0.0667,
+          "old_exact_full_set@5": 0.0,
+          "any_target_type@5": 0.4333,
+          "any_target_type@10": 0.6333,
+          "all_target_types@5": 0.3167,
+          "all_target_types@10": 0.4833,
+          "target_type_recall@10": 0.5583,
+          "scope_match_rate@5": 0.9033,
+          "scope_match_rate@10": 0.77
+        }
+      }
+    }
+  },
+  "notes": [
+    "知识库/检索工具当前 corpus_v2 有 4,183 docs（含 260 anomaly_case、3,898 evidence_doc）。本报告 Task A 用 anomaly_case 池，Task B 重评旧 evidence_doc 检索 trace。",
+    "Task A 仅检索层，不能证明根因诊断正确；同机制目标来自离线 GT，不在 query/特征中使用。",
+    "Task B 是 post-hoc 覆盖口径重评；top-k 与旧报告完全一致，未重跑检索。",
+    "locked_test 为复用验证集；单轮；未做线上流量/人工评估；不外推为生产效果或统计显著性结论。",
+    "案例卡池 260 的向量时延不能与 3,898 证据池（旧 hybrid 1.8–1.95s）直接比较。"
+  ]
+}

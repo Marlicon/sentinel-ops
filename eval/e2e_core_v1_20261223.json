@@ -1,0 +1,43 @@
+{
+  "kind": "browser_e2e_core_v1",
+  "status": "ok",
+  "generated_at": "2026-12-23T12:22:00+08:00",
+  "command": "cd e2e && npm test (node e2e/run.mjs)",
+  "run_dir": "e2e/.tmp/run-20261223042159",
+  "result": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "duration_seconds": 32.5,
+    "worker_count": 1,
+    "repeatability": "同一套件连续两次全量运行均 7/7 通过（38.6s / 32.5s）"
+  },
+  "environment": {
+    "browser": "Microsoft Edge headless via Playwright Test (channel=msedge)",
+    "frontend": "Vite dev server, real Vue app (routes, auth store, API client, SSE parsing)",
+    "backend": "real FastAPI app on isolated temp DBs; auth required; CSRF/RBAC/checkpoint/SSE/actions/experience service are real",
+    "stubs": [
+      "mock_project_one.py: project-one /api/v1/auth/login only (demo-only accounts)",
+      "mock_llm.py: OpenAI-compatible /v1/chat/completions scripted Router + fetch_evidence_doc + create_ticket_draft + final text",
+      "fixtures/incoming_events.jsonl + incoming_outcomes.jsonl: one incremental refresh fixture (CASE-901 + 10 outcomes)"
+    ],
+    "isolation": "all mutable DBs under e2e/.tmp/run-*; data/experience/experience.sqlite and dev data untouched"
+  },
+  "cases": [
+    {"id": "E1-1", "file": "e2e/tests/auth-rbac.spec.ts", "name": "未登录访问受保护页面跳转登录；错误口令不能登录", "status": "passed"},
+    {"id": "E1-2", "file": "e2e/tests/auth-rbac.spec.ts", "name": "OPS 登录后可见管理入口并进入经验页；退出后受保护路由再次被拦截", "status": "passed"},
+    {"id": "E1-3", "file": "e2e/tests/auth-rbac.spec.ts", "name": "非 OPS 角色（客户经理）可用 Chat，但经验管理写操作被后端拒绝", "status": "passed"},
+    {"id": "E1-4", "file": "e2e/tests/auth-rbac.spec.ts", "name": "四角色 API 矩阵：仅 OPS_ADMIN 可 rebuild；缺 CSRF/未登录分别 403/401", "status": "passed"},
+    {"id": "E2-1", "file": "e2e/tests/chat-hitl.spec.ts", "name": "批准路径：审批前不落写操作；批准后仅提交一次；刷新后仍为已批准终态", "status": "passed"},
+    {"id": "E2-2", "file": "e2e/tests/chat-hitl.spec.ts", "name": "拒绝路径：草案被拒绝为终态；不产生写回；刷新后仍可见拒绝说明", "status": "passed"},
+    {"id": "E3-1", "file": "e2e/tests/experience.spec.ts", "name": "重建不覆盖 draft；编辑并发布；Agent active 切换；停用与回滚审计可追溯", "status": "passed"}
+  ],
+  "not_covered": [
+    "real project-one full-stack (MySQL/Redis, query_database tool selection, project-one write-back / remediation)",
+    "report generation + DOCX/Markdown export via chat tool",
+    "remediation / contracts / knowledge browser flows",
+    "MCP real SDK client, model timeout/cancel/recovery, multi-worker, cross-browser/mobile",
+    "real LLM output quality (kept in offline eval, not asserted in E2E)"
+  ],
+  "evidence_note": "E2E 使用确定性桩模型与桩项目一登录，验证的是真实前端 + 真实后端编排/权限/状态持久化；不应当作真实模型质量或真实项目一联调证据。"
+}

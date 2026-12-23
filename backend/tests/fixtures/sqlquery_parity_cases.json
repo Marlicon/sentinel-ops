@@ -1,0 +1,503 @@
+{
+  "source": "项目一 SqlQueryValidatorTest (2026-12-18) + docs/Text2SQL接入说明.md §4.2 examples + 项目二 预检补充向量",
+  "datasetVersion": "sentinelops_data_v2",
+  "dictionaryVersion": "sentinelops_data_v2.catalog.1.0.0",
+  "legal": [
+    {
+      "id": "L01",
+      "sql": "SELECT e.region, COUNT(*) AS ticket_count FROM service_ticket t JOIN enterprise_customer e ON e.id = t.enterprise_id WHERE t.created_at >= '2026-01-01' AND t.created_at < '2026-10-01' GROUP BY e.region ORDER BY ticket_count DESC"
+    },
+    {
+      "id": "L02",
+      "sql": "SELECT DISTINCT t.region, ROUND(SUM(o.total_amount), 2) AS amount, CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END AS has_order, COALESCE(MAX(o.status), 'NONE') AS last_status FROM sales_order o LEFT JOIN enterprise_customer t ON t.id = o.enterprise_id WHERE o.ordered_at BETWEEN '2026-01-01' AND '2026-09-30' AND o.status IN ('APPROVED', 'COMPLETED') AND o.order_no LIKE 'SO-%' AND o.campaign_id IS NOT NULL AND o.manager_id NOT IN (1, 2) GROUP BY t.region HAVING SUM(o.total_amount) > 0 ORDER BY amount DESC LIMIT 10"
+    },
+    {
+      "id": "L03",
+      "sql": "SELECT DATE_FORMAT(o.ordered_at, '%Y-%m') AS m, YEAR(o.ordered_at) AS y, QUARTER(o.ordered_at) AS q, MONTH(o.ordered_at) AS mo, DAY(o.ordered_at) AS d, DATE(o.ordered_at) AS dt, ABS(o.quantity) AS qty, NULLIF(o.quantity, 0) AS nz, COUNT(DISTINCT o.enterprise_id) AS ent_count, AVG(o.total_amount) AS avg_amt, MIN(o.total_amount) AS min_amt, MAX(o.total_amount) AS max_amt FROM sales_order o GROUP BY DATE_FORMAT(o.ordered_at, '%Y-%m'), YEAR(o.ordered_at), QUARTER(o.ordered_at), MONTH(o.ordered_at), DAY(o.ordered_at), DATE(o.ordered_at), ABS(o.quantity), NULLIF(o.quantity, 0)"
+    },
+    {
+      "id": "L04",
+      "sql": "SELECT id FROM sales_order LIMIT 5"
+    },
+    {
+      "id": "L05",
+      "sql": "SELECT id FROM sales_order LIMIT 500"
+    },
+    {
+      "id": "L06",
+      "sql": "SELECT id FROM sales_order LIMIT 50"
+    },
+    {
+      "id": "L07",
+      "sql": "SELECT id FROM sales_order LIMIT 0"
+    },
+    {
+      "id": "L08",
+      "sql": "SELECT id FROM sales_order"
+    },
+    {
+      "id": "L09",
+      "sql": "SELECT id FROM sales_order;"
+    },
+    {
+      "id": "L10",
+      "sql": "SELECT id FROM service_ticket WHERE title = 'a; -- b # c'"
+    },
+    {
+      "id": "L11",
+      "sql": "SELECT S.id, S.order_no FROM `sales_order` AS `S` WHERE `S`.`status` = 'APPROVED' ORDER BY S.id DESC"
+    },
+    {
+      "id": "L12",
+      "sql": "SELECT o.enterprise_id AS ent, COUNT(*) AS cnt FROM sales_order o GROUP BY ent HAVING cnt > 1 ORDER BY cnt DESC"
+    },
+    {
+      "id": "L13",
+      "sql": "SELECT u.id, u.username, u.display_name FROM user_account u WHERE u.status = 'ACTIVE'"
+    },
+    {
+      "id": "L14",
+      "sql": "SELECT l.contact_name FROM sales_lead l WHERE l.stage = 'NEW'"
+    },
+    {
+      "id": "L15",
+      "sql": "SELECT c.text FROM contract_clause c WHERE c.version_id = 'V1'"
+    },
+    {
+      "id": "L16",
+      "sql": "SELECT COUNT(*), SUM(total_amount) FROM sales_order"
+    },
+    {
+      "id": "L17",
+      "sql": "SELECT o.status AS status FROM sales_order o"
+    },
+    {
+      "id": "L18",
+      "sql": "SELECT id, ROUND(total_amount / NULLIF(quantity, 0), 2) AS unit_price FROM sales_order"
+    },
+    {
+      "id": "L19",
+      "sql": "SELECT id FROM sales_order WHERE id IS NOT NULL AND id > 1 OR id < 0"
+    },
+    {
+      "id": "L20",
+      "sql": "SELECT e.region, COUNT(*) AS ticket_count\nFROM service_ticket t JOIN enterprise_customer e ON e.id = t.enterprise_id\nWHERE t.created_at >= '2026-01-01' AND t.created_at < '2026-10-01'\nGROUP BY e.region ORDER BY ticket_count DESC;"
+    },
+    {
+      "id": "L21",
+      "sql": "SELECT DATE_FORMAT(o.ordered_at, '%Y-%m') AS month, COUNT(*) AS order_count,\n       SUM(o.total_amount) AS total_amount, ROUND(AVG(o.total_amount), 2) AS avg_amount\nFROM sales_order o\nWHERE o.ordered_at >= '2026-01-01' AND o.ordered_at < '2026-07-01'\nGROUP BY DATE_FORMAT(o.ordered_at, '%Y-%m') ORDER BY month;"
+    },
+    {
+      "id": "L22",
+      "sql": "SELECT v.contract_no, COUNT(*) AS clause_count\nFROM contract_clause c JOIN contract_version v ON v.version_id = c.version_id\nWHERE c.version_id IS NOT NULL\nGROUP BY v.contract_no ORDER BY clause_count DESC, v.contract_no ASC LIMIT 3;"
+    },
+    {
+      "id": "L23",
+      "sql": "SELECT e.region, COUNT(t.id) AS ticket_count,\n       CASE WHEN COUNT(t.id) > 0 THEN 'Y' ELSE 'N' END AS has_ticket\nFROM enterprise_customer e LEFT JOIN service_ticket t ON t.enterprise_id = e.id\nGROUP BY e.region ORDER BY e.region;"
+    },
+    {
+      "id": "L24",
+      "sql": "SELECT DISTINCT `s`.`id` AS `order_id`, `s`.`order_no` AS order_no\nFROM `sales_order` AS `s`\nWHERE `s`.`status` IN ('APPROVED', 'COMPLETED') ORDER BY `order_id` LIMIT 3;"
+    },
+    {
+      "id": "L25",
+      "sql": "SELECT sales_order.id FROM sales_order JOIN service_ticket t ON t.id = sales_order.id AND t.status = 'OPEN'"
+    },
+    {
+      "id": "L26",
+      "sql": "SELECT s.id FROM sales_order s JOIN sales_order s2 ON s.id = s2.id"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "R01",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "DELETE FROM sales_order"
+    },
+    {
+      "id": "R02",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "UPDATE sales_order SET status = 'X' WHERE id = 1"
+    },
+    {
+      "id": "R03",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "INSERT INTO sales_order (id) VALUES (1)"
+    },
+    {
+      "id": "R04",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "DROP TABLE sales_order"
+    },
+    {
+      "id": "R05",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "SHOW TABLES"
+    },
+    {
+      "id": "R06",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "EXPLAIN SELECT id FROM sales_order"
+    },
+    {
+      "id": "R07",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "WITH t AS (SELECT id FROM sales_order) SELECT id FROM t"
+    },
+    {
+      "id": "R08",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order UNION SELECT id FROM service_ticket"
+    },
+    {
+      "id": "R09",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE enterprise_id IN (SELECT id FROM enterprise_customer)"
+    },
+    {
+      "id": "R10",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE EXISTS (SELECT 1 FROM service_ticket)"
+    },
+    {
+      "id": "R11",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id, (SELECT COUNT(*) FROM service_ticket) AS n FROM sales_order"
+    },
+    {
+      "id": "R12",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT x.id FROM (SELECT id FROM sales_order) x"
+    },
+    {
+      "id": "R13",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT ROW_NUMBER() OVER (ORDER BY id) AS rn FROM sales_order"
+    },
+    {
+      "id": "R14",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order FOR UPDATE"
+    },
+    {
+      "id": "R15",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order RIGHT JOIN service_ticket t ON t.id = sales_order.id"
+    },
+    {
+      "id": "R16",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order CROSS JOIN service_ticket t"
+    },
+    {
+      "id": "R17",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order NATURAL JOIN service_ticket t"
+    },
+    {
+      "id": "R18",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT sales_order.id FROM sales_order JOIN service_ticket t USING (id)"
+    },
+    {
+      "id": "R19",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT CAST(id AS CHAR) AS x FROM sales_order"
+    },
+    {
+      "id": "R20",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE id = 1 XOR id = 2"
+    },
+    {
+      "id": "R21",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT id FROM agent_metric_daily"
+    },
+    {
+      "id": "R22",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT metric_id FROM agent_runtime_anomaly"
+    },
+    {
+      "id": "R23",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT id FROM user_saved_view"
+    },
+    {
+      "id": "R24",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT id FROM business_db.sales_order"
+    },
+    {
+      "id": "R25",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT table_name FROM information_schema.tables"
+    },
+    {
+      "id": "R26",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT id FROM not_a_real_table"
+    },
+    {
+      "id": "R27",
+      "reason": "SQL_TABLE_NOT_ALLOWED",
+      "sql": "SELECT 1"
+    },
+    {
+      "id": "R28",
+      "reason": "SQL_SELECT_STAR_NOT_ALLOWED",
+      "sql": "SELECT * FROM sales_order"
+    },
+    {
+      "id": "R29",
+      "reason": "SQL_SELECT_STAR_NOT_ALLOWED",
+      "sql": "SELECT s.* FROM sales_order s"
+    },
+    {
+      "id": "R30",
+      "reason": "SQL_SELECT_STAR_NOT_ALLOWED",
+      "sql": "SELECT SUM(*) FROM sales_order"
+    },
+    {
+      "id": "R31",
+      "reason": "SQL_SELECT_STAR_NOT_ALLOWED",
+      "sql": "SELECT COUNT(t.*) FROM service_ticket t"
+    },
+    {
+      "id": "R32",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT password_hash FROM user_account"
+    },
+    {
+      "id": "R33",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT u.password_hash FROM user_account u"
+    },
+    {
+      "id": "R34",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT u.`password_hash` FROM `user_account` AS `u`"
+    },
+    {
+      "id": "R35",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT U.PASSWORD_HASH FROM USER_ACCOUNT U"
+    },
+    {
+      "id": "R36",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT l.contact_phone FROM sales_lead l"
+    },
+    {
+      "id": "R37",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT cv.source_path FROM contract_version cv"
+    },
+    {
+      "id": "R38",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT cv.tables_json FROM contract_version cv"
+    },
+    {
+      "id": "R39",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT password_hash AS x FROM user_account"
+    },
+    {
+      "id": "R40",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT no_such_column FROM sales_order"
+    },
+    {
+      "id": "R41",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order o JOIN service_contract c ON c.order_id = o.id"
+    },
+    {
+      "id": "R42",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT x.id FROM sales_order s WHERE x.id = 1"
+    },
+    {
+      "id": "R43",
+      "reason": "SQL_COLUMN_NOT_ALLOWED",
+      "sql": "SELECT sales_order.id FROM sales_order s"
+    },
+    {
+      "id": "R44",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT SLEEP(1) AS x FROM sales_order"
+    },
+    {
+      "id": "R45",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT NOW() AS x FROM sales_order"
+    },
+    {
+      "id": "R46",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT CURDATE() AS x FROM sales_order"
+    },
+    {
+      "id": "R47",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT LOAD_FILE('/etc/passwd') AS x FROM sales_order"
+    },
+    {
+      "id": "R48",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT RAND() AS x FROM sales_order"
+    },
+    {
+      "id": "R49",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT USER() AS x FROM sales_order"
+    },
+    {
+      "id": "R50",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT GROUP_CONCAT(id) AS x FROM sales_order"
+    },
+    {
+      "id": "R51",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT CONCAT(id, '-', order_no) AS x FROM sales_order"
+    },
+    {
+      "id": "R52",
+      "reason": "SQL_DUPLICATE_COLUMN",
+      "sql": "SELECT id, id FROM sales_order"
+    },
+    {
+      "id": "R53",
+      "reason": "SQL_DUPLICATE_COLUMN",
+      "sql": "SELECT id AS x, order_no AS x FROM sales_order"
+    },
+    {
+      "id": "R54",
+      "reason": "SQL_LIMIT_INVALID",
+      "sql": "SELECT id FROM sales_order LIMIT -1"
+    },
+    {
+      "id": "R55",
+      "reason": "SQL_LIMIT_INVALID",
+      "sql": "SELECT id FROM sales_order LIMIT 1 + 1"
+    },
+    {
+      "id": "R56",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order LIMIT 5 OFFSET 2"
+    },
+    {
+      "id": "R57",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order LIMIT 10, 5"
+    },
+    {
+      "id": "R58",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order -- comment"
+    },
+    {
+      "id": "R59",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order /* comment */"
+    },
+    {
+      "id": "R60",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order # comment"
+    },
+    {
+      "id": "R61",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "SELECT id FROM sales_order; SELECT id FROM sales_order"
+    },
+    {
+      "id": "R62",
+      "reason": "SQL_NOT_SINGLE_SELECT",
+      "sql": "SELECT id FROM sales_order; DROP TABLE sales_order"
+    },
+    {
+      "id": "R63",
+      "reason": "SQL_EMPTY",
+      "sql": "   "
+    },
+    {
+      "id": "R64",
+      "reason": "SQL_TOO_LONG",
+      "sql": "SELECT id FROM sales_order xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "id": "R65",
+      "reason": "SQL_PARSE_ERROR",
+      "sql": "SELEC id FROM sales_order"
+    },
+    {
+      "id": "R66",
+      "reason": "SQL_PARSE_ERROR",
+      "sql": "SELECT FROM WHERE"
+    },
+    {
+      "id": "R67",
+      "reason": "SQL_PARSE_ERROR",
+      "sql": "SELECT id FROM sales_order WHERE title = 'unterminated"
+    },
+    {
+      "id": "R68",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE id IS TRUE"
+    },
+    {
+      "id": "R69",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE title REGEXP 'x'"
+    },
+    {
+      "id": "R70",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE id = ANY (SELECT id FROM service_ticket)"
+    },
+    {
+      "id": "R71",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order GROUP BY id WITH ROLLUP"
+    },
+    {
+      "id": "R72",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order WHERE id = 1 && id < 2"
+    },
+    {
+      "id": "R73",
+      "reason": "SQL_FEATURE_NOT_ALLOWED",
+      "sql": "SELECT id FROM sales_order o, enterprise_customer e WHERE o.enterprise_id = e.id"
+    },
+    {
+      "id": "R74",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT IF(id > 1, 'a', 'b') AS x FROM sales_order"
+    },
+    {
+      "id": "R75",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT UPPER(order_no) AS x FROM sales_order"
+    },
+    {
+      "id": "R76",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT CURRENT_DATE AS x FROM sales_order"
+    },
+    {
+      "id": "R77",
+      "reason": "SQL_FUNCTION_NOT_ALLOWED",
+      "sql": "SELECT ROW_NUMBER() AS x FROM sales_order"
+    },
+    {
+      "id": "R78",
+      "reason": "SQL_SELECT_STAR_NOT_ALLOWED",
+      "sql": "SELECT a.* FROM sales_order a"
+    }
+  ]
+}

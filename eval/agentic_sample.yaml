@@ -1,0 +1,33 @@
+# agentic 评测固定样本（sentinelops_data_v1 重抽：5 族 × 4 条 = 20 条）
+#
+# 抽样规则在任何 v1 评测运行前由 scripts/build_v1_agentic_sample.py 固定：
+#   - 5 个根因族每族 4 条，覆盖 4 个变体轴（每族按族名序轮换留出一个轴不选）；
+#   - 每个轴按 medium/easy/hard/medium 难度目标取 case_id 最小的一条；
+#   - 每条 case 仍跑 in_distribution / out_of_distribution 两个 split。
+# 旧的 agentic_sample（CASE-001..045）属于 pre_v1 口径，已归档到 eval/pre_v1/。
+name: agentic_v1_stratified
+created_at: "2026-12-21"
+method: "5 族 × 4 轴，轴内按难度目标循环取 case_id 最小；见 scripts/build_v1_agentic_sample.py"
+per_family: 4
+splits: [in_distribution, out_of_distribution]
+case_ids:
+  - CASE-138  # CAMPAIGN_EXPIRY dimension_mask medium
+  - CASE-149  # CAMPAIGN_EXPIRY precedent_availability easy
+  - CASE-148  # CAMPAIGN_EXPIRY propagation_depth hard
+  - CASE-110  # CAMPAIGN_EXPIRY window_overlap medium
+  - CASE-129  # CONTRACT_RISK companion_noise easy
+  - CASE-120  # CONTRACT_RISK precedent_availability easy
+  - CASE-103  # CONTRACT_RISK propagation_depth hard
+  - CASE-146  # CONTRACT_RISK window_overlap medium
+  - CASE-114  # FIRMWARE_ONBOARDING companion_noise medium
+  - CASE-121  # FIRMWARE_ONBOARDING dimension_mask medium
+  - CASE-150  # FIRMWARE_ONBOARDING propagation_depth hard
+  - CASE-115  # FIRMWARE_ONBOARDING window_overlap medium
+  - CASE-126  # SATISFACTION_DROP companion_noise medium
+  - CASE-104  # SATISFACTION_DROP dimension_mask easy
+  - CASE-108  # SATISFACTION_DROP precedent_availability hard
+  - CASE-111  # SATISFACTION_DROP window_overlap hard
+  - CASE-105  # SLA_BREACH companion_noise easy
+  - CASE-102  # SLA_BREACH dimension_mask easy
+  - CASE-109  # SLA_BREACH precedent_availability hard
+  - CASE-117  # SLA_BREACH propagation_depth medium

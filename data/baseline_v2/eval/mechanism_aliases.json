@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "aliases": {
+    "FW_RELEASE_REGRESSION": [
+      "FW_RELEASE_REGRESSION",
+      "fw_release_regression"
+    ],
+    "ONBOARDING_WAVE": [
+      "ONBOARDING_WAVE",
+      "onboarding_wave"
+    ],
+    "CARE_CALLBACK_WAVE": [
+      "CARE_CALLBACK_WAVE",
+      "care_callback_wave"
+    ],
+    "ASSIGNEE_CAPACITY_OVERFLOW": [
+      "ASSIGNEE_CAPACITY_OVERFLOW",
+      "assignee_capacity_overflow"
+    ],
+    "PRIORITY_MIX_SHIFT": [
+      "PRIORITY_MIX_SHIFT",
+      "priority_mix_shift"
+    ],
+    "CATEGORY_PROCESS_BOTTLENECK": [
+      "CATEGORY_PROCESS_BOTTLENECK",
+      "category_process_bottleneck"
+    ],
+    "RESOLUTION_QUALITY_DECLINE": [
+      "RESOLUTION_QUALITY_DECLINE",
+      "resolution_quality_decline"
+    ],
+    "EXPECTATION_GAP_AFTER_CHANGE": [
+      "EXPECTATION_GAP_AFTER_CHANGE",
+      "expectation_gap_after_change"
+    ],
+    "BACKLOG_WAIT_PENALTY": [
+      "BACKLOG_WAIT_PENALTY",
+      "backlog_wait_penalty"
+    ],
+    "CAMPAIGN_END_WITHOUT_RENEWAL": [
+      "CAMPAIGN_END_WITHOUT_RENEWAL",
+      "campaign_end_without_renewal"
+    ],
+    "PROMO_TRAFFIC_SPILLOVER": [
+      "PROMO_TRAFFIC_SPILLOVER",
+      "promo_traffic_spillover"
+    ],
+    "LEAD_CHANNEL_DROUGHT": [
+      "LEAD_CHANNEL_DROUGHT",
+      "lead_channel_drought"
+    ],
+    "CONTRACT_EXPIRY_WAVE": [
+      "CONTRACT_EXPIRY_WAVE",
+      "contract_expiry_wave"
+    ],
+    "NON_RENEWAL_AT_RISK": [
+      "NON_RENEWAL_AT_RISK",
+      "non_renewal_at_risk"
+    ],
+    "CONTRACT_TERMINATION_WAVE": [
+      "CONTRACT_TERMINATION_WAVE",
+      "contract_termination_wave"
+    ]
+  },
+  "family_aliases": {
+    "FIRMWARE_ONBOARDING": [
+      "FIRMWARE_ONBOARDING",
+      "firmware_onboarding"
+    ],
+    "SLA_BREACH": [
+      "SLA_BREACH",
+      "sla_breach"
+    ],
+    "SATISFACTION_DROP": [
+      "SATISFACTION_DROP",
+      "satisfaction_drop"
+    ],
+    "CAMPAIGN_EXPIRY": [
+      "CAMPAIGN_EXPIRY",
+      "campaign_expiry"
+    ],
+    "CONTRACT_RISK": [
+      "CONTRACT_RISK",
+      "contract_risk"
+    ]
+  },
+  "note": "判分以 mechanism_id 为主；alias 只接受大小写规范化。"
+}

@@ -1,0 +1,1482 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-17T16:21:39",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "backend": "sqlite_vec",
+  "elapsed_seconds": 59.47,
+  "metric_definitions": {
+    "recall@k": "用例 expected 中每个引用单元都在 top-k 中有相关命中块；多跳题要求全部命中",
+    "mrr@10": "第一个相关命中块名次的倒数（top-10 内），多跳题取首个相关命中",
+    "citation_accuracy": "top-1 命中块引用正确：结构化分块要求文档/版本一致、原文区间完整落在期望条款/章节/表格区间内且定位单元一致；定长滑窗无条款定位，按窗口覆盖期望单元区间比例≥0.90 判定；多跳题另要求全部期望在 top-5 内",
+    "doc_version_accuracy": "top-1 命中的文档与版本正确（不要求定位到具体条款），用于区分为「找对文件但引用定位不准」",
+    "version_override_pass_rate": "版本覆盖题中 top-1 引用正确且未命中被覆盖旧版/新版的 forbidden 单元",
+    "scope_violations": "返回命中中越过租户、密级上限、生效日期或文档类型的条数（应为 0）"
+  },
+  "corpus": {
+    "structured": {
+      "backend": "sqlite_vec",
+      "chunk_count": 3351,
+      "document_versions": 74,
+      "by_doc_type": {
+        "contract": 1175,
+        "policy": 2176
+      },
+      "by_tenant": {
+        "default": 1719,
+        "tenant-south": 544,
+        "tenant-finance": 544,
+        "tenant-gov": 544
+      },
+      "sync": {
+        "backend": "sqlite_vec",
+        "index_path": "data\\rag_eval_work\\chunk_index_structured.sqlite",
+        "model": "BAAI/bge-small-zh-v1.5",
+        "dimension": 512,
+        "total": 3351,
+        "added": 0,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 3351,
+        "embedded": 0
+      },
+      "metadata": {
+        "available": true,
+        "backend": "sqlite_vec",
+        "index_path": "data\\rag_eval_work\\chunk_index_structured.sqlite",
+        "chunk_count": 3351,
+        "documents": 74,
+        "model": "BAAI/bge-small-zh-v1.5",
+        "dimension": 512,
+        "vec_version": "v0.1.9"
+      }
+    },
+    "fixed_window": {
+      "backend": "sqlite_vec",
+      "chunk_count": 1519,
+      "document_versions": 74,
+      "by_doc_type": {
+        "contract": 431,
+        "policy": 1088
+      },
+      "by_tenant": {
+        "default": 703,
+        "tenant-south": 272,
+        "tenant-finance": 272,
+        "tenant-gov": 272
+      },
+      "sync": {
+        "backend": "sqlite_vec",
+        "index_path": "data\\rag_eval_work\\chunk_index_fixed_window.sqlite",
+        "model": "BAAI/bge-small-zh-v1.5",
+        "dimension": 512,
+        "total": 1519,
+        "added": 0,
+        "updated": 296,
+        "removed": 0,
+        "unchanged": 1223,
+        "embedded": 296
+      },
+      "metadata": {
+        "available": true,
+        "backend": "sqlite_vec",
+        "index_path": "data\\rag_eval_work\\chunk_index_fixed_window.sqlite",
+        "chunk_count": 1519,
+        "documents": 74,
+        "model": "BAAI/bge-small-zh-v1.5",
+        "dimension": 512,
+        "vec_version": "v0.1.9"
+      }
+    }
+  },
+  "incremental_resync": {
+    "embedded": 0,
+    "unchanged": 3351,
+    "added": 0,
+    "updated": 0,
+    "removed": 0
+  },
+  "cases": {
+    "total": 136,
+    "by_kind": {
+      "clause_fact": 30,
+      "paraphrase": 20,
+      "table_lookup": 10,
+      "version_override": 2,
+      "multi_hop": 2,
+      "policy_version_override": 16,
+      "policy_threshold": 24,
+      "policy_retention": 8,
+      "policy_rule": 8,
+      "policy_section": 8,
+      "policy_table": 8
+    },
+    "by_doc_type": {
+      "contract": 64,
+      "policy": 72
+    },
+    "by_tenant": {
+      "default": 112,
+      "tenant-south": 8,
+      "tenant-finance": 8,
+      "tenant-gov": 8
+    }
+  },
+  "configs": [
+    {
+      "name": "structured_w0.3",
+      "chunking": "structured",
+      "vector_weight": 0.3,
+      "rerank": false,
+      "metrics": {
+        "count": 136,
+        "recall@1": 0.875,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9201,
+        "citation_accuracy": 0.8824,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "by_kind": {
+        "clause_fact": {
+          "count": 30,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "multi_hop": {
+          "count": 2,
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "paraphrase": {
+          "count": 20,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_retention": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_rule": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8264,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_section": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.7951,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 0.875,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_table": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_threshold": {
+          "count": 24,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_version_override": {
+          "count": 16,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.875,
+          "scope_violations": 0
+        },
+        "table_lookup": {
+          "count": 10,
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "version_override": {
+          "count": 2,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.0",
+      "chunking": "structured",
+      "vector_weight": 0.0,
+      "rerank": false,
+      "metrics": {
+        "count": 136,
+        "recall@1": 0.8824,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9234,
+        "citation_accuracy": 0.8897,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "by_kind": {
+        "clause_fact": {
+          "count": 30,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "multi_hop": {
+          "count": 2,
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "paraphrase": {
+          "count": 20,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_retention": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_rule": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_section": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.7889,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 0.875,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_table": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_threshold": {
+          "count": 24,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_version_override": {
+          "count": 16,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.875,
+          "scope_violations": 0
+        },
+        "table_lookup": {
+          "count": 10,
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "version_override": {
+          "count": 2,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w1.0",
+      "chunking": "structured",
+      "vector_weight": 1.0,
+      "rerank": false,
+      "metrics": {
+        "count": 136,
+        "recall@1": 0.9118,
+        "recall@5": 0.9853,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9452,
+        "citation_accuracy": 0.9191,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "by_kind": {
+        "clause_fact": {
+          "count": 30,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "multi_hop": {
+          "count": 2,
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "paraphrase": {
+          "count": 20,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_retention": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_rule": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.8438,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_section": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8055,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 0.875,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_table": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_threshold": {
+          "count": 24,
+          "recall@1": 0.875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9021,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_version_override": {
+          "count": 16,
+          "recall@1": 0.875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9062,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.875,
+          "scope_violations": 0
+        },
+        "table_lookup": {
+          "count": 10,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "version_override": {
+          "count": 2,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.3_rerank",
+      "chunking": "structured",
+      "vector_weight": 0.3,
+      "rerank": true,
+      "metrics": {
+        "count": 136,
+        "recall@1": 0.9779,
+        "recall@5": 0.9926,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9945,
+        "citation_accuracy": 0.9853,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0
+      },
+      "by_kind": {
+        "clause_fact": {
+          "count": 30,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "multi_hop": {
+          "count": 2,
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "paraphrase": {
+          "count": 20,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_retention": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_rule": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_section": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9062,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 0.875,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_table": {
+          "count": 8,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_threshold": {
+          "count": 24,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_version_override": {
+          "count": 16,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        },
+        "table_lookup": {
+          "count": 10,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "version_override": {
+          "count": 2,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_w0.3",
+      "chunking": "fixed_window",
+      "vector_weight": 0.3,
+      "rerank": false,
+      "metrics": {
+        "count": 136,
+        "recall@1": 0.5294,
+        "recall@5": 0.5735,
+        "recall@10": 0.5735,
+        "mrr@10": 0.5551,
+        "citation_accuracy": 0.5441,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.3333,
+        "scope_violations": 0
+      },
+      "by_kind": {
+        "clause_fact": {
+          "count": 30,
+          "recall@1": 0.7,
+          "recall@5": 0.8,
+          "recall@10": 0.8,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.7333,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "multi_hop": {
+          "count": 2,
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr@10": 0.5,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "paraphrase": {
+          "count": 20,
+          "recall@1": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_retention": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_rule": {
+          "count": 8,
+          "recall@1": 0.625,
+          "recall@5": 0.625,
+          "recall@10": 0.625,
+          "mrr@10": 0.625,
+          "citation_accuracy": 0.625,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_section": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 0.875,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_table": {
+          "count": 8,
+          "recall@1": 0.625,
+          "recall@5": 0.625,
+          "recall@10": 0.625,
+          "mrr@10": 0.625,
+          "citation_accuracy": 0.625,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_threshold": {
+          "count": 24,
+          "recall@1": 0.1667,
+          "recall@5": 0.25,
+          "recall@10": 0.25,
+          "mrr@10": 0.2083,
+          "citation_accuracy": 0.1667,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "policy_version_override": {
+          "count": 16,
+          "recall@1": 0.25,
+          "recall@5": 0.25,
+          "recall@10": 0.25,
+          "mrr@10": 0.25,
+          "citation_accuracy": 0.25,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.25,
+          "scope_violations": 0
+        },
+        "table_lookup": {
+          "count": 10,
+          "recall@1": 0.4,
+          "recall@5": 0.4,
+          "recall@10": 0.4,
+          "mrr@10": 0.4,
+          "citation_accuracy": 0.4,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0
+        },
+        "version_override": {
+          "count": 2,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0
+        }
+      }
+    }
+  ],
+  "ablation": {
+    "chunking": {
+      "structured": {
+        "count": 136,
+        "recall@1": 0.875,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9201,
+        "citation_accuracy": 0.8824,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "fixed_window": {
+        "count": 136,
+        "recall@1": 0.5294,
+        "recall@5": 0.5735,
+        "recall@10": 0.5735,
+        "mrr@10": 0.5551,
+        "citation_accuracy": 0.5441,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.3333,
+        "scope_violations": 0
+      }
+    },
+    "vector_weight": {
+      "0.0": {
+        "count": 136,
+        "recall@1": 0.8824,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9234,
+        "citation_accuracy": 0.8897,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "0.3": {
+        "count": 136,
+        "recall@1": 0.875,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9201,
+        "citation_accuracy": 0.8824,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "1.0": {
+        "count": 136,
+        "recall@1": 0.9118,
+        "recall@5": 0.9853,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9452,
+        "citation_accuracy": 0.9191,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      }
+    },
+    "rerank": {
+      "off": {
+        "count": 136,
+        "recall@1": 0.875,
+        "recall@5": 0.9338,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9201,
+        "citation_accuracy": 0.8824,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 0.8889,
+        "scope_violations": 0
+      },
+      "lexical_on": {
+        "count": 136,
+        "recall@1": 0.9779,
+        "recall@5": 0.9926,
+        "recall@10": 0.9926,
+        "mrr@10": 0.9945,
+        "citation_accuracy": 0.9853,
+        "doc_version_accuracy": 0.9926,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "contract-CT-00007-multi-hop",
+      "kind": "multi_hop",
+      "query": "P1 响应时限和恢复时限是多少？医疗行业范围包含哪些内容？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00007:V1.0:table:0",
+          "score": 0.021232,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:4.5",
+          "score": 0.020543,
+          "source_unit": "4.5",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:1.9",
+          "score": 0.020098,
+          "source_unit": "1.9",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HD-extra-v2",
+      "kind": "policy_section",
+      "query": "应急处置结束后多久内提交事件报告和补报材料？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HD:V2.0:section:7.3",
+          "score": 0.03309,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:7.3",
+          "score": 0.032775,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HD:V2.0:section:7.3",
+          "score": 0.031816,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HD-retention-v2",
+      "kind": "policy_retention",
+      "query": "故障应急处置记录单、审批意见与操作日志至少留存多少天？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HD:V2.0:section:7.3",
+          "score": 0.029067,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:7.3",
+          "score": 0.027972,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:7.3",
+          "score": 0.027488,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HD-rule-v2",
+      "kind": "policy_rule",
+      "query": "P1 级故障初步通报和复盘报告时限要求是什么？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HD:V2.0:section:5.3",
+          "score": 0.035898,
+          "source_unit": "5.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HD"
+        },
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:5.3",
+          "score": 0.03422,
+          "source_unit": "5.3",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:5.3",
+          "score": 0.032337,
+          "source_unit": "5.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HD-threshold-v1",
+      "kind": "policy_version_override",
+      "query": "常规故障应急处置单次阈值不超过多少，由谁审批？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HD:V1.0:section:7.3",
+          "score": 0.029011,
+          "source_unit": "7.3",
+          "version": "V1.0",
+          "doc_id": "POL-INCIDENT-HD"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HD:V1.0:section:7.3",
+          "score": 0.027142,
+          "source_unit": "7.3",
+          "version": "V1.0",
+          "doc_id": "POL-SERVICE-HD"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HD:V1.0:section:7.3",
+          "score": 0.026257,
+          "source_unit": "7.3",
+          "version": "V1.0",
+          "doc_id": "POL-ACCESS-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HD-threshold-v2",
+      "kind": "policy_version_override",
+      "query": "常规故障应急处置单次阈值不超过多少，由谁审批？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HD:V2.0:section:7.3",
+          "score": 0.029011,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HD"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HD:V2.0:section:7.3",
+          "score": 0.027172,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-HD"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HD:V2.0:section:7.3",
+          "score": 0.026257,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-HN-threshold-v2",
+      "kind": "policy_threshold",
+      "query": "常规故障应急处置单次阈值不超过多少，由谁审批？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-HN:V2.0:section:7.3",
+          "score": 0.029011,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HN"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HN:V2.0:section:7.3",
+          "score": 0.027172,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-HN"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HN:V2.0:section:7.3",
+          "score": 0.026341,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HN"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-JR-threshold-v2",
+      "kind": "policy_threshold",
+      "query": "常规故障应急处置单次阈值不超过多少，由谁审批？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-JR:V2.0:section:7.3",
+          "score": 0.029147,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-JR"
+        },
+        {
+          "chunk_id": "POL-SERVICE-JR:V2.0:section:7.3",
+          "score": 0.027172,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-JR"
+        },
+        {
+          "chunk_id": "POL-ACCESS-JR:V2.0:section:7.3",
+          "score": 0.026285,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-JR"
+        }
+      ]
+    },
+    {
+      "id": "policy-INCIDENT-ZW-threshold-v2",
+      "kind": "policy_threshold",
+      "query": "常规故障应急处置单次阈值不超过多少，由谁审批？",
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-INCIDENT-ZW:V2.0:section:7.3",
+          "score": 0.029147,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-ZW"
+        },
+        {
+          "chunk_id": "POL-SERVICE-ZW:V2.0:section:7.3",
+          "score": 0.027172,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-ZW"
+        },
+        {
+          "chunk_id": "POL-METRIC-ZW:V2.0:section:7.3",
+          "score": 0.026289,
+          "source_unit": "7.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-ZW"
+        }
+      ]
+    },
+    {
+      "id": "contract-CT-00001-table-sla",
+      "kind": "table_lookup",
+      "query": "表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:1.1",
+          "score": 0.026494,
+          "source_unit": "1.1",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:table:0",
+          "score": 0.021311,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:1.2",
+          "score": 0.020607,
+          "source_unit": "1.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ]
+    },
+    {
+      "id": "contract-CT-00007-table-sla",
+      "kind": "table_lookup",
+      "query": "表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00007:V1.0:clause:1.1",
+          "score": 0.026598,
+          "source_unit": "1.1",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:table:0",
+          "score": 0.021311,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:1.2",
+          "score": 0.020607,
+          "source_unit": "1.2",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        }
+      ]
+    },
+    {
+      "id": "contract-CT-00011-table-sla",
+      "kind": "table_lookup",
+      "query": "表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00011:V1.0:clause:1.1",
+          "score": 0.026598,
+          "source_unit": "1.1",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:table:0",
+          "score": 0.021311,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:4.14",
+          "score": 0.020635,
+          "source_unit": "4.14",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ]
+    },
+    {
+      "id": "contract-CT-00015-table-sla",
+      "kind": "table_lookup",
+      "query": "表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00015:V1.0:clause:1.1",
+          "score": 0.026494,
+          "source_unit": "1.1",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        },
+        {
+          "chunk_id": "CT-00015:V1.0:table:0",
+          "score": 0.021311,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        },
+        {
+          "chunk_id": "CT-00015:V1.0:clause:1.2",
+          "score": 0.020674,
+          "source_unit": "1.2",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        }
+      ]
+    },
+    {
+      "id": "contract-CT-00017-table-sla",
+      "kind": "table_lookup",
+      "query": "表 1 服务级别指标中 P1 响应时限、P1 恢复时限和 P2 响应时限分别是多少？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "CT-00017:V1.0:clause:1.1",
+          "score": 0.026494,
+          "source_unit": "1.1",
+          "version": "V1.0",
+          "doc_id": "CT-00017"
+        },
+        {
+          "chunk_id": "CT-00017:V1.0:table:0",
+          "score": 0.021311,
+          "source_unit": "table:表 1 服务级别指标（SLA）",
+          "version": "V1.0",
+          "doc_id": "CT-00017"
+        },
+        {
+          "chunk_id": "CT-00017:V1.0:clause:1.9",
+          "score": 0.020635,
+          "source_unit": "1.9",
+          "version": "V1.0",
+          "doc_id": "CT-00017"
+        }
+      ]
+    },
+    {
+      "id": "policy-ACCESS-HD-extra-v2",
+      "kind": "policy_section",
+      "query": "临时授权有效期最长不超过多久，到期后如何处理？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:7.2",
+          "score": 0.036946,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HD:V2.0:section:7.2",
+          "score": 0.036857,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-HD"
+        },
+        {
+          "chunk_id": "POL-INCIDENT-HD:V2.0:section:7.2",
+          "score": 0.036043,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-INCIDENT-HD"
+        }
+      ]
+    },
+    {
+      "id": "policy-VENDOR-HD-rule-v2",
+      "kind": "policy_rule",
+      "query": "外包人员入场前须签署什么并通过什么评估？",
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "forbidden_top1": 0,
+      "top3": [
+        {
+          "chunk_id": "POL-VENDOR-HD:V2.0:section:2.2",
+          "score": 0.021047,
+          "source_unit": "2.2",
+          "version": "V2.0",
+          "doc_id": "POL-VENDOR-HD"
+        },
+        {
+          "chunk_id": "POL-VENDOR-HD:V2.0:section:5.2",
+          "score": 0.021009,
+          "source_unit": "5.2",
+          "version": "V2.0",
+          "doc_id": "POL-VENDOR-HD"
+        },
+        {
+          "chunk_id": "POL-VENDOR-HD:V2.0:section:1.3",
+          "score": 0.020418,
+          "source_unit": "1.3",
+          "version": "V2.0",
+          "doc_id": "POL-VENDOR-HD"
+        }
+      ]
+    }
+  ],
+  "failure_count": 16,
+  "answers": {
+    "怎么切块": "合同条款与表格逐条/逐表成块，制度文档按章-节-表成块，保留版本、页码、条款/章节号与原文区间；超长条款按句边界切分并记录 part。结构化分块共 3351 块（合同 1175、制度 2176），朴素定长滑窗 1519 块。引用正确率 structured=0.8824 vs fixed_window=0.5441，recall@5 0.9338 vs 0.5735。",
+    "什么向量库": "sqlite-vec（vec0 虚表，sqlite_vec 后端）：chunk_meta 存定位与正文，vec_chunks 存向量并复制租户/密级等级/生效区间/文档类型/合同号等列，作用域条件直接写进 MATCH 查询先过滤；按 content_hash 增量同步，重复同步 embedded=0、unchanged=3351；保留 numpy+npz 离线回退。全部配置作用域违规 0 条。",
+    "效果怎么评": "136 条用例上 recall@5=0.9338、MRR@10=0.9201、引用正确率=0.8824。消融：向量权重 0→0.3→1.0 的 recall@5 0.9338→0.9338→0.9853；词面 rerank 引用正确率 0.8824→0.9853；定长滑窗 recall@5=0.5735、文档版本正确率=0.9926、引用正确率=0.5441。"
+  }
+}

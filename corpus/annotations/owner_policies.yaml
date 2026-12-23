@@ -1,0 +1,59 @@
+# 责任人映射标注层（L2 §3.5）
+# source_refs 指向项目一真实字段；assignment_rule 为项目二标注层。
+version: 1
+annotated_by: sentinel-ops-annotation
+reviewed_by: null
+
+policies:
+  - owner_id: OWNER:service-ops:华南@v1
+    role: SERVICE_AGENT
+    scope:
+      region: [华南]
+      ticket_category: [IOT, CLOUD, NETWORK, ACCOUNT]
+      domain: [SERVICE]
+    source_refs: [customer_manager_assignment, user_role, service_ticket.assignee_id]
+    assignment_rule: IOT 且 HIGH → 华南服务负责人；超 4h 未响应升级至服务运营主管
+    escalation: 服务运营主管
+    backup: 华南备份客服组
+
+  - owner_id: OWNER:service-ops:华北@v1
+    role: SERVICE_AGENT
+    scope:
+      region: [华北]
+      ticket_category: [IOT, CLOUD, NETWORK, ACCOUNT]
+      domain: [SERVICE]
+    source_refs: [service_ticket.assignee_id, metric_definition.owner]
+    assignment_rule: 高优先级工单按在手工单量最少的服务人员分配；超期自动改派
+    escalation: 服务运营主管
+    backup: 华北备份客服组
+
+  - owner_id: OWNER:service-ops:西南@v1
+    role: SERVICE_AGENT
+    scope:
+      region: [西南]
+      ticket_category: [NETWORK]
+      domain: [SERVICE]
+    source_refs: [service_ticket.assignee_id]
+    assignment_rule: NETWORK 类满意度低于 3 分的工单由西南服务负责人复核
+    escalation: 服务质量主管
+    backup: 西南备份客服组
+
+  - owner_id: OWNER:sales-ops:华东@v1
+    role: CUSTOMER_MANAGER
+    scope:
+      region: [华东]
+      domain: [SALES, CAMPAIGN]
+    source_refs: [customer_manager_assignment, metric_definition.owner]
+    assignment_rule: 活动到期后订单回落由对应大区客户经理跟进线索转化
+    escalation: 销售运营主管
+    backup: 华东备份客户经理组
+
+  - owner_id: OWNER:contract-ops:全域@v1
+    role: CUSTOMER_MANAGER
+    scope:
+      region: ["*"]
+      domain: [CONTRACT]
+    source_refs: [metric_definition.owner, service_contract.end_date]
+    assignment_rule: 30 日内到期合同按金额降序分配续约责任人
+    escalation: 合同运营主管
+    backup: 合同运营备份组

@@ -1,0 +1,1387 @@
+{
+  "allPassed": true,
+  "datasetVersion": "sentinelops_data_v1",
+  "checksTotal": 157,
+  "checksPassed": 157,
+  "checksFailed": 0,
+  "counts": {
+    "enterprise_customer": 72,
+    "product_package": 8,
+    "marketing_campaign": 54,
+    "sales_lead": 216,
+    "sales_order": 864,
+    "service_contract": 560,
+    "service_ticket": 1728,
+    "ticket_satisfaction": 720,
+    "user_account": 16,
+    "user_role": 2,
+    "customer_manager_assignment": 72,
+    "agent_metric_daily": 308422,
+    "agent_runtime_anomaly": 50,
+    "contract_document": 24,
+    "contract_version": 37,
+    "contract_clause": 5151,
+    "contract_sla_term": 259,
+    "contract_penalty_tier": 148
+  },
+  "metricRowCounts": {
+    "active_contract_amount": 121345,
+    "contract_expiring_amount": 4067,
+    "lead_conversion_rate": 216,
+    "renewal_amount": 69,
+    "sales_amount_by_product": 864,
+    "sales_order_count": 864,
+    "ticket_backlog_count": 177181,
+    "ticket_count": 1728,
+    "ticket_satisfaction_avg": 720,
+    "ticket_sla_breach_rate": 1368
+  },
+  "reconciliation": [
+    {
+      "metricId": "sales_order_count",
+      "actual": 864.0,
+      "expected": 864,
+      "passed": true
+    },
+    {
+      "metricId": "sales_amount_by_product",
+      "actual": 1089963262.16,
+      "expected": 1089963262.16,
+      "passed": true
+    },
+    {
+      "metricId": "ticket_count",
+      "actual": 1728.0,
+      "expected": 1728,
+      "passed": true
+    },
+    {
+      "metricId": "ticket_sla_breach_rate",
+      "actual": 0.210526,
+      "expected": 0.210526,
+      "passed": true
+    },
+    {
+      "metricId": "ticket_satisfaction_avg",
+      "actual": 3.3,
+      "expected": 3.3,
+      "passed": true
+    },
+    {
+      "metricId": "lead_conversion_rate",
+      "actual": 0.194444,
+      "expected": 0.194444,
+      "passed": true
+    },
+    {
+      "metricId": "active_contract_amount@2026-09-30",
+      "actual": 564179739.15,
+      "expected": 564179739.15,
+      "passed": true
+    },
+    {
+      "metricId": "contract_expiring_amount@2026-09-30",
+      "actual": 10755128.02,
+      "expected": 10755128.02,
+      "passed": true
+    },
+    {
+      "metricId": "ticket_backlog_count@2026-09-30",
+      "actual": 792.0,
+      "expected": 792,
+      "passed": true
+    },
+    {
+      "metricId": "renewal_amount",
+      "actual": 86114317.41,
+      "expected": 86114317.41,
+      "passed": true
+    }
+  ],
+  "families": {
+    "FIRMWARE_ONBOARDING": 10,
+    "SLA_BREACH": 10,
+    "SATISFACTION_DROP": 10,
+    "CAMPAIGN_EXPIRY": 10,
+    "CONTRACT_RISK": 10
+  },
+  "failed": [],
+  "checks": [
+    {
+      "id": "DQ-01:enterprise_customer",
+      "title": "enterprise_customer 行数目标",
+      "passed": true,
+      "actual": 72,
+      "expected": 72
+    },
+    {
+      "id": "DQ-01:product_package",
+      "title": "product_package 行数目标",
+      "passed": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "id": "DQ-01:marketing_campaign",
+      "title": "marketing_campaign 行数目标",
+      "passed": true,
+      "actual": 54,
+      "expected": 54
+    },
+    {
+      "id": "DQ-01:sales_lead",
+      "title": "sales_lead 行数目标",
+      "passed": true,
+      "actual": 216,
+      "expected": 216
+    },
+    {
+      "id": "DQ-01:sales_order",
+      "title": "sales_order 行数目标",
+      "passed": true,
+      "actual": 864,
+      "expected": 864
+    },
+    {
+      "id": "DQ-01:service_contract",
+      "title": "service_contract 行数目标",
+      "passed": true,
+      "actual": 560,
+      "expected": 560
+    },
+    {
+      "id": "DQ-01:service_ticket",
+      "title": "service_ticket 行数目标",
+      "passed": true,
+      "actual": 1728,
+      "expected": 1728
+    },
+    {
+      "id": "DQ-01:ticket_satisfaction",
+      "title": "ticket_satisfaction 行数目标",
+      "passed": true,
+      "actual": 720,
+      "expected": 720
+    },
+    {
+      "id": "DQ-01:user_account",
+      "title": "user_account 行数目标",
+      "passed": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "id": "DQ-01:user_role",
+      "title": "user_role 行数目标",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "id": "DQ-01:customer_manager_assignment",
+      "title": "customer_manager_assignment 行数目标",
+      "passed": true,
+      "actual": 72,
+      "expected": 72
+    },
+    {
+      "id": "DQ-01:agent_runtime_anomaly",
+      "title": "agent_runtime_anomaly 行数目标",
+      "passed": true,
+      "actual": 50,
+      "expected": 50
+    },
+    {
+      "id": "DQ-01:contract_document",
+      "title": "contract_document 行数目标",
+      "passed": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "id": "DQ-01:contract_version",
+      "title": "contract_version 行数目标",
+      "passed": true,
+      "actual": 37,
+      "expected": 37
+    },
+    {
+      "id": "DQ-01:contract_clause",
+      "title": "contract_clause 行数目标",
+      "passed": true,
+      "actual": 5151,
+      "expected": 5151
+    },
+    {
+      "id": "DQ-01:contract_sla_term",
+      "title": "contract_sla_term 行数目标",
+      "passed": true,
+      "actual": 259,
+      "expected": 259
+    },
+    {
+      "id": "DQ-01:contract_penalty_tier",
+      "title": "contract_penalty_tier 行数目标",
+      "passed": true,
+      "actual": 148,
+      "expected": 148
+    },
+    {
+      "id": "DQ-01:contract-approx",
+      "title": "service_contract 约 550（500–620）",
+      "passed": true,
+      "actual": 560
+    },
+    {
+      "id": "DQ-01b:industry",
+      "title": "6 个行业各 12 家",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-01b:region",
+      "title": "6 个区域各 12 家",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-01b:cell",
+      "title": "6 行业×6 区域每格 2 家（共 36 格）",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-01b:customers-kept",
+      "title": "保留旧 24 家客户 id/名称/行业/区域（id 1..24 客户企业01..24）",
+      "passed": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "id": "DQ-02:enterprise",
+      "title": "企业无测试残留",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-02:product",
+      "title": "产品无测试残留",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-02:order-no",
+      "title": "订单号无 LOAD/E2E/SMOKE/TEST 前缀",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-02:amounts",
+      "title": "订单金额均为正",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-02:no-completed",
+      "title": "sales_order 无 COMPLETED",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "ENUM:order-statuses",
+      "title": "订单四态齐全且无自造值",
+      "passed": true,
+      "actual": [
+        "APPROVED",
+        "CANCELLED",
+        "PENDING_APPROVAL",
+        "REJECTED"
+      ],
+      "expected": [
+        "APPROVED",
+        "CANCELLED",
+        "PENDING_APPROVAL",
+        "REJECTED"
+      ]
+    },
+    {
+      "id": "ENUM:approved-rate",
+      "title": "APPROVED 占 60%–70%",
+      "passed": true,
+      "actual": 0.6481
+    },
+    {
+      "id": "ENUM:approved-count",
+      "title": "APPROVED 订单数 560",
+      "passed": true,
+      "actual": 560,
+      "expected": 560
+    },
+    {
+      "id": "ENUM:contract-statuses",
+      "title": "合同 ACTIVE/EXPIRED/TERMINATED 均出现且无 DRAFT",
+      "passed": true,
+      "actual": [
+        "ACTIVE",
+        "EXPIRED",
+        "TERMINATED"
+      ],
+      "expected": [
+        "ACTIVE",
+        "EXPIRED",
+        "TERMINATED"
+      ]
+    },
+    {
+      "id": "ENUM:ticket-statuses",
+      "title": "工单四态齐全",
+      "passed": true,
+      "actual": [
+        "CLOSED",
+        "IN_PROGRESS",
+        "OPEN",
+        "RESOLVED"
+      ],
+      "expected": [
+        "CLOSED",
+        "IN_PROGRESS",
+        "OPEN",
+        "RESOLVED"
+      ]
+    },
+    {
+      "id": "ENUM:closed-rate",
+      "title": "CLOSED 占 40%–55%",
+      "passed": true,
+      "actual": 0.5417
+    },
+    {
+      "id": "ENUM:resolved-rate",
+      "title": "RESOLVED 占 20%–30%",
+      "passed": true,
+      "actual": 0.25
+    },
+    {
+      "id": "ENUM:inprogress-rate",
+      "title": "IN_PROGRESS 占 10%–20%",
+      "passed": true,
+      "actual": 0.125
+    },
+    {
+      "id": "ENUM:open-rate",
+      "title": "OPEN 占 5%–15%",
+      "passed": true,
+      "actual": 0.0833
+    },
+    {
+      "id": "ENUM:ticket-category",
+      "title": "四类工单均出现",
+      "passed": true,
+      "actual": [
+        "ACCOUNT",
+        "CLOUD",
+        "IOT",
+        "NETWORK"
+      ],
+      "expected": [
+        "ACCOUNT",
+        "CLOUD",
+        "IOT",
+        "NETWORK"
+      ]
+    },
+    {
+      "id": "ENUM:ticket-priority",
+      "title": "四档优先级均出现",
+      "passed": true,
+      "actual": [
+        "HIGH",
+        "LOW",
+        "NORMAL",
+        "URGENT"
+      ],
+      "expected": [
+        "HIGH",
+        "LOW",
+        "NORMAL",
+        "URGENT"
+      ]
+    },
+    {
+      "id": "ENUM:sat-scores",
+      "title": "满意度 1–5 分均出现",
+      "passed": true,
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ENUM:sat-not-2-3",
+      "title": "满意度非 2/3 分集中（2+3 占比 <60%）",
+      "passed": true,
+      "actual": 0.4
+    },
+    {
+      "id": "ENUM:lead-stage",
+      "title": "线索五态齐全",
+      "passed": true,
+      "actual": [
+        "LOST",
+        "NEW",
+        "PROPOSAL",
+        "QUALIFIED",
+        "WON"
+      ],
+      "expected": [
+        "LOST",
+        "NEW",
+        "PROPOSAL",
+        "QUALIFIED",
+        "WON"
+      ]
+    },
+    {
+      "id": "ENUM:campaign-type",
+      "title": "活动三类齐全",
+      "passed": true,
+      "actual": [
+        "COUPON",
+        "DISCOUNT",
+        "REFERRAL"
+      ],
+      "expected": [
+        "COUPON",
+        "DISCOUNT",
+        "REFERRAL"
+      ]
+    },
+    {
+      "id": "ENUM:campaign-status",
+      "title": "活动三态齐全",
+      "passed": true,
+      "actual": [
+        "ACTIVE",
+        "DRAFT",
+        "ENDED"
+      ],
+      "expected": [
+        "ACTIVE",
+        "DRAFT",
+        "ENDED"
+      ]
+    },
+    {
+      "id": "ENUM:campaign-region",
+      "title": "活动 6 区域×9",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ENUM:campaign-types-per-region",
+      "title": "每区域活动三类均出现",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ENUM:customer-status",
+      "title": "客户状态非单一枚举值",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "id": "ENUM:product-status",
+      "title": "产品状态非单一枚举值",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "id": "COVER:product-orders",
+      "title": "8 个产品均有订单",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:product-contracts",
+      "title": "8 个产品均有合同",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:manager-count",
+      "title": "6 位经理各负责 12 家",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:one-manager-per-enterprise",
+      "title": "每企业仅 1 位基线经理",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:manager-region",
+      "title": "每位经理覆盖 6 个区域、各 2 家",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:manager-industry",
+      "title": "每位经理覆盖 6 个行业、各 2 家",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:leads-per-enterprise",
+      "title": "每企业 3 条线索",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:tickets-per-enterprise",
+      "title": "每企业 24 张工单",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:orders-per-enterprise",
+      "title": "每企业 12 笔订单",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "COVER:leads-manager",
+      "title": "线索经理=企业分配经理",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "COVER:orders-manager",
+      "title": "订单经理=企业分配经理",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "COVER:manager-orders",
+      "title": "每位经理有多条订单/线索/工单样本",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "id": "DQ-03:pair",
+      "title": "APPROVED 订单↔合同严格 1:1；非批准订单 0 合同",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "DQ-03:cross-enterprise",
+      "title": "合同企业与订单企业一致",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-03:amount",
+      "title": "合同金额=订单 total_amount",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-03:order-id-unique",
+      "title": "service_contract.order_id 唯一",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-03:bad-status-date",
+      "title": "合同状态与到期日逻辑（非 TERMINATED：end<as_of↔EXPIRED，end>=as_of↔ACTIVE）",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-03:positive",
+      "title": "合同金额/订单数量/订单金额均为正",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-04:contract-nonnull",
+      "title": "工单 contract_id 非空率 ≥95%",
+      "passed": true,
+      "actual": 0.0,
+      "expected": "≤0.05"
+    },
+    {
+      "id": "DQ-04:cross-enterprise",
+      "title": "工单企业=合同企业",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-04:bad-state-time",
+      "title": "status↔resolved_at 一致、resolved_at≥created_at、sla_deadline>created_at",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-04:sla-rate",
+      "title": "SLA 超期率 15%–25%",
+      "passed": true,
+      "actual": 0.2105,
+      "expected": "0.15–0.25"
+    },
+    {
+      "id": "DQ-04:breach-count",
+      "title": "SLA 超期工单数=288",
+      "passed": true,
+      "actual": 288,
+      "expected": 288
+    },
+    {
+      "id": "DQ-04:assignee-nonnull",
+      "title": "assignee_id 非空率 ≥95%",
+      "passed": true,
+      "actual": 0.0,
+      "expected": "≤0.05"
+    },
+    {
+      "id": "DQ-04:assignee-role",
+      "title": "assignee_id 均为客服参照用户 (9..14)",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-04:created-by",
+      "title": "created_by 存在且为参照用户",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-04:contract-orphan",
+      "title": "工单 contract_id/enterprise 无孤儿",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-05:invalid",
+      "title": "满意度只挂 CLOSED 且 score∈1..5",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-05:distinct-scores",
+      "title": "满意度不同分值数=5",
+      "passed": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "id": "DQ-05:coverage",
+      "title": "CLOSED 工单评价覆盖率 70%–85%",
+      "passed": true,
+      "actual": 0.7692,
+      "expected": "0.70–0.85"
+    },
+    {
+      "id": "DQ-05:created-after-resolved",
+      "title": "满意度时间晚于 resolved_at",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-05:unique-per-ticket",
+      "title": "每单最多一条满意度",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-06:bad-link",
+      "title": "活动关联区域/时间不匹配=0",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-06:linked-rate",
+      "title": "有活动订单占比 50%–70%",
+      "passed": true,
+      "actual": 0.5995,
+      "expected": "0.50–0.70"
+    },
+    {
+      "id": "DQ-06:draft-not-linked",
+      "title": "DRAFT 活动不被订单引用",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-06:campaign-used",
+      "title": "每个非 DRAFT 活动至少 1 笔订单",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-06:linked-status",
+      "title": "有活动订单只关联 ENDED/ACTIVE 活动",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-07:order-window",
+      "title": "订单不在窗口外",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-07:ticket-window",
+      "title": "工单不在窗口外",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-07:other-window",
+      "title": "线索/满意度/活动/合同开始均不晚于 as_of",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-07:order-window-lower",
+      "title": "订单不早于窗口起点",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-08:unknown-metric",
+      "title": "agent_metric_daily 无未知 metric_id",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-08:window",
+      "title": "指标 stat_date 全在窗口",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-08:ten-metrics",
+      "title": "10 个指标均出现",
+      "passed": true,
+      "actual": 10,
+      "expected": 10
+    },
+    {
+      "id": "DQ-08:row-counts",
+      "title": "10 个指标 fact-grain 行数符合预期",
+      "passed": true,
+      "actual": {
+        "active_contract_amount": 121345,
+        "contract_expiring_amount": 4067,
+        "lead_conversion_rate": 216,
+        "renewal_amount": 69,
+        "sales_amount_by_product": 864,
+        "sales_order_count": 864,
+        "ticket_backlog_count": 177181,
+        "ticket_count": 1728,
+        "ticket_satisfaction_avg": 720,
+        "ticket_sla_breach_rate": 1368
+      },
+      "expected": {
+        "sales_order_count": 864,
+        "sales_amount_by_product": 864,
+        "ticket_count": 1728,
+        "active_contract_amount": 121345,
+        "ticket_sla_breach_rate": 1368,
+        "ticket_satisfaction_avg": 720,
+        "contract_expiring_amount": 4067,
+        "lead_conversion_rate": 216,
+        "renewal_amount": 69,
+        "ticket_backlog_count": 177181
+      }
+    },
+    {
+      "id": "DQ-08:null-enterprise",
+      "title": "指标行无 enterprise_id 归属缺失",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "DQ-08:dims-materialized",
+      "title": "每个指标声明的维度均物化（非全空）",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "RECON:sales_order_count",
+      "title": "指标 sales_order_count 与业务事实对账",
+      "passed": true,
+      "actual": 864.0,
+      "expected": 864
+    },
+    {
+      "id": "RECON:sales_amount_by_product",
+      "title": "指标 sales_amount_by_product 与业务事实对账",
+      "passed": true,
+      "actual": 1089963262.16,
+      "expected": 1089963262.16
+    },
+    {
+      "id": "RECON:ticket_count",
+      "title": "指标 ticket_count 与业务事实对账",
+      "passed": true,
+      "actual": 1728.0,
+      "expected": 1728
+    },
+    {
+      "id": "RECON:ticket_sla_breach_rate",
+      "title": "指标 ticket_sla_breach_rate 与业务事实对账",
+      "passed": true,
+      "actual": 0.210526,
+      "expected": 0.210526
+    },
+    {
+      "id": "RECON:ticket_satisfaction_avg",
+      "title": "指标 ticket_satisfaction_avg 与业务事实对账",
+      "passed": true,
+      "actual": 3.3,
+      "expected": 3.3
+    },
+    {
+      "id": "RECON:lead_conversion_rate",
+      "title": "指标 lead_conversion_rate 与业务事实对账",
+      "passed": true,
+      "actual": 0.194444,
+      "expected": 0.194444
+    },
+    {
+      "id": "RECON:active_contract_amount@2026-09-30",
+      "title": "指标 active_contract_amount@2026-09-30 与业务事实对账",
+      "passed": true,
+      "actual": 564179739.15,
+      "expected": 564179739.15
+    },
+    {
+      "id": "RECON:contract_expiring_amount@2026-09-30",
+      "title": "指标 contract_expiring_amount@2026-09-30 与业务事实对账",
+      "passed": true,
+      "actual": 10755128.02,
+      "expected": 10755128.02
+    },
+    {
+      "id": "RECON:ticket_backlog_count@2026-09-30",
+      "title": "指标 ticket_backlog_count@2026-09-30 与业务事实对账",
+      "passed": true,
+      "actual": 792.0,
+      "expected": 792
+    },
+    {
+      "id": "RECON:renewal_amount",
+      "title": "指标 renewal_amount 与业务事实对账",
+      "passed": true,
+      "actual": 86114317.41,
+      "expected": 86114317.41
+    },
+    {
+      "id": "RECON:sales-region-slice",
+      "title": "sales_order_count 按 region 切片对账",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "id": "RECON:sla-priority-slice",
+      "title": "ticket_sla_breach_rate 按 priority 切片对账",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "id": "CONTRACT:anchor-exist",
+      "title": "10 个锚点合同主数据存在",
+      "passed": true,
+      "actual": 10,
+      "expected": 10
+    },
+    {
+      "id": "CONTRACT:doc-orphan",
+      "title": "contract_document.contract_no 均在 service_contract",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:doc-enterprise",
+      "title": "文档 enterprise_id 非空且与合同一致",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:version-dates",
+      "title": "版本 effective_from<=effective_to 且非空",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:version-document",
+      "title": "contract_version.document_id/contract_no 均可追溯且一致",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:version-service",
+      "title": "contract_version.contract_no 均在 service_contract",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:clause-orphan",
+      "title": "contract_clause.version_id 均可追溯",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:clause-duplicate",
+      "title": "同版本同 clause_no 不重复",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:sla-orphan",
+      "title": "contract_sla_term 的 version/contract 可追溯",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:tier-orphan",
+      "title": "contract_penalty_tier 的 version/contract 可追溯",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:term-dup",
+      "title": "同版本同 term_code 不重复",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:term-per-version",
+      "title": "每个版本恰 7 个 term_code",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "CONTRACT:tier-per-version",
+      "title": "每个版本恰 4 档赔付阶梯",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "CONTRACT:term-source-clause",
+      "title": "term 的 source_clause 在 source_version 中可追溯",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:term-source-version",
+      "title": "term 的 source_version_id 存在",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "CONTRACT:doc-coverage-main",
+      "title": "文档覆盖主合同数=24",
+      "passed": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "id": "CONTRACT:supplement-count",
+      "title": "补充协议版本=13",
+      "passed": true,
+      "actual": 13,
+      "expected": 13
+    },
+    {
+      "id": "CONTRACT:doc-industry-region",
+      "title": "24 份文档覆盖 6 行业、6 区域且各≥4 家",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "CONTRACT:doc-coverage-counts",
+      "title": "每个行业/区域文档数≥4",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "CONTRACT:newtext",
+      "title": "37 份原文 sha256/条款数（24 主×200 + 13 补×27）与新文本规格一致",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "CONTRACT:tables-newtext",
+      "title": "24 份主合同各 8 张表（tables_json）",
+      "passed": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "id": "CONTRACT:tier-partition",
+      "title": "每版 4 档赔付阶梯连续覆盖 0–100、无重叠无空档，顶档下界=可用性目标",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "CONTRACT:snapshot-override",
+      "title": "补充协议覆盖生效：CT-00001 V2 可用性 99.90、V3 单次减免上限 25",
+      "passed": true,
+      "actual": {
+        "v2": 99.9,
+        "v3cap": 25.0
+      }
+    },
+    {
+      "id": "INV:no-fk-orphan",
+      "title": "关键外键无孤儿（用户/分配/线索/订单/合同/工单/满意度/合同表）",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:unique-keys",
+      "title": "订单号/合同号/工单号/用户名/产品码/信用代码唯一",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:manager-role",
+      "title": "只有 2 个 OPS_ADMIN 角色账号（user_role 2 行，均为 OPS_ADMIN）",
+      "passed": true,
+      "actual": [
+        [
+          1,
+          "OPS_ADMIN"
+        ],
+        [
+          2,
+          "OPS_ADMIN"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "OPS_ADMIN"
+        ],
+        [
+          2,
+          "OPS_ADMIN"
+        ]
+      ]
+    },
+    {
+      "id": "INV:reference-users-no-role",
+      "title": "业务参照用户（经理/客服/企业管理员）不授予登录角色",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:ref-user-counts",
+      "title": "6 经理 + 6 客服 + 2 企业管理员参照用户",
+      "passed": true,
+      "actual": [
+        6,
+        6,
+        2
+      ],
+      "expected": [
+        6,
+        6,
+        2
+      ]
+    },
+    {
+      "id": "INV:no-service-account",
+      "title": "无独立 Agent 服务账号（svc_/agent reader/writer）",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:order-status-version",
+      "title": "订单版本号与状态基本一致（非负）",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:lead-follow",
+      "title": "线索跟进时间有效（开放线索有下次跟进；WON/LOST 为空；下一跟进≥创建）",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:lead-phone",
+      "title": "线索联系人手机号为 11 位手机格式",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "INV:lead-source",
+      "title": "线索来源均为定义内的来源",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "ANOM:count",
+      "title": "agent_runtime_anomaly ≥45 且 case_id 唯一",
+      "passed": true,
+      "actual": [
+        50,
+        50
+      ],
+      "expected": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "ANOM:date-window",
+      "title": "异常 detected/window 日期在基线窗口内",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "ANOM:scope-values",
+      "title": "异常 scope 取值均存在于基线",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ANOM:gt-count",
+      "title": "anomaly_events.jsonl 与运行态 50 条一一对应",
+      "passed": true,
+      "actual": [
+        50,
+        true
+      ],
+      "expected": [
+        50,
+        true
+      ]
+    },
+    {
+      "id": "ANOM:gt-fields",
+      "title": "每个异常 ground truth 字段完整且证据引用非空",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ANOM:families",
+      "title": "异常覆盖 5 个根因族各 10 条",
+      "passed": true,
+      "actual": {
+        "FIRMWARE_ONBOARDING": 10,
+        "SLA_BREACH": 10,
+        "SATISFACTION_DROP": 10,
+        "CAMPAIGN_EXPIRY": 10,
+        "CONTRACT_RISK": 10
+      },
+      "expected": {
+        "FIRMWARE_ONBOARDING": 10,
+        "SLA_BREACH": 10,
+        "SATISFACTION_DROP": 10,
+        "CAMPAIGN_EXPIRY": 10,
+        "CONTRACT_RISK": 10
+      }
+    },
+    {
+      "id": "ANOM:new-ids",
+      "title": "case_id 不复用 pre_v1 的 CASE-001..045",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ANOM:evidence-refs",
+      "title": "ground truth 的 expected_evidence_refs 均指向真实业务记录",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "ANOM:recalc",
+      "title": "每个异常的 observed_value/baseline_value 可由 agent_metric_daily 同 scope 同聚合复算",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "D3:tables",
+      "title": "数据字典覆盖 18 张表",
+      "passed": true,
+      "actual": 18,
+      "expected": 18
+    },
+    {
+      "id": "D3:allowed-tables",
+      "title": "text2sql 白名单 16 张（业务 11 + 合同 5）",
+      "passed": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "id": "D3:excluded-tables",
+      "title": "agent_metric_daily/agent_runtime_anomaly 不在 sql-query 白名单",
+      "passed": true,
+      "actual": [
+        "agent_metric_daily",
+        "agent_runtime_anomaly"
+      ],
+      "expected": [
+        "agent_metric_daily",
+        "agent_runtime_anomaly"
+      ]
+    },
+    {
+      "id": "D3:columns-match",
+      "title": "字典的表/列与 SQLite 实际 schema 完全一致",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "D3:sensitive-excluded",
+      "title": "敏感列已排除：password_hash/contact_phone/source_path",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "D3:column-flags",
+      "title": "敏感列 text2sql_allowed=false；非白名单表所有列 false；snake/camel 别名一致",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "D3:allowed-functions-alias",
+      "title": "text2sql_allowed_functions 别名与白名单函数同源",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "id": "D3:metric-catalog",
+      "title": "数据字典含 10 个指标目录与函数白名单",
+      "passed": true,
+      "actual": [
+        10,
+        [
+          "AVG",
+          "COUNT",
+          "MAX",
+          "MIN",
+          "SUM"
+        ],
+        10
+      ],
+      "expected": [
+        10,
+        [
+          "AVG",
+          "COUNT",
+          "MAX",
+          "MIN",
+          "SUM"
+        ],
+        10
+      ]
+    },
+    {
+      "id": "D3:relationships",
+      "title": "关系数组非空并包含主外键 join",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

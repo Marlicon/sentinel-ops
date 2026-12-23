@@ -1,0 +1,1273 @@
+# 块级检索难例集（R1）。split 为固定标记：dev 用于看失败/调参，test 只在锁定口径时使用。
+# ambiguous=true 的欠定题单独列出，不进入通过率分母；no_answer 题的 expected 为空。
+version: 1
+cases:
+- id: hard-paraphrase-01
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 碰到排期的时候，节假日和休息日算不算工作日？自然日又怎么理解？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '1.3'
+  split: test
+- id: hard-paraphrase-02
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 这套生产设备平台最多能接多少台设备？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '2.2'
+  split: test
+- id: hard-paraphrase-03
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 合同快到期不想续的话，要提前多久打招呼？若自动续约，价格涨多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '3.2'
+  split: dev
+- id: hard-paraphrase-04
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 每月可用性那个百分比是怎么算出来的？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.2'
+  split: dev
+- id: hard-paraphrase-05
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 这份合同整个服务期要收多少钱？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '5.1'
+  split: dev
+- id: hard-paraphrase-06
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 服务没做到位、要减服务费时，一次最多能减多少、整年加起来最多多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  split: test
+- id: hard-paraphrase-07
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 出了数据安全事故，多久内得通知甲方，事件报告多久内交？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '8.3'
+  split: test
+- id: hard-paraphrase-08
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 扫出高风险漏洞，乙方最晚几天内必须修好或缓解？中危的呢？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '12.3'
+  split: dev
+- id: hard-paraphrase-09
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 给患者相关数据做脱敏导出时，申请要经谁审批，导出文件还要加什么？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '2.13'
+  split: dev
+- id: hard-paraphrase-10
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 医院客户的病历和检验数据能不能被乙方拿去做科研或者训练模型？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '8.18'
+  split: dev
+- id: hard-paraphrase-11
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 双十一高峰那阵子，P1 故障响应时间缩短到几分钟？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '4.14'
+  split: test
+- id: hard-paraphrase-12
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 物流高峰来临前，要用运单和轨迹数据做什么演练？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '14.9'
+  split: test
+- id: hard-paraphrase-13
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 双活切换演练会不会影响每月的可用性达标率？演练时真断网又算不算？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '4.14'
+  split: dev
+- id: hard-paraphrase-14
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 金融客户的数据备份多久做一次，恢复验证又要多久做一次？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '14.4'
+  split: dev
+- id: hard-paraphrase-15
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 政务合同每年要配合做哪两类检查评估，查出问题多久内整改完？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '12.10'
+  split: dev
+- id: hard-paraphrase-16
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 政务系统每年的灾备演练重点验什么，记录要留多久？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '14.9'
+  split: test
+- id: hard-paraphrase-17
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 补充协议落地后，单次扣减和全年扣减的封顶线各自调到了多少？
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  split: test
+- id: hard-paraphrase-18
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 乙方原有的知识产权授权甲方能用到什么时候，能不能转给第三方？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '9.1'
+  split: dev
+- id: hard-paraphrase-19
+  kind: unseen_paraphrase
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 金融客户按监管要求要做什么年度评估？监管来现场时乙方要不要派人？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '12.10'
+  split: dev
+- id: hard-cross-01
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同建立了设备接入白名单和固件签名校验机制？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '2.13'
+  split: test
+- id: hard-cross-02
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同要求患者标识数据导出文件添加可追溯水印，并经业务负责人和信息安全负责人审批？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '2.13'
+  split: test
+- id: hard-cross-03
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同要求大促保障启动前 15 个自然日提交专项保障方案并明确值守名单？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '2.13'
+  split: dev
+- id: hard-cross-04
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同要求按监管要求提供交易时段专项值守，并在切换完成后提交操作记录？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '2.13'
+  split: dev
+- id: hard-cross-05
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同要求配合完成等级保护三级年度测评、整改与复测？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '2.13'
+  split: dev
+- id: hard-cross-06
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份补充协议把单次事故的减免上限调到 25%、年度累计调到 40%？
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  split: test
+- id: hard-cross-07
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份补充协议提到金融行业网络安全等级保护第三级要求？
+  expected:
+  - doc_id: CT-00003
+    version: V2.0
+    source_unit: '2.4'
+  split: test
+- id: hard-cross-08
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份补充协议把月度可用性目标值从 99.90% 调整为 99.95%？
+  expected:
+  - doc_id: CT-00005
+    version: V2.0
+    source_unit: '1.1'
+  split: dev
+- id: hard-cross-09
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份补充协议把月度可用性目标值由 99.00% 调整为 99.50%？
+  expected:
+  - doc_id: CT-00009
+    version: V2.0
+    source_unit: '1.1'
+  split: dev
+- id: hard-cross-10
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份补充协议把月度可用性目标值由 99.50% 调整为 99.90%？
+  expected:
+  - doc_id: CT-00013
+    version: V2.0
+    source_unit: '1.1'
+  split: dev
+- id: hard-cross-11
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同规定批量数据导出任务不适用在线服务可用性考核，但平台故障导致任务失败须 4 小时内恢复？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '4.14'
+  split: test
+- id: hard-cross-12
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同规定高峰保障期间 P1 级故障响应时限缩短为 10 分钟？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '4.14'
+  split: test
+- id: hard-cross-13
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同约定同一产线超过 20% 设备离线且持续 30 分钟以上按 P2 级故障处理？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.14'
+  split: dev
+- id: hard-cross-14
+  kind: cross_contract_search
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 哪份合同约定双活切换演练不计入月度可用性考核，但操作失误导致的实际中断要计入？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '4.14'
+  split: dev
+- id: hard-numeric-01
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 单次事故的服务费减免上限和年度累计上限分别是多少？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  split: test
+- id: hard-numeric-02
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 当前的补充协议对单次事故和年度累计的服务费减免上限分别调整成了多少？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  forbidden:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  split: test
+- id: hard-numeric-03
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 如果月度可用性只有 99.2%，按表 2 属于哪个档位、可减免多少？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  split: dev
+- id: hard-numeric-04
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 月度可用性落到 98.7% 时，按阶梯应减免当月服务费的比例是多少？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  split: dev
+- id: hard-numeric-05
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 月度可用性为 99.5% 时，按表 2 属于哪个减免档位、比例是多少？
+  contract_no: CT-00015
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  split: dev
+- id: hard-numeric-06
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 金融行业客户合同对单次事故和年度累计的服务费减免上限分别定为多少？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '6.2'
+  split: test
+- id: hard-numeric-07
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 医疗行业客户合同的年度续约服务费按上年度的百分之多少执行，须提前多少天提出异议？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '3.2'
+  split: test
+- id: hard-numeric-08
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 物流行业客户合同规定的逾期付款违约金日费率和累计上限是多少？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '5.5'
+  split: dev
+- id: hard-numeric-09
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 政务行业客户合同对迟延交付超过多少工作日以及违约金累计上限如何约定？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '10.2'
+  split: dev
+- id: hard-numeric-10
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 生产设备物联平台合同规定 P2 级故障的响应和恢复时限各是多少分钟？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.5'
+  split: dev
+- id: hard-numeric-11
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 金融行业客户合同表 7 中核心服务的 RTO 和 RPO 分别是多少？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 7 业务连续性关键指标
+  split: test
+- id: hard-numeric-12
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 政务行业客户合同表 7 中核心服务的恢复时间目标和恢复点目标是多少？
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: table:表 7 业务连续性关键指标
+  split: test
+- id: hard-numeric-13
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 物流行业客户合同的核心服务 RTO 和 RPO 分别是多少？
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: table:表 7 业务连续性关键指标
+  split: dev
+- id: hard-numeric-14
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 医疗行业客户合同表 1 中 P1 响应时限和 P1 恢复时限分别是多少？
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  split: dev
+- id: hard-numeric-15
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 乙方迟延交付超过多少工作日要按日支付违约金，累计上限是未交付部分服务费的多少百分比？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '10.2'
+  split: dev
+- id: hard-numeric-16
+  kind: numeric_hard_negative
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 金融客户合同高危漏洞和中危漏洞的修复期限分别是多少自然日？
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '12.3'
+  split: test
+- id: hard-multihop-01
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: P1 响应时限和恢复时限分别是多少？如果响应超过约定时限，每次按当月服务费多少比例计减，单月封顶多少？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.5'
+  split: test
+- id: hard-multihop-02
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 服务级别报告每月第几天前提交？甲方对报告有异议要在几天内提出，乙方几天内答复？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.4'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.11'
+  split: test
+- id: hard-multihop-03
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 乙方迟延交付的违约金比例和累计上限是多少？除另有约定外，双方累计赔偿总额又受几个月服务费的限制？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '10.2'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '10.3'
+  split: dev
+- id: hard-multihop-04
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 高危和中危漏洞的修复期限分别是多久？每年安全自查或渗透测试要提前多久书面告知甲方？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '12.3'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '12.4'
+  split: dev
+- id: hard-multihop-05
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 灾备演练多久组织一次、报告要几天内提交？备份频率和恢复验证周期又是什么要求？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '14.3'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '14.4'
+  split: dev
+- id: hard-multihop-06
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 不可抗力发生后多久内要书面通知并证明？持续超过多少天可以解除合同？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '15.2'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '15.4'
+  split: test
+- id: hard-multihop-07
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 提前终止合同要提前多少天通知？合同终止或解除后，数据返还和文档移交要在多少天内完成？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '3.8'
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '16.4'
+  split: test
+- id: hard-multihop-08
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 没达到服务级别时减免金额怎么算？新签的补充协议把单次和年度的减免上限改成了多少？
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '1.1'
+  split: dev
+- id: hard-multihop-09
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 补充协议生效后，跨生效日的月度考核怎么处理？减免申请材料和核定流程又按什么执行？
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '2.5'
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '3.3'
+  split: dev
+- id: hard-multihop-10
+  kind: multi_hop
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 补充协议有没有改变服务费总额、付款节点与开票安排？数据保护和安全事件通知义务是否继续按主合同？
+  expected:
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '3.1'
+  - doc_id: CT-00001
+    version: V3.0
+    source_unit: '4.1'
+  split: dev
+- id: hard-multihop-11
+  kind: multi_hop
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 一般数据导出由谁审批，重要及以上事项的审批流程是什么？常规单次阈值又是多少？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '4.3'
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.1'
+  split: test
+- id: hard-multihop-12
+  kind: multi_hop
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 数据导出审批单和操作日志至少留存多久？临时授权有效期最长多少小时，到期怎么办？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '5.4'
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '7.2'
+  split: test
+- id: hard-multihop-13
+  kind: multi_hop
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 账号权限授予的常规单次阈值和审批人是什么？超阈值由谁审批、办理时限多久？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.1'
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: table:表 1 账号权限审批权限表
+  split: dev
+- id: hard-multihop-14
+  kind: multi_hop
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 重大变更的回滚预案要求多久内完成并验证什么？系统异常时发布负责人多久内响应、多久内恢复？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.2'
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.3'
+  split: dev
+- id: hard-tabletext-01
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 表 1 里 P2 响应时限是多少？4.5 条对 P2 恢复时限和进展通报频率又是怎么规定的？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '4.5'
+  split: test
+- id: hard-tabletext-02
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 表 2 的减免阶梯有几档，可用性 98.7% 适用哪档？6.2 条里的减免金额公式怎么写？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 2 服务费减免阶梯
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '6.2'
+  split: test
+- id: hard-tabletext-03
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 表 1 的月度可用性目标和 P1 响应时限是多少？4.2 条给出的可用性计算公式是什么？
+  contract_no: CT-00015
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 1 服务级别指标（SLA）
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '4.2'
+  split: dev
+- id: hard-tabletext-04
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 3 中患者敏感数据的留存期限是多久？8.18 条对诊疗记录用于科研训练怎么限制？
+  contract_no: CT-00007
+  expected:
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: table:表 3 数据分类与保护要求
+  - doc_id: CT-00007
+    version: V1.0
+    source_unit: '8.18'
+  split: dev
+- id: hard-tabletext-05
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 7 核心服务的 RTO 和 RPO 是多少？14.9 条要求高峰期前用运单和轨迹数据做什么演练？
+  contract_no: CT-00011
+  expected:
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: table:表 7 业务连续性关键指标
+  - doc_id: CT-00011
+    version: V1.0
+    source_unit: '14.9'
+  split: dev
+- id: hard-tabletext-06
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 表 4 重大变更的审批人和时限是什么？11.3 条对收到变更申请后的影响评估期限和内容怎么规定？
+  contract_no: CT-00015
+  expected:
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: table:表 4 变更类型与审批权限
+  - doc_id: CT-00015
+    version: V1.0
+    source_unit: '11.3'
+  split: test
+- id: hard-tabletext-07
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 表 5 特别重大和重大安全事件的通知时限分别是多久？8.3 条发生数据安全事件的通知和报告时限又是什么？
+  contract_no: CT-00017
+  expected:
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: table:表 5 安全事件分级与通知时限
+  - doc_id: CT-00017
+    version: V1.0
+    source_unit: '8.3'
+  split: test
+- id: hard-tabletext-08
+  kind: table_plus_text
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 里常规数据导出的阈值和审批人是什么？4.3 条对重要及以上事项的审批流程怎么规定？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: table:表 1 数据安全审批权限表
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '4.3'
+  split: dev
+- id: hard-tabletext-09
+  kind: table_plus_text
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 表 1 里账号权限授予常规事项的办理时限多久？5.1 条规定的常规单次阈值和审批人是什么？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: table:表 1 账号权限审批权限表
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.1'
+  split: dev
+- id: hard-tabletext-10
+  kind: table_plus_text
+  doc_type: contract
+  tenant: default
+  clearance: 内部
+  business_date: '2025-07-29'
+  query: 表 7 中核心服务和重要服务的 RTO/RPO 分别是多少？14.4 条对备份频率和恢复验证有什么要求？
+  contract_no: CT-00001
+  expected:
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: table:表 7 业务连续性关键指标
+  - doc_id: CT-00001
+    version: V1.0
+    source_unit: '14.4'
+  split: dev
+- id: hard-noanswer-01
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同有没有约定设备发生硬件故障时必须免费更换新机？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-noanswer-02
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 数据泄露事件发生后，乙方是否必须向甲方支付固定金额的赔偿？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-noanswer-03
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 乙方是否必须把平台源代码交由第三方托管？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-04
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同是否约定甲方员工享有多少天带薪年假？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-05
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同是否规定了乙方驻场人员的具体工位数量和办公面积？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-06
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同是否承诺平台通过网络安全等级保护四级测评？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-noanswer-07
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同是否约定乙方每年必须免费为甲方新增至少五个功能模块？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-noanswer-08
+  kind: no_answer
+  doc_type: contract
+  tenant: default
+  clearance: 机密
+  business_date: '2026-06-01'
+  query: 合同是否约定乙方必须为甲方垫付全部硬件采购费用？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-09
+  kind: no_answer
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 制度是否规定数据泄露事件中对受影响个人的固定赔偿金额？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-10
+  kind: no_answer
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 制度是否要求所有数据导出审批都要召开线下听证会？
+  expected: []
+  no_answer: true
+  split: dev
+- id: hard-noanswer-11
+  kind: no_answer
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 制度是否规定了数据治理专员的月度工资标准？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-noanswer-12
+  kind: no_answer
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 制度是否约定员工举报违规行为可获得多少金额的奖励？
+  expected: []
+  no_answer: true
+  split: test
+- id: hard-domain-01
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 数据安全与个人信息保护制度中，发现数据泄露与违规导出线索后应在多久内报告数据治理专员？
+  expected:
+  - doc_id: POL-DATA-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: test
+- id: hard-domain-02
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 生产变更与发布管理办法对变更失败与业务中断线索的报告时限是多久？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: test
+- id: hard-domain-03
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 故障与应急响应管理办法要求故障扩大与恢复超时线索多久内报告事件经理？
+  expected:
+  - doc_id: POL-INCIDENT-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: dev
+- id: hard-domain-04
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 客户服务与工单管理办法对工单超时与客户投诉升级线索的发现报告时限是多少？
+  expected:
+  - doc_id: POL-SERVICE-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: dev
+- id: hard-domain-05
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 计费结算与费用减免管理办法对错账、超额减免与结算纠纷线索的报告时限是多久？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: dev
+- id: hard-domain-06
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 指标口径与报表发布管理办法对口径不一致与报表数据失真线索的报告时限是多少？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: test
+- id: hard-domain-07
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 账号权限与最小授权管理办法对越权访问与账号滥用线索的发现报告时限是多久？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: test
+- id: hard-domain-08
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 供应商与外包服务管理办法对外包泄密与服务中断线索的报告时限是多久？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '6.3'
+  split: dev
+- id: hard-domain-09
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 账号权限制度规定，员工离岗或转岗后多久内要完成权限回收？特权账号多久复核一次？
+  expected:
+  - doc_id: POL-ACCESS-HD
+    version: V2.0
+    source_unit: '5.2'
+  split: dev
+- id: hard-domain-10
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 生产变更制度要求重大变更的回滚预案必须在多长时间内完成，还要验证什么？
+  expected:
+  - doc_id: POL-CHANGE-HD
+    version: V2.0
+    source_unit: '5.2'
+  split: dev
+- id: hard-domain-11
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 计费结算制度里，减免申请超过审批权限的要报谁复核，之后才能开票？
+  expected:
+  - doc_id: POL-BILLING-HD
+    version: V2.0
+    source_unit: '5.2'
+  split: test
+- id: hard-domain-12
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 指标口径制度规定同名指标口径冲突时以什么为准，报表哪里要标口径版本？
+  expected:
+  - doc_id: POL-METRIC-HD
+    version: V2.0
+    source_unit: '5.2'
+  split: test
+- id: hard-domain-13
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 供应商外包制度要求外包人员入场前签什么并通过什么评估？退出时要完成什么？
+  expected:
+  - doc_id: POL-VENDOR-HD
+    version: V2.0
+    source_unit: '5.2'
+  split: dev
+- id: hard-ambiguous-01
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 临时授权有效期最长不超过多久，到期后如何处理？
+  expected: []
+  ambiguous: true
+  split: dev
+- id: hard-ambiguous-02
+  kind: policy_domain_disambiguation
+  doc_type: policy
+  tenant: default
+  clearance: 内部
+  business_date: '2026-06-01'
+  query: 审批权限表中常规事项的办理时限是多久？
+  expected: []
+  ambiguous: true
+  split: dev

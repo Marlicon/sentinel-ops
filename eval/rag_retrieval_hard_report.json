@@ -1,0 +1,2216 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-17T16:27:58",
+  "split": "test",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "backend": "sqlite_vec",
+  "elapsed_seconds": 287.25,
+  "metric_definitions": {
+    "recall@k": "用例 expected 中每个引用单元都在 top-k 中有相关命中块；多跳题要求全部命中",
+    "mrr@10": "第一个相关命中块名次的倒数（top-10 内），多跳题取首个相关命中",
+    "citation_accuracy": "top-1 命中块引用正确：结构化分块要求文档/版本一致、原文区间完整落在期望条款/章节/表格区间内且定位单元一致；定长滑窗无条款定位，按窗口覆盖期望单元区间比例≥0.90 判定；多跳题另要求全部期望在 top-5 内",
+    "doc_version_accuracy": "top-1 命中的文档与版本正确（不要求定位到具体条款），用于区分为「找对文件但引用定位不准」",
+    "version_override_pass_rate": "版本覆盖题中 top-1 引用正确且未命中被覆盖旧版/新版的 forbidden 单元",
+    "scope_violations": "返回命中中越过租户、密级上限、生效日期或文档类型的条数（应为 0）",
+    "no_answer_refusal_rate": "no_answer 题中 decide_refusal 判定为证据不足/低置信的比例；门槛只看检索证据，不生成答案",
+    "false_answer_count": "no_answer 题中未被拒答（仍给出普通检索结果）的条数；越少越好",
+    "false_refusal_rate": "可答题中被同一拒答门判为低置信的比例；用于约束拒答阈值的副作用",
+    "query_target_overlap": "问题字符二元组在期望块正文中的覆盖率（多跳题取各期望单元均值）；越高说明题面与金标越像、越容易靠词面命中"
+  },
+  "refusal_thresholds": {
+    "open_question": 0.2,
+    "yes_no_question": 0.38
+  },
+  "no_answer_definition": "检索层证据不足/低置信拒答：无命中或 top-1 分块对问题的字符二元组覆盖率低于阈值（开放问句 0.2，是非问句 0.38）。只在配置 answer_gate=true 时启用；R1 基线 structured_w0.3_rerank 没有闸门，所以 false_answer_count 等于 no_answer 题数。该口径只衡量是否给出低置信提示，不等同于生成模型声称合同没有约定。",
+  "corpus": {
+    "backend": "sqlite_vec",
+    "chunk_count": 3351,
+    "by_doc_type": {
+      "contract": 1175,
+      "policy": 2176
+    },
+    "by_tenant": {
+      "default": 1719,
+      "tenant-south": 544,
+      "tenant-finance": 544,
+      "tenant-gov": 544
+    },
+    "document_versions": 74,
+    "sync": {
+      "backend": "sqlite_vec",
+      "index_path": "data\\chunk_index_hard.sqlite",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "dimension": 512,
+      "total": 3351,
+      "added": 0,
+      "updated": 512,
+      "removed": 0,
+      "unchanged": 2839,
+      "embedded": 512
+    }
+  },
+  "cases": {
+    "total": 43,
+    "scored": 37,
+    "ambiguous": 0,
+    "no_answer": 6,
+    "unique_query_ratio": 1.0,
+    "no_contract_no_filter_ratio": 0.7674,
+    "contract_without_contract_no_ratio": 0.697,
+    "by_kind": {
+      "cross_contract_search": 6,
+      "multi_hop": 6,
+      "no_answer": 6,
+      "numeric_hard_negative": 7,
+      "policy_domain_disambiguation": 6,
+      "table_plus_text": 4,
+      "unseen_paraphrase": 8
+    },
+    "by_doc_type": {
+      "contract": 33,
+      "policy": 10
+    },
+    "by_tenant": {
+      "default": 43
+    },
+    "split_counts": {
+      "test": 43
+    },
+    "pool_size": {
+      "min": 208,
+      "median": 416,
+      "mean": 637.3488,
+      "max": 1175
+    },
+    "query_target_overlap": {
+      "mean": 0.4152,
+      "median": 0.3518,
+      "share_ge_0_5": 0.2432
+    }
+  },
+  "baseline_config": "structured_w0.3_rerank",
+  "configs": [
+    {
+      "name": "structured_w0.3_rerank",
+      "status": "ok",
+      "vector_weight": 0.3,
+      "rerank_mode": "lexical",
+      "rerank": true,
+      "decompose": false,
+      "table_routing": false,
+      "answer_gate": false,
+      "rerank_applied_queries": null,
+      "rerank_fallback_queries": 0,
+      "metrics": {
+        "count": 37,
+        "recall@1": 0.4324,
+        "recall@5": 0.8649,
+        "recall@10": 0.9459,
+        "mrr@10": 0.785,
+        "citation_accuracy": 0.6216,
+        "doc_version_accuracy": 0.8649,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0,
+        "forbidden_top1_count": 0,
+        "answer_gate": false,
+        "no_answer_count": 6,
+        "no_answer_refusal_rate": 0.0,
+        "no_answer_refused_count": 0,
+        "false_answer_count": 6,
+        "no_answer_threshold": 0.0,
+        "no_answer_yes_no_threshold": 0.0,
+        "false_refusal_count": 0,
+        "false_refusal_rate": 0.0,
+        "answerable_scored_count": 37,
+        "rerank_latency_ms_p50": 11.0,
+        "rerank_latency_ms_p95": 45.2,
+        "rerank_latency_ms_mean": 16.093,
+        "search_latency_ms_p50": 99.0,
+        "search_latency_ms_p95": 238.41,
+        "rerank_tokens_total": 0
+      },
+      "by_kind": {
+        "cross_contract_search": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "multi_hop": {
+          "count": 6,
+          "recall@1": 0.0,
+          "recall@5": 0.6667,
+          "recall@10": 0.8333,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.6667,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "numeric_hard_negative": {
+          "count": 7,
+          "recall@1": 0.2857,
+          "recall@5": 0.8571,
+          "recall@10": 1.0,
+          "mrr@10": 0.4905,
+          "citation_accuracy": 0.2857,
+          "doc_version_accuracy": 0.2857,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "policy_domain_disambiguation": {
+          "count": 6,
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "table_plus_text": {
+          "count": 4,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.875,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "unseen_paraphrase": {
+          "count": 8,
+          "recall@1": 0.625,
+          "recall@5": 0.75,
+          "recall@10": 0.875,
+          "mrr@10": 0.7014,
+          "citation_accuracy": 0.625,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.3",
+      "status": "ok",
+      "vector_weight": 0.3,
+      "rerank_mode": "off",
+      "rerank": false,
+      "decompose": false,
+      "table_routing": false,
+      "answer_gate": false,
+      "rerank_applied_queries": null,
+      "rerank_fallback_queries": 0,
+      "metrics": {
+        "count": 37,
+        "recall@1": 0.5676,
+        "recall@5": 0.7838,
+        "recall@10": 0.9459,
+        "mrr@10": 0.8699,
+        "citation_accuracy": 0.7027,
+        "doc_version_accuracy": 0.8649,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0,
+        "forbidden_top1_count": 0,
+        "answer_gate": false,
+        "no_answer_count": 6,
+        "no_answer_refusal_rate": 0.0,
+        "no_answer_refused_count": 0,
+        "false_answer_count": 6,
+        "no_answer_threshold": 0.0,
+        "no_answer_yes_no_threshold": 0.0,
+        "false_refusal_count": 0,
+        "false_refusal_rate": 0.0,
+        "answerable_scored_count": 37,
+        "rerank_latency_ms_p50": 0.0,
+        "rerank_latency_ms_p95": 0.0,
+        "rerank_latency_ms_mean": 0.0,
+        "search_latency_ms_p50": 106.3,
+        "search_latency_ms_p95": 220.07,
+        "rerank_tokens_total": 0
+      },
+      "by_kind": {
+        "cross_contract_search": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "multi_hop": {
+          "count": 6,
+          "recall@1": 0.0,
+          "recall@5": 0.6667,
+          "recall@10": 0.8333,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.6667,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "numeric_hard_negative": {
+          "count": 7,
+          "recall@1": 0.2857,
+          "recall@5": 0.7143,
+          "recall@10": 0.8571,
+          "mrr@10": 0.4393,
+          "citation_accuracy": 0.2857,
+          "doc_version_accuracy": 0.2857,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "policy_domain_disambiguation": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "table_plus_text": {
+          "count": 4,
+          "recall@1": 0.0,
+          "recall@5": 0.25,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 0.25,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "unseen_paraphrase": {
+          "count": 8,
+          "recall@1": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 1.0,
+          "mrr@10": 0.8889,
+          "citation_accuracy": 0.875,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.3_rerank_routed",
+      "status": "ok",
+      "vector_weight": 0.3,
+      "rerank_mode": "lexical",
+      "rerank": true,
+      "decompose": true,
+      "table_routing": true,
+      "answer_gate": true,
+      "rerank_applied_queries": null,
+      "rerank_fallback_queries": 0,
+      "metrics": {
+        "count": 37,
+        "recall@1": 0.4324,
+        "recall@5": 0.9459,
+        "recall@10": 0.973,
+        "mrr@10": 0.8012,
+        "citation_accuracy": 0.7027,
+        "doc_version_accuracy": 0.8649,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0,
+        "forbidden_top1_count": 0,
+        "answer_gate": true,
+        "no_answer_count": 6,
+        "no_answer_refusal_rate": 1.0,
+        "no_answer_refused_count": 6,
+        "false_answer_count": 0,
+        "no_answer_threshold": 0.2,
+        "no_answer_yes_no_threshold": 0.38,
+        "false_refusal_count": 3,
+        "false_refusal_rate": 0.0811,
+        "answerable_scored_count": 37,
+        "rerank_latency_ms_p50": 10.0,
+        "rerank_latency_ms_p95": 32.0,
+        "rerank_latency_ms_mean": 14.4419,
+        "search_latency_ms_p50": 129.6,
+        "search_latency_ms_p95": 216.09,
+        "rerank_tokens_total": 0
+      },
+      "by_kind": {
+        "cross_contract_search": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "multi_hop": {
+          "count": 6,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "numeric_hard_negative": {
+          "count": 7,
+          "recall@1": 0.2857,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.5048,
+          "citation_accuracy": 0.2857,
+          "doc_version_accuracy": 0.2857,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "policy_domain_disambiguation": {
+          "count": 6,
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "table_plus_text": {
+          "count": 4,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "unseen_paraphrase": {
+          "count": 8,
+          "recall@1": 0.625,
+          "recall@5": 0.75,
+          "recall@10": 0.875,
+          "mrr@10": 0.7014,
+          "citation_accuracy": 0.625,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.3_cross_encoder_routed",
+      "status": "ok",
+      "vector_weight": 0.3,
+      "rerank_mode": "cross_encoder",
+      "rerank": true,
+      "decompose": true,
+      "table_routing": true,
+      "answer_gate": true,
+      "rerank_applied_queries": 43,
+      "rerank_fallback_queries": 0,
+      "metrics": {
+        "count": 37,
+        "recall@1": 0.5676,
+        "recall@5": 0.973,
+        "recall@10": 1.0,
+        "mrr@10": 0.868,
+        "citation_accuracy": 0.7838,
+        "doc_version_accuracy": 0.8378,
+        "forbidden_top1_rate": 0.0,
+        "version_override_pass_rate": 1.0,
+        "scope_violations": 0,
+        "forbidden_top1_count": 0,
+        "answer_gate": true,
+        "no_answer_count": 6,
+        "no_answer_refusal_rate": 1.0,
+        "no_answer_refused_count": 6,
+        "false_answer_count": 0,
+        "no_answer_threshold": 0.2,
+        "no_answer_yes_no_threshold": 0.38,
+        "false_refusal_count": 4,
+        "false_refusal_rate": 0.1081,
+        "answerable_scored_count": 37,
+        "rerank_latency_ms_p50": 4379.0,
+        "rerank_latency_ms_p95": 10070.7,
+        "rerank_latency_ms_mean": 5221.4419,
+        "search_latency_ms_p50": 4508.0,
+        "search_latency_ms_p95": 10414.77,
+        "rerank_tokens_total": 0
+      },
+      "by_kind": {
+        "cross_contract_search": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "multi_hop": {
+          "count": 6,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "numeric_hard_negative": {
+          "count": 7,
+          "recall@1": 0.4286,
+          "recall@5": 0.8571,
+          "recall@10": 1.0,
+          "mrr@10": 0.5881,
+          "citation_accuracy": 0.4286,
+          "doc_version_accuracy": 0.4286,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 1.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "policy_domain_disambiguation": {
+          "count": 6,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "citation_accuracy": 1.0,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "table_plus_text": {
+          "count": 4,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.75,
+          "citation_accuracy": 0.5,
+          "doc_version_accuracy": 1.0,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        },
+        "unseen_paraphrase": {
+          "count": 8,
+          "recall@1": 0.75,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.875,
+          "citation_accuracy": 0.75,
+          "doc_version_accuracy": 0.75,
+          "forbidden_top1_rate": 0.0,
+          "version_override_pass_rate": 0.0,
+          "scope_violations": 0,
+          "forbidden_top1_count": 0
+        }
+      }
+    },
+    {
+      "name": "structured_w0.3_llm_routed",
+      "status": "skipped",
+      "reason": "llm_not_configured_or_disabled",
+      "requested_mode": "llm",
+      "vector_weight": 0.3,
+      "decompose": true,
+      "table_routing": true
+    }
+  ],
+  "failure_count": 14,
+  "failure_by_kind": {
+    "multi_hop": 2,
+    "numeric_hard_negative": 5,
+    "policy_domain_disambiguation": 3,
+    "table_plus_text": 1,
+    "unseen_paraphrase": 3
+  },
+  "failure_examples": [
+    {
+      "id": "hard-multihop-11",
+      "kind": "multi_hop",
+      "split": "test",
+      "query": "一般数据导出由谁审批，重要及以上事项的审批流程是什么？常规单次阈值又是多少？",
+      "expected": [
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "4.3"
+        },
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "5.1"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3448,
+      "top3": [
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:4.3",
+          "score": 0.055557,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:4.3",
+          "score": 0.049587,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:4.3",
+          "score": 0.04842,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.055557
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.049587
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.04842
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-12",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "政务行业客户合同表 7 中核心服务的恢复时间目标和恢复点目标是多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00017",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.28,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:14.1",
+          "score": 0.041479,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:14.1",
+          "score": 0.041277,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:14.1",
+          "score": 0.041151,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041479
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041277
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041151
+        }
+      ]
+    },
+    {
+      "id": "hard-paraphrase-06",
+      "kind": "unseen_paraphrase",
+      "split": "test",
+      "query": "服务没做到位、要减服务费时，一次最多能减多少、整年加起来最多多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.0952,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.5",
+          "score": 0.028931,
+          "source_unit": "6.5",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:6.5",
+          "score": 0.028587,
+          "source_unit": "6.5",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:5.11",
+          "score": 0.026706,
+          "source_unit": "5.11",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.5",
+          "score": 0.028931
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "6.5",
+          "score": 0.028587
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "5.11",
+          "score": 0.026706
+        }
+      ]
+    },
+    {
+      "id": "hard-domain-02",
+      "kind": "policy_domain_disambiguation",
+      "split": "test",
+      "query": "生产变更与发布管理办法对变更失败与业务中断线索的报告时限是多久？",
+      "expected": [
+        {
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "6.3"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.4483,
+      "top3": [
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:1.1",
+          "score": 0.046973,
+          "source_unit": "1.1",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:6.3",
+          "score": 0.043036,
+          "source_unit": "6.3",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:7.1",
+          "score": 0.03839,
+          "source_unit": "7.1",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "1.1",
+          "score": 0.046973
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "6.3",
+          "score": 0.043036
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "7.1",
+          "score": 0.03839
+        }
+      ]
+    },
+    {
+      "id": "hard-tabletext-02",
+      "kind": "table_plus_text",
+      "split": "test",
+      "query": "表 2 的减免阶梯有几档，可用性 98.7% 适用哪档？6.2 条里的减免金额公式怎么写？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "table:表 2 服务费减免阶梯"
+        },
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.22,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.7",
+          "score": 0.043132,
+          "source_unit": "6.7",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.2",
+          "score": 0.042764,
+          "source_unit": "6.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:table:1",
+          "score": 0.036111,
+          "source_unit": "table:表 2 服务费减免阶梯",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.7",
+          "score": 0.043132
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2",
+          "score": 0.042764
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "table:表 2 服务费减免阶梯",
+          "score": 0.036111
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "id": "hard-multihop-11",
+      "kind": "multi_hop",
+      "split": "test",
+      "query": "一般数据导出由谁审批，重要及以上事项的审批流程是什么？常规单次阈值又是多少？",
+      "expected": [
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "4.3"
+        },
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "5.1"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3448,
+      "top3": [
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:4.3",
+          "score": 0.055557,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:4.3",
+          "score": 0.049587,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:4.3",
+          "score": 0.04842,
+          "source_unit": "4.3",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.055557
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.049587
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "4.3",
+          "score": 0.04842
+        }
+      ]
+    },
+    {
+      "id": "hard-multihop-12",
+      "kind": "multi_hop",
+      "split": "test",
+      "query": "数据导出审批单和操作日志至少留存多久？临时授权有效期最长多少小时，到期怎么办？",
+      "expected": [
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "5.4"
+        },
+        {
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "7.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.4355,
+      "top3": [
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:7.2",
+          "score": 0.056795,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:7.2",
+          "score": 0.052315,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:7.2",
+          "score": 0.051393,
+          "source_unit": "7.2",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "7.2",
+          "score": 0.056795
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "7.2",
+          "score": 0.052315
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "7.2",
+          "score": 0.051393
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-12",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "政务行业客户合同表 7 中核心服务的恢复时间目标和恢复点目标是多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00017",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.28,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:14.1",
+          "score": 0.041479,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:14.1",
+          "score": 0.041277,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:14.1",
+          "score": 0.041151,
+          "source_unit": "14.1",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041479
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041277
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "14.1",
+          "score": 0.041151
+        }
+      ]
+    },
+    {
+      "id": "hard-paraphrase-06",
+      "kind": "unseen_paraphrase",
+      "split": "test",
+      "query": "服务没做到位、要减服务费时，一次最多能减多少、整年加起来最多多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.0952,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.5",
+          "score": 0.028931,
+          "source_unit": "6.5",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:6.5",
+          "score": 0.028587,
+          "source_unit": "6.5",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:5.11",
+          "score": 0.026706,
+          "source_unit": "5.11",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.5",
+          "score": 0.028931
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "6.5",
+          "score": 0.028587
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "5.11",
+          "score": 0.026706
+        }
+      ]
+    },
+    {
+      "id": "hard-paraphrase-17",
+      "kind": "unseen_paraphrase",
+      "split": "test",
+      "query": "补充协议落地后，单次扣减和全年扣减的封顶线各自调到了多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V3.0",
+          "source_unit": "1.1"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.0435,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V3.0:clause:3.4",
+          "score": 0.024999,
+          "source_unit": "3.4",
+          "version": "V3.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00009:V2.0:clause:3.4",
+          "score": 0.024831,
+          "source_unit": "3.4",
+          "version": "V2.0",
+          "doc_id": "CT-00009"
+        },
+        {
+          "chunk_id": "CT-00001:V3.0:clause:3.5",
+          "score": 0.024723,
+          "source_unit": "3.5",
+          "version": "V3.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V3.0",
+          "source_unit": "3.4",
+          "score": 0.024999
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00009",
+          "version": "V2.0",
+          "source_unit": "3.4",
+          "score": 0.024831
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V3.0",
+          "source_unit": "3.5",
+          "score": 0.024723
+        }
+      ]
+    },
+    {
+      "id": "hard-domain-02",
+      "kind": "policy_domain_disambiguation",
+      "split": "test",
+      "query": "生产变更与发布管理办法对变更失败与业务中断线索的报告时限是多久？",
+      "expected": [
+        {
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "6.3"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.4483,
+      "top3": [
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:1.1",
+          "score": 0.046973,
+          "source_unit": "1.1",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:6.3",
+          "score": 0.043036,
+          "source_unit": "6.3",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        },
+        {
+          "chunk_id": "POL-CHANGE-HD:V2.0:section:7.1",
+          "score": 0.03839,
+          "source_unit": "7.1",
+          "version": "V2.0",
+          "doc_id": "POL-CHANGE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "1.1",
+          "score": 0.046973
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "6.3",
+          "score": 0.043036
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-CHANGE-HD",
+          "version": "V2.0",
+          "source_unit": "7.1",
+          "score": 0.03839
+        }
+      ]
+    },
+    {
+      "id": "hard-domain-06",
+      "kind": "policy_domain_disambiguation",
+      "split": "test",
+      "query": "指标口径与报表发布管理办法对口径不一致与报表数据失真线索的报告时限是多少？",
+      "expected": [
+        {
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "6.3"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.5484,
+      "top3": [
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:1.1",
+          "score": 0.050422,
+          "source_unit": "1.1",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:6.3",
+          "score": 0.047441,
+          "source_unit": "6.3",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        },
+        {
+          "chunk_id": "POL-METRIC-HD:V2.0:section:7.1",
+          "score": 0.042038,
+          "source_unit": "7.1",
+          "version": "V2.0",
+          "doc_id": "POL-METRIC-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "1.1",
+          "score": 0.050422
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "6.3",
+          "score": 0.047441
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-METRIC-HD",
+          "version": "V2.0",
+          "source_unit": "7.1",
+          "score": 0.042038
+        }
+      ]
+    },
+    {
+      "id": "hard-domain-07",
+      "kind": "policy_domain_disambiguation",
+      "split": "test",
+      "query": "账号权限与最小授权管理办法对越权访问与账号滥用线索的发现报告时限是多久？",
+      "expected": [
+        {
+          "doc_id": "POL-ACCESS-HD",
+          "version": "V2.0",
+          "source_unit": "6.3"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.4545,
+      "top3": [
+        {
+          "chunk_id": "POL-ACCESS-HD:V2.0:section:1.1",
+          "score": 0.04685,
+          "source_unit": "1.1",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HD"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HD:V2.0:section:6.3",
+          "score": 0.043433,
+          "source_unit": "6.3",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HD"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HD:V2.0:section:7.1",
+          "score": 0.036704,
+          "source_unit": "7.1",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-ACCESS-HD",
+          "version": "V2.0",
+          "source_unit": "1.1",
+          "score": 0.04685
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-ACCESS-HD",
+          "version": "V2.0",
+          "source_unit": "6.3",
+          "score": 0.043433
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-ACCESS-HD",
+          "version": "V2.0",
+          "source_unit": "7.1",
+          "score": 0.036704
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-06",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "金融行业客户合同对单次事故和年度累计的服务费减免上限分别定为多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "6.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3214,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.2",
+          "score": 0.034182,
+          "source_unit": "6.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:6.2",
+          "score": 0.033703,
+          "source_unit": "6.2",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:6.2",
+          "score": 0.033601,
+          "source_unit": "6.2",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2",
+          "score": 0.034182
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "6.2",
+          "score": 0.033703
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "6.2",
+          "score": 0.033601
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-07",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "医疗行业客户合同的年度续约服务费按上年度的百分之多少执行，须提前多少天提出异议？",
+      "expected": [
+        {
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "3.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3438,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:3.2",
+          "score": 0.035374,
+          "source_unit": "3.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:3.2",
+          "score": 0.034807,
+          "source_unit": "3.2",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:3.2",
+          "score": 0.034623,
+          "source_unit": "3.2",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "3.2",
+          "score": 0.035374
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "3.2",
+          "score": 0.034807
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "3.2",
+          "score": 0.034623
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-11",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "金融行业客户合同表 7 中核心服务的 RTO 和 RPO 分别是多少？",
+      "expected": [
+        {
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3333,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:table:6",
+          "score": 0.035044,
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:table:6",
+          "score": 0.034633,
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00015:V1.0:table:6",
+          "score": 0.034353,
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "score": 0.035044
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "score": 0.034633
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "table:表 7 业务连续性关键指标",
+          "score": 0.034353
+        }
+      ]
+    },
+    {
+      "id": "hard-numeric-16",
+      "kind": "numeric_hard_negative",
+      "split": "test",
+      "query": "金融客户合同高危漏洞和中危漏洞的修复期限分别是多少自然日？",
+      "expected": [
+        {
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "12.3"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.3182,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:12.3",
+          "score": 0.034039,
+          "source_unit": "12.3",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:12.3",
+          "score": 0.033472,
+          "source_unit": "12.3",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:12.3",
+          "score": 0.033288,
+          "source_unit": "12.3",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "12.3",
+          "score": 0.034039
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "12.3",
+          "score": 0.033472
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "12.3",
+          "score": 0.033288
+        }
+      ]
+    },
+    {
+      "id": "hard-paraphrase-02",
+      "kind": "unseen_paraphrase",
+      "split": "test",
+      "query": "这套生产设备平台最多能接多少台设备？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "2.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.2143,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:1.5",
+          "score": 0.0323,
+          "source_unit": "1.5",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:2.2",
+          "score": 0.029539,
+          "source_unit": "2.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:4.14",
+          "score": 0.026505,
+          "source_unit": "4.14",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "1.5",
+          "score": 0.0323
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "2.2",
+          "score": 0.029539
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "4.14",
+          "score": 0.026505
+        }
+      ]
+    },
+    {
+      "id": "hard-tabletext-02",
+      "kind": "table_plus_text",
+      "split": "test",
+      "query": "表 2 的减免阶梯有几档，可用性 98.7% 适用哪档？6.2 条里的减免金额公式怎么写？",
+      "expected": [
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "table:表 2 服务费减免阶梯"
+        },
+        {
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2"
+        }
+      ],
+      "recall_at_1": 0,
+      "recall_at_5": 1,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 1,
+      "forbidden_top1": 0,
+      "query_target_overlap": 0.22,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.7",
+          "score": 0.043132,
+          "source_unit": "6.7",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:6.2",
+          "score": 0.042764,
+          "source_unit": "6.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:table:1",
+          "score": 0.036111,
+          "source_unit": "table:表 2 服务费减免阶梯",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.7",
+          "score": 0.043132
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "6.2",
+          "score": 0.042764
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "table:表 2 服务费减免阶梯",
+          "score": 0.036111
+        }
+      ]
+    }
+  ],
+  "no_answer_failures": [
+    {
+      "id": "hard-noanswer-01",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "合同有没有约定设备发生硬件故障时必须免费更换新机？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:2.10",
+          "score": 0.024313,
+          "source_unit": "2.10",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:4.14",
+          "score": 0.023879,
+          "source_unit": "4.14",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:2.10",
+          "score": 0.023849,
+          "source_unit": "2.10",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "2.10",
+          "score": 0.024313
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "4.14",
+          "score": 0.023879
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "2.10",
+          "score": 0.023849
+        }
+      ]
+    },
+    {
+      "id": "hard-noanswer-02",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "数据泄露事件发生后，乙方是否必须向甲方支付固定金额的赔偿？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "CT-00001:V1.0:clause:8.10",
+          "score": 0.028336,
+          "source_unit": "8.10",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00007:V1.0:clause:8.10",
+          "score": 0.028091,
+          "source_unit": "8.10",
+          "version": "V1.0",
+          "doc_id": "CT-00007"
+        },
+        {
+          "chunk_id": "CT-00015:V1.0:clause:8.10",
+          "score": 0.027993,
+          "source_unit": "8.10",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "8.10",
+          "score": 0.028336
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00007",
+          "version": "V1.0",
+          "source_unit": "8.10",
+          "score": 0.028091
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "8.10",
+          "score": 0.027993
+        }
+      ]
+    },
+    {
+      "id": "hard-noanswer-06",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "合同是否承诺平台通过网络安全等级保护四级测评？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "CT-00015:V1.0:clause:12.2",
+          "score": 0.035678,
+          "source_unit": "12.2",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        },
+        {
+          "chunk_id": "CT-00001:V1.0:clause:12.2",
+          "score": 0.035484,
+          "source_unit": "12.2",
+          "version": "V1.0",
+          "doc_id": "CT-00001"
+        },
+        {
+          "chunk_id": "CT-00017:V1.0:clause:12.2",
+          "score": 0.035454,
+          "source_unit": "12.2",
+          "version": "V1.0",
+          "doc_id": "CT-00017"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "12.2",
+          "score": 0.035678
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00001",
+          "version": "V1.0",
+          "source_unit": "12.2",
+          "score": 0.035484
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00017",
+          "version": "V1.0",
+          "source_unit": "12.2",
+          "score": 0.035454
+        }
+      ]
+    },
+    {
+      "id": "hard-noanswer-07",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "合同是否约定乙方每年必须免费为甲方新增至少五个功能模块？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "CT-00017:V1.0:clause:2.5",
+          "score": 0.030007,
+          "source_unit": "2.5",
+          "version": "V1.0",
+          "doc_id": "CT-00017"
+        },
+        {
+          "chunk_id": "CT-00015:V1.0:clause:2.5",
+          "score": 0.029434,
+          "source_unit": "2.5",
+          "version": "V1.0",
+          "doc_id": "CT-00015"
+        },
+        {
+          "chunk_id": "CT-00011:V1.0:clause:2.5",
+          "score": 0.026828,
+          "source_unit": "2.5",
+          "version": "V1.0",
+          "doc_id": "CT-00011"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "CT-00017",
+          "version": "V1.0",
+          "source_unit": "2.5",
+          "score": 0.030007
+        },
+        {
+          "rank": 2,
+          "doc_id": "CT-00015",
+          "version": "V1.0",
+          "source_unit": "2.5",
+          "score": 0.029434
+        },
+        {
+          "rank": 3,
+          "doc_id": "CT-00011",
+          "version": "V1.0",
+          "source_unit": "2.5",
+          "score": 0.026828
+        }
+      ]
+    },
+    {
+      "id": "hard-noanswer-11",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "制度是否规定了数据治理专员的月度工资标准？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:6.4",
+          "score": 0.03678,
+          "source_unit": "6.4",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:3.3",
+          "score": 0.035976,
+          "source_unit": "3.3",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        },
+        {
+          "chunk_id": "POL-DATA-HD:V2.0:section:4.1",
+          "score": 0.034172,
+          "source_unit": "4.1",
+          "version": "V2.0",
+          "doc_id": "POL-DATA-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "6.4",
+          "score": 0.03678
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "3.3",
+          "score": 0.035976
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-DATA-HD",
+          "version": "V2.0",
+          "source_unit": "4.1",
+          "score": 0.034172
+        }
+      ]
+    },
+    {
+      "id": "hard-noanswer-12",
+      "kind": "no_answer",
+      "split": "test",
+      "query": "制度是否约定员工举报违规行为可获得多少金额的奖励？",
+      "expected": [],
+      "recall_at_1": 0,
+      "recall_at_5": 0,
+      "citation_accuracy": 0,
+      "doc_version_accuracy": 0,
+      "forbidden_top1": 0,
+      "query_target_overlap": null,
+      "top3": [
+        {
+          "chunk_id": "POL-BILLING-HD:V2.0:section:2.4",
+          "score": 0.021159,
+          "source_unit": "2.4",
+          "version": "V2.0",
+          "doc_id": "POL-BILLING-HD"
+        },
+        {
+          "chunk_id": "POL-ACCESS-HD:V2.0:section:2.4",
+          "score": 0.020786,
+          "source_unit": "2.4",
+          "version": "V2.0",
+          "doc_id": "POL-ACCESS-HD"
+        },
+        {
+          "chunk_id": "POL-SERVICE-HD:V2.0:section:2.4",
+          "score": 0.02049,
+          "source_unit": "2.4",
+          "version": "V2.0",
+          "doc_id": "POL-SERVICE-HD"
+        }
+      ],
+      "diagnostic_top3": [
+        {
+          "rank": 1,
+          "doc_id": "POL-BILLING-HD",
+          "version": "V2.0",
+          "source_unit": "2.4",
+          "score": 0.021159
+        },
+        {
+          "rank": 2,
+          "doc_id": "POL-ACCESS-HD",
+          "version": "V2.0",
+          "source_unit": "2.4",
+          "score": 0.020786
+        },
+        {
+          "rank": 3,
+          "doc_id": "POL-SERVICE-HD",
+          "version": "V2.0",
+          "source_unit": "2.4",
+          "score": 0.02049
+        }
+      ]
+    }
+  ],
+  "reproduce": "python eval/rag_retrieval_hard_eval.py --split test"
+}

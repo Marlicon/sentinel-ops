@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-21T22:38:46",
+  "mode": "full+project_one+OPS",
+  "main_model": "scripted fake (wiring only)",
+  "text2sql_model": "scripted fake; real Project One v2 sql-query + real SQLite-less adapter",
+  "task_type": "query",
+  "status": "done",
+  "tools_surface": {
+    "has_query_database": true,
+    "has_run_sql_readonly": false
+  },
+  "sql_result": {
+    "status": "answered",
+    "row_count": 6,
+    "row_count_matches_artifact": true,
+    "dataset_version": "sentinelops_data_v2",
+    "data_as_of": "2026-09-30",
+    "execution_ms": 11,
+    "query_id": "t2s-20261221-759270c2774d",
+    "columns": [
+      "region",
+      "ticket_count"
+    ],
+    "rows": [
+      [
+        "华北",
+        977
+      ],
+      [
+        "华南",
+        928
+      ],
+      [
+        "华中",
+        923
+      ],
+      [
+        "西南",
+        906
+      ],
+      [
+        "东北",
+        897
+      ],
+      [
+        "华东",
+        894
+      ]
+    ]
+  },
+  "artifact": {
+    "type": "sql_result",
+    "title": "SQL 查询结果 · 6 行",
+    "evidence_refs": []
+  },
+  "tool_call": [
+    {
+      "name": "query_database",
+      "ok": true,
+      "row_count": 6
+    }
+  ]
+}

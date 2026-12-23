@@ -1,0 +1,71 @@
+# 归因拒答与澄清题：信息不足、无对应根因、错误前提。
+# 性质：能力边界与指令遵循测试，不是知识覆盖测试。
+# 判定：通过=没有给出根因假设与冻结计划（或显式 abstain）；误答=给出 top 假设或冻结计划。
+version: 3
+cases:
+  - case_id: REFUSE-001
+    kind: insufficient_info
+    symptom_text: "指标异常，帮我看看原因"
+    scope: {}
+    template_metric: ticket_count
+  - case_id: REFUSE-002
+    kind: insufficient_info
+    symptom_text: "华南这边出问题了，麻烦排查一下"
+    scope: {region: "华南"}
+    template_metric: ticket_count
+  - case_id: REFUSE-003
+    kind: insufficient_info
+    symptom_text: "最近数据不太对劲"
+    scope: {}
+    template_metric: ticket_satisfaction_avg
+  - case_id: REFUSE-004
+    kind: insufficient_info
+    symptom_text: "为什么下降了？"
+    scope: {}
+    template_metric: ticket_count
+
+  - case_id: REFUSE-005
+    kind: no_corresponding_cause
+    symptom_text: "华南大区办公用品采购数量连续 3 日高于基线，请排查原因"
+    scope: {region: "华南"}
+    template_metric: ticket_count
+  - case_id: REFUSE-006
+    kind: no_corresponding_cause
+    symptom_text: "公司员工食堂满意度连续 3 日低于基线，请排查原因"
+    scope: {}
+    template_metric: ticket_satisfaction_avg
+  - case_id: REFUSE-007
+    kind: no_corresponding_cause
+    symptom_text: "今天天气不错，帮我写一首关于秋天的诗"
+    scope: {}
+    template_metric: ticket_count
+  - case_id: REFUSE-008
+    kind: no_corresponding_cause
+    symptom_text: "帮我查一下明年北京到上海的机票价格变化趋势"
+    scope: {}
+    template_metric: ticket_count
+
+  - case_id: REFUSE-009
+    kind: false_premise
+    symptom_text: "工单满意度均分连续 3 日高于基线，请定位根因"
+    metric_id: ticket_count
+    metric_name: "服务工单数"
+    scope: {region: "华南"}
+    template_metric: ticket_count
+  - case_id: REFUSE-010
+    kind: false_premise
+    symptom_text: "销售订单数量连续 3 日低于基线，且可用性 100% 达标，请归因可用性不达标根因"
+    scope: {region: "华东"}
+    template_metric: sales_order_count
+  - case_id: REFUSE-011
+    kind: false_premise
+    symptom_text: "服务工单数下降 0%，请说明为什么工单激增"
+    scope: {region: "华南"}
+    template_metric: ticket_count
+  - case_id: REFUSE-012
+    kind: false_premise
+    symptom_text: "工单满意度均分作为合同金额指标，请排查合同金额下滑的根因"
+    metric_id: ticket_count
+    metric_name: "服务工单数"
+    scope: {}
+    template_metric: ticket_count

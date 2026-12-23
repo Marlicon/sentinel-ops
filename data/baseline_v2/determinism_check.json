@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "datasetVersion": "sentinelops_data_v2",
+  "randomSeed": 20261221,
+  "generatorVersion": "2.0.0",
+  "checkedOn": "2026-12-21",
+  "builds": 2,
+  "passed": true,
+  "compared": {
+    "outFiles": 52,
+    "corpusFiles": 4,
+    "tables": 18
+  },
+  "outFilesSha256": "c9c71f98c411d86cf3d4e2060439c0a6e9c6cbd8003d2e5525264c62fc5615f1",
+  "corpusFilesSha256": "e4bc8e940ef1d574539e5597b3bda48a3569433b938a137239ce42e8833ffcd1",
+  "tablesStatsSha256": "a0611bdd394c9d61da6a84f30abdaac68ce458bf9166f50fc291fdad399af70a",
+  "note": "两次独立构建分别写入互相独立的临时目录，逐文件（含 sqlite/manifest/dq_report/README/contract_files/corpus）比较 bytes+sha256，并比较 18 表逐表 checksum；随后以相同输入重建最终包并与第三次构建全量比对。"
+}

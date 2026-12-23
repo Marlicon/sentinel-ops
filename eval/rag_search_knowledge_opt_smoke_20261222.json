@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-12-22T21:26:23+08:00",
+  "query": "region=华东、industry=制造 的 服务工单数 在 2026-08-22 至 2026-09-16 观测值 34，基线 8，相对偏离 +3.25。",
+  "results": {
+    "anomaly_case": {
+      "latencyMs": 802.0,
+      "hit_count": 10,
+      "channels": {
+        "doc_count": 260,
+        "vector": true,
+        "vector_weight": 0.3,
+        "channel_count": 3,
+        "pool_policy": "cards",
+        "prior": {
+          "metric_id": "ticket_count",
+          "primary_types": [
+            "service_ticket"
+          ],
+          "secondary_types": [
+            "service_contract",
+            "sales_order"
+          ],
+          "source": "metric_catalog",
+          "anomaly_metric_boost": 1.3,
+          "evidence_type_boost_primary": 3.0,
+          "evidence_type_boost_secondary": 1.5
+        }
+      },
+      "top_hits": [
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-414@v2",
+          "title": "异常案例 CASE-414",
+          "evidence_refs": []
+        },
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-210@v2",
+          "title": "异常案例 CASE-210",
+          "evidence_refs": []
+        },
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-460@v2",
+          "title": "异常案例 CASE-460",
+          "evidence_refs": []
+        }
+      ]
+    },
+    "evidence_doc": {
+      "latencyMs": 342.9,
+      "hit_count": 10,
+      "channels": {
+        "doc_count": 3898,
+        "vector": true,
+        "vector_weight": 0.3,
+        "channel_count": 3,
+        "pool_policy": "cards",
+        "prior": {
+          "metric_id": "ticket_count",
+          "primary_types": [
+            "service_ticket"
+          ],
+          "secondary_types": [
+            "service_contract",
+            "sales_order"
+          ],
+          "source": "metric_catalog",
+          "anomaly_metric_boost": 1.3,
+          "evidence_type_boost_primary": 3.0,
+          "evidence_type_boost_secondary": 1.5
+        }
+      },
+      "top_hits": [
+        {
+          "kind": "evidence_doc",
+          "doc_id": "EVID:service_ticket#TK-011738@v2",
+          "title": "工单 TK-011738：设备固件升级后频繁离线",
+          "evidence_refs": [
+            "service_ticket#TK-011738"
+          ]
+        },
+        {
+          "kind": "evidence_doc",
+          "doc_id": "EVID:service_ticket#TK-012771@v2",
+          "title": "工单 TK-012771：高优先级工单超时未处理",
+          "evidence_refs": [
+            "service_ticket#TK-012771"
+          ]
+        },
+        {
+          "kind": "evidence_doc",
+          "doc_id": "EVID:service_ticket#TK-012660@v2",
+          "title": "工单 TK-012660：设备固件升级后频繁离线",
+          "evidence_refs": [
+            "service_ticket#TK-012660"
+          ]
+        }
+      ]
+    },
+    "general_all": {
+      "latencyMs": 360.4,
+      "hit_count": 10,
+      "channels": {
+        "doc_count": 4183,
+        "vector": true,
+        "vector_weight": 0.3,
+        "channel_count": 3,
+        "pool_policy": "general",
+        "prior": {
+          "enabled": false,
+          "reason": "general_pool_keeps_conservative_fusion"
+        }
+      },
+      "top_hits": [
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-414@v2",
+          "title": "异常案例 CASE-414",
+          "evidence_refs": []
+        },
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-460@v2",
+          "title": "异常案例 CASE-460",
+          "evidence_refs": []
+        },
+        {
+          "kind": "anomaly_case",
+          "doc_id": "CASE:CASE-210@v2",
+          "title": "异常案例 CASE-210",
+          "evidence_refs": []
+        }
+      ]
+    }
+  }
+}

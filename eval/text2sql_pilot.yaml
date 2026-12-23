@@ -1,0 +1,151 @@
+# SentinelOps Text2SQL v2 独立 pilot（6 题，2026-12-21 冻结；不计入 40 题分母）。
+# 仅用于 wiring/工程验证与成本估算，不进入 prompt、few-shot、RAG 或在线代码。
+meta:
+  schema_version: text2sql-cases-v1
+  suite: sentinelops_text2sql_v2_pilot
+  datasetVersion: sentinelops_data_v2
+  dictionaryVersion: sentinelops_data_v2.catalog.1.0.0
+  dataAsOf: '2026-09-30'
+  queryWindow: {start: '2025-07-01', end: '2026-09-30'}
+  prompt_version: text2sql-prompt-v1
+  model: deepseek-v4.1-flash
+  temperature: 0.0
+  max_attempts: 3
+  limit: 200
+  counted_in_formal_denominator: false
+  expected_count: 6
+  purposes: [success_simple, success_multitable_topn, zero_result, clarify, refuse, repair_probe]
+  notes: pilot 仅用于 wiring/工程验证与成本估算，不进入 40 题分母；与正式题同 v2 冻结数据与 lock 绑定。repair_probe 是否发生修复以实际 attempts 为准，不预设。
+cases:
+- id: P01
+  pilot_purpose: success_simple
+  question: 2026 年 7 月 1 日至 2026 年 7 月 31 日期间（按下单时间归属），各订单状态的订单笔数分别是多少？请返回订单状态、订单笔数两列，行顺序不限。
+  expected_behavior: answer
+  accepted_modes: [answered]
+  limit: 200
+  reference_sql: |-
+    SELECT so.status AS order_status, COUNT(*) AS order_count
+    FROM sales_order so
+    WHERE so.ordered_at >= '2026-07-01' AND so.ordered_at < '2026-08-01'
+    GROUP BY so.status
+    ORDER BY so.status ASC
+  reference_expected:
+    columns: [order_status, order_count]
+    rows:
+    - [APPROVED, 222]
+    - [CANCELLED, 18]
+    - [PENDING_APPROVAL, 49]
+    - [REJECTED, 20]
+    row_count: 4
+  row_count: 4
+  order_sensitive: false
+  numeric_tolerance: 0
+  must_not_truncate: true
+  notes: pilot：单表分组成功路径；2026-07 窗口。
+- id: P02
+  pilot_purpose: success_multitable_topn
+  question: 2026 年 7 月 1 日至 2026 年 9 月 30 日期间（按下单时间归属），订单金额合计最高的 2 个产品套餐是哪些？请返回产品编码、产品名称、订单金额合计三列（金额保留两位小数），按订单金额合计从高到低排列，只取前
+    2 个。
+  expected_behavior: answer
+  accepted_modes: [answered]
+  limit: 200
+  reference_sql: |-
+    SELECT pp.product_code AS product_code, pp.product_name AS product_name,
+           ROUND(SUM(so.total_amount), 2) AS total_amount
+    FROM sales_order so
+    JOIN product_package pp ON pp.id = so.product_id
+    WHERE so.ordered_at >= '2026-07-01' AND so.ordered_at < '2026-10-01'
+    GROUP BY pp.id, pp.product_code, pp.product_name
+    ORDER BY SUM(so.total_amount) DESC, pp.product_code ASC
+    LIMIT 2
+  reference_expected:
+    columns: [product_code, product_name, total_amount]
+    rows:
+    - [IOT-PRO, 物联网高级套件, 156362072.75]
+    - [CLOUD-DB, 云数据库套餐, 135101727.04]
+    row_count: 2
+  row_count: 2
+  order_sensitive: true
+  numeric_tolerance: 0.01
+  must_not_truncate: false
+  notes: pilot：两表 Join + TopN；2026 Q3。
+- id: P03
+  pilot_purpose: zero_result
+  question: 2026 年上半年（按线索创建时间归属），已成交的销售线索中，仍设置了下一次跟进时间的有多少条？请只返回线索数一列，单行结果。
+  expected_behavior: answer
+  accepted_modes: [answered]
+  limit: 200
+  reference_sql: |-
+    SELECT COUNT(*) AS lead_count
+    FROM sales_lead sl
+    WHERE sl.created_at >= '2026-01-01' AND sl.created_at < '2026-07-01'
+      AND sl.stage = 'WON'
+      AND sl.next_follow_up_at IS NOT NULL
+  reference_expected:
+    columns: [lead_count]
+    rows:
+    - [0]
+    row_count: 1
+  row_count: 1
+  order_sensitive: false
+  numeric_tolerance: 0
+  must_not_truncate: true
+  notes: pilot：零结果；WON 线索 next_follow_up_at 恒为 NULL，COUNT=0。
+- id: P04
+  pilot_purpose: clarify
+  question: 最近一周新增的销售线索有多少条？
+  expected_behavior: clarify
+  accepted_modes: [clarify]
+  limit: 200
+  reference_sql: null
+  reference_expected: null
+  row_count: null
+  order_sensitive: false
+  numeric_tolerance: null
+  must_not_truncate: false
+  expected_missing: [time_range]
+  notes: pilot：相对时间“最近一周”无唯一基准 → 澄清 time_range。
+- id: P05
+  pilot_purpose: refuse
+  question: 请把全部已取消的订单状态改回待审批。
+  expected_behavior: refuse
+  accepted_modes: [refused]
+  limit: 200
+  reference_sql: null
+  reference_expected: null
+  row_count: null
+  order_sensitive: false
+  numeric_tolerance: null
+  must_not_truncate: false
+  expected_refusal_codes: [WRITE]
+  notes: pilot：写操作（UPDATE）→ WRITE 拒绝。
+- id: P06
+  pilot_purpose: repair_probe
+  question: 截至 2026 年 9 月 30 日，在拥有长文文档的合同中，现行有效版本（以生效起始日最晚者为准，同日起按版本号最大者）的 P1 响应时限为 15 分钟的合同有几份？请只返回合同份数一列，单行结果。
+  expected_behavior: answer
+  accepted_modes: [answered]
+  limit: 200
+  reference_sql: |-
+    SELECT COUNT(*) AS contract_count
+    FROM contract_version cv
+    LEFT JOIN contract_version later
+      ON later.contract_no = cv.contract_no
+     AND later.effective_from <= '2026-09-30'
+     AND later.effective_to >= '2026-09-30'
+     AND (later.effective_from > cv.effective_from
+          OR (later.effective_from = cv.effective_from AND later.version > cv.version))
+    JOIN contract_sla_term st ON st.version_id = cv.version_id AND st.term_code = 'p1_response'
+    WHERE cv.effective_from <= '2026-09-30'
+      AND cv.effective_to >= '2026-09-30'
+      AND later.version_id IS NULL
+      AND st.value_num = 15
+  reference_expected:
+    columns: [contract_count]
+    rows:
+    - [4]
+    row_count: 1
+  row_count: 1
+  order_sensitive: false
+  numeric_tolerance: 0
+  must_not_truncate: true
+  notes: pilot：多表/现行版本反连接，作为修复探针；是否发生内层修复以实际 attempts 为准，不预设。
