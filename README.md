@@ -74,7 +74,7 @@ FastAPI 应用（backend/app/）
 从本仓库 **Releases** 下载数据资产包，按 `docs/DATA.md` 放到对应路径；或运行：
 
 ```powershell
-python -X utf8 scripts/fetch_public_data.py --base-url "<Release 资产下载基础 URL>"
+python -X utf8 scripts/fetch_public_data.py --base-url "https://github.com/Marlicon/sentinel-ops/releases/download/data-v2"
 ```
 
 > 未放置数据资产时，应用仍可启动；依赖冻结数据/运行副本的接口与测试会显式报错或跳过，不会编造数据。

@@ -16,10 +16,10 @@
 
 ## 一键下载
 
-Release 页面发布上述三个资产后：
+三个资产已发布在 [data-v2 Release](https://github.com/Marlicon/sentinel-ops/releases/tag/data-v2)（仓库仍为 Private 时需先公开或使用已认证下载；公开后可直接用下面命令）：
 
 ```powershell
-python -X utf8 scripts/fetch_public_data.py --base-url "https://github.com/<owner>/<repo>/releases/download/<tag>"
+python -X utf8 scripts/fetch_public_data.py --base-url "https://github.com/Marlicon/sentinel-ops/releases/download/data-v2"
 ```
 
 也可以把 `base-url` 设为本地目录（例如你已把三个资产放在 D 盘某目录）：
