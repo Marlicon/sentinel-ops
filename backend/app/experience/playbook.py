@@ -341,8 +341,10 @@ def render_static_entry(mechanism: dict[str, Any]) -> str:
     mid = mechanism["mechanism_id"]
     prim = "/".join(mechanism.get("primary_metrics") or [mechanism.get("primary_metric") or "-"])
     lines = [
-        f"- {mid}（主指标 {prim}；owner {mechanism.get('owner')}；SOP {mechanism.get('sop')}；"
-        f"动作 {mechanism.get('action')}）：{str(mechanism.get('root_cause_text') or '').strip()}"
+        (
+            f"- {mid}（主指标 {prim}；owner {mechanism.get('owner')}；SOP {mechanism.get('sop')}；"
+            f"动作 {mechanism.get('action')}）：{str(mechanism.get('root_cause_text') or '').strip()}"
+        )
     ]
     signals = "；".join(str(s) for s in (mechanism.get("signals") or [])).strip()
     if signals:

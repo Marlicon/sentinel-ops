@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """经验增量刷新：新 source/outcomes 只生成 draft，active 不自动改变。"""
 from __future__ import annotations
 
@@ -76,7 +75,7 @@ def _grown_pack(tmp_path: Path) -> tuple[Path, str, str]:
 
 
 def test_incremental_refresh_creates_draft_only(tmp_path):
-    pack, new_case, old_case = _grown_pack(tmp_path)
+    pack, _new_case, _old_case = _grown_pack(tmp_path)
     db = tmp_path / "experience.sqlite"
 
     # 基线：严格封存口径（120/1200）正常建立 15 张 draft，并发布为 active
