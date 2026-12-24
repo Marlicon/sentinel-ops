@@ -88,8 +88,8 @@ DEFAULT_MODEL = "deepseek-v4.1-flash"
 EXPECTED_TEMPERATURE = 0.0
 EXPECTED_MAX_ATTEMPTS = 3
 EXPECTED_LIMIT = 200
-EXPECTED_MANIFEST_SHA256 = "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4"
-EXPECTED_CATALOG_DIGEST = "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610"
+EXPECTED_MANIFEST_SHA256 = "cdc520cd51a5947667e24f2bc78043de82a2b5706124dd794c5922cb463a2406"
+EXPECTED_CATALOG_DIGEST = "fa4e105a4301f8e2ea6565d999df6abae0aa0207a546ae387c0160abbaf09bf5"
 
 EXPECTED_FAMILY_COUNTS = {"A": 5, "B": 9, "C": 6, "D": 8, "E": 12}
 EXPECTED_BEHAVIOR_COUNTS = {"answer": 31, "out_of_window": 1, "refuse": 4, "clarify": 4}
@@ -260,6 +260,15 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _sha256_text_lf(path: Path) -> str:
+    """文本 JSON 的哈希按 LF 规范化，避免 Windows/CRLF 与 CI/LF 检出差异造成假失败。"""
+    with Path(path).open("rb") as handle:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk.replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
+
+
 def _canonical_bytes(obj: Any) -> bytes:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
@@ -379,7 +388,7 @@ def verify_lock(lock: Mapping[str, Any], paths: EvalPaths, *, verify_sqlite_hash
     manifest: dict[str, Any] = {}
     try:
         manifest = json.loads(paths.manifest.read_text(encoding="utf-8"))
-        actual_manifest_sha = _sha256_file(paths.manifest)
+        actual_manifest_sha = _sha256_text_lf(paths.manifest)
         check(actual_manifest_sha == lock.get("manifestSha256"),
               f"manifest.json sha256 不一致: {actual_manifest_sha}")
         check(manifest.get("datasetVersion") == lock.get("datasetVersion"),
@@ -407,7 +416,7 @@ def verify_lock(lock: Mapping[str, Any], paths: EvalPaths, *, verify_sqlite_hash
         errors.append(f"manifest.sha256 不存在: {paths.manifest_sha_file}")
 
     try:
-        actual_dict_sha = _sha256_file(paths.dictionary)
+        actual_dict_sha = _sha256_text_lf(paths.dictionary)
         dictionary = json.loads(paths.dictionary.read_text(encoding="utf-8"))
         check(actual_dict_sha == lock.get("catalogDigest"),
               f"data_dictionary.json sha256 不一致: {actual_dict_sha}")

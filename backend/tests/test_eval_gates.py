@@ -3,10 +3,19 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.eval import gates, service
+
+ROOT = Path(__file__).resolve().parents[2]
+
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "eval" / "run_metrics.jsonl").exists(),
+    reason="历史 v1 运行明细 eval/run_metrics.jsonl 未随公开仓库分发；需要时由 v1 资产生成",
+)
 
 
 def test_summary_exposes_three_numbers():

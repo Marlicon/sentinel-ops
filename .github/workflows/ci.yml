@@ -11,13 +11,26 @@ permissions:
 
 jobs:
   backend:
-    name: 后端测试与检查（无大文件资产；依赖冻结数据的用例自动跳过）
+    name: 后端测试与检查（拉取 data-v2 Release 资产后跑全量）
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+
+      - name: 下载 Release 数据资产（私有仓库通过 GITHUB_TOKEN 读取）
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/data-assets"
+          gh release download data-v2 --repo "${{ github.repository }}" --dir "$RUNNER_TEMP/data-assets"
+          mkdir -p data/baseline_v2 data/experience
+          cp "$RUNNER_TEMP/data-assets/sentinelops_data_v2.sqlite" data/baseline_v2/
+          cp "$RUNNER_TEMP/data-assets/experience.sqlite" data/experience/
+          tar -xzf "$RUNNER_TEMP/data-assets/sentinelops_runtime_v2.tar.gz" -C data
 
       - uses: actions/setup-python@v5
         with:
@@ -61,5 +74,5 @@ jobs:
       - name: 构建
         run: npm run build
 
-# 浏览器 E2E（e2e/）与依赖真实数据包/模型 key 的评测需要私有数据资产，不在公开 CI 默认运行；
+# 浏览器 E2E（e2e/）需要 Playwright/Edge 与完整数据资产，不在公开 CI 默认运行；
 # 见 e2e/README.md、docs/DATA.md。

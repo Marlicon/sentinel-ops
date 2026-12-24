@@ -164,6 +164,10 @@ def test_router_eval_reports_source(case):
     assert 0.0 <= metrics["overall_pass_rate"] <= 1.0
 
 
+@pytest.mark.skipif(
+    not (ROOT / "eval" / "run_metrics.jsonl").exists(),
+    reason="历史 v1 运行明细 eval/run_metrics.jsonl 未随公开仓库分发；需要时由 v1 资产生成",
+)
 def test_baseline_reference_reads_biz_rag():
     reference = agentic_eval.baseline_reference()
     assert reference["available"] is True

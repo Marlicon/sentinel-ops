@@ -198,8 +198,10 @@ def test_lock_binding_hashes_and_dataset_identifiers(lock: dict) -> None:
     assert lock["datasetVersion"] == "sentinelops_data_v2"
     assert lock["dictionaryVersion"] == "sentinelops_data_v2.catalog.1.0.0"
     assert lock["dataAsOf"] == "2026-09-30"
-    assert lock["manifestSha256"] == "f0a9740c17eea3e3bd86156bc51b6564de89432d4b52898c1dd0946954840ec4"
-    assert lock["catalogDigest"] == "fcd5caf74b9558fdd9f475abb53f807e57e916074b1421187cd3162d518d9610"
+    # 文本哈希按 LF 规范化计算（与 eval/text2sql_eval.py 的 _sha256_text_lf 一致）；
+    # 避免 Windows CRLF 检出与 Linux CI/LF 检出得到不同摘要。
+    assert lock["manifestSha256"] == "cdc520cd51a5947667e24f2bc78043de82a2b5706124dd794c5922cb463a2406"
+    assert lock["catalogDigest"] == "fa4e105a4301f8e2ea6565d999df6abae0aa0207a546ae387c0160abbaf09bf5"
     assert lock["prompt_version"] == "text2sql-prompt-v1"
     assert lock["model"] == "deepseek-v4.1-flash"
     assert lock["temperature"] == 0.0

@@ -9,6 +9,41 @@ SentinelOps 是一个可本地运行的 **Agent 服务层 + Vue 控制台**参�
 配套仓库 **Enterprise Ops Platform**（项目一）提供业务数据、指标查询与身份接口；SentinelOps 的 `lite` 模式可完全
 离线运行，`full` 模式通过项目一的真实 API 读取数据并走统一认证。两个仓库可独立启动。
 
+## 一眼看懂
+
+**解决什么问题**：指标异常时，“为什么、依据是什么、上次类似问题怎么处理有效”要能追溯，而不是只给一句结论。
+SentinelOps 把证据检索、归因、可人工审批的整改草案、可回滚的经验卡放进一条可审计的 Agent 链路，并用离线评测
+和真实前后端 E2E 证明关键行为。
+
+```text
+Vue 3 + TS 控制台（frontend/）
+        │ REST / SSE（/api/v1/**、/mcp）
+        ▼
+FastAPI 应用（backend/app/）
+  ├─ Agent 运行时：LangGraph 状态图 + agent loop + Tool Hooks + HITL interrupt/恢复
+  ├─ 工具层：指标/下钻、知识/证据/合同检索、query_database、generate_report、
+  │          search_experience、create_ticket_draft / 审批恢复
+  ├─ 领域与治理：经验回流库、整改台账/幂等、报告快照/导出、合同库、知识版本/灰度
+  ├─ 认证与安全：会话 / CSRF / RBAC / 租户范围、输入注入防护、限流 / 并发锁
+  └─ 存储：SQLite 运行库 + 冻结基线 JSON/JSONL + 向量 / 块级索引
+        ├─ lite / snapshot：只读 data/baseline_v2 冻结包（无需外部服务）
+        └─ full / project_one：项目一 MySQL/Redis + 受限只读 sql-query（可选）
+```
+
+**3 个最硬的结果**（证据均在 `eval/`、`docs/`，都带边界）
+
+1. **核心 E2E 7/7**：真实 Vue 前端 + 真实 FastAPI 后端（隔离库；认证/CSRF/RBAC 开启；模型与项目一登录用本地桩），
+   覆盖认证/RBAC 四角色、Chat 取证→草案→人工审批（批准/拒绝/幂等/刷新持久化）、经验增量刷新→审核发布→停用→回滚；
+   **7 passed，约 34s**，连续多轮一致。
+2. **Text2SQL 40×2**：两轮 `result_acc` 均 **28/28（100%）**、schema link **31/31**、infra 0；边界：仅核心层，
+   不含主模型工具选择与完整 Agent 链路。
+3. **经验增强受控实验 v4**（dev 60 + 复用 locked 60）：**可追溯主因命中 54.2% → 73.3%（经验卡）/ 77.5%（经验卡+核验）**，
+   证据充分覆盖 55.0% → 73.3%/78.3%；**单因核验 96.7%（58/60）**；label-only 84.2%→85.8%/80.0% 无显著提升；
+   双因 +13.3pp（p=.185）仅方向性改善、仍弱——不是“自进化”，也不等于整体 label 准确率大幅提升。
+
+更多实测：RAG 证据类型 any@5 **30.0%→95.0%**、全类型@5 **18.3%→70.0%**（结构化类型路由贡献，非模型变强）；
+详情与边界见 `eval/` 对应报告，不能把这些数字当生产效果。
+
 ## 主要能力
 
 - **对话式运营 Agent**：四类任务路由（knowledge / query / diagnose / compose）、工具调用循环、证据引用、
@@ -26,26 +61,7 @@ SentinelOps 是一个可本地运行的 **Agent 服务层 + Vue 控制台**参�
   MCP 只读工具面（stdio / Streamable HTTP）。
 - **可重复评测**：离线归因/RAG/Text2SQL/拒答评测、受控经验增强实验，以及核心浏览器 E2E（7 个用例）。
 
-## 架构
-
-```text
-Vue 3 + TypeScript 控制台（frontend/）
-        │ REST / SSE（/api/v1/**、/mcp）
-        ▼
-FastAPI 应用（backend/app/）
-  ├─ Agent 运行时：LangGraph 状态图 + agent loop + Tool Hooks + HITL interrupt/恢复
-  ├─ 工具层：指标/下钻、知识/证据/合同检索、受限 SQL（query_database）、报告生成、
-  │          search_experience、create_ticket_draft / 审批恢复
-  ├─ 领域与治理：经验回流库、整改台账/幂等、报告快照/导出、合同库、知识版本/灰度
-  ├─ 认证与安全：会话/CSRF/RBAC/租户范围、输入注入防护、限流/并发锁
-  └─ 存储：SQLite（会话/run_state/checkpoint/actions/reports/experience/auth）+
-           冻结基线 JSON/JSONL + 向量/块级索引
-        │
-        ├─ lite/snapshot：只读 data/baseline_v2 冻结包（无需外部服务）
-        └─ full/project_one：项目一 MySQL/Redis + 受限只读 sql-query（可选）
-```
-
-关键目录：
+## 架构与目录
 
 | 目录 | 内容 |
 |---|---|
