@@ -53,11 +53,19 @@ flowchart LR
 
 以下截图使用合成数据：
 
+![运营总览](docs/screenshots/02-dashboard.png)
+
 ![Chat 诊断与整改草案审批](docs/screenshots/01-chat-approval.png)
 
-![经验回流](docs/screenshots/03-experience.png)
+![整改跟踪与方案详情](docs/screenshots/04-remediation.png)
 
-![运营总览](docs/screenshots/02-dashboard.png)
+![异常影响面：根因候选与证据链](docs/screenshots/07-impact.png)
+
+![报告中心：月度运营报告与证据引用](docs/screenshots/05-reports.png)
+
+![合同库：条款定位、原文预览与人工校对](docs/screenshots/06-contracts.png)
+
+![经验回流：适用场景、首选动作与审核发布](docs/screenshots/03-experience.png)
 
 ## 快速开始（lite）
 

@@ -3,7 +3,7 @@
  * 异常影响面：从运营总览、智能助手或整改详情带 ?case= 进入的二级视图。
  * 展示异常影响范围、维度传导、全部候选根因与处置方案，区分有证据边与假设边。
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { Graph, type IElementEvent } from '@antv/g6'
 
@@ -94,13 +94,14 @@ function renderG6(data: GraphData): void {
         const color = TYPE_COLOR[node.type] ?? '#5b636e'
         return {
           id: node.id,
-          label: shortLabel(nodeTitle(node), node.type === 'affected' ? 8 : 14),
           style: {
             fill: '#ffffff',
             stroke: color,
             lineWidth: 1.4,
             radius: 4,
             size: node.type === 'affected' ? [78, 32] : [150, 40],
+            labelText: shortLabel(nodeTitle(node), node.type === 'affected' ? 8 : 14),
+            labelPlacement: 'center',
             labelFill: '#16191d',
             labelFontSize: 11,
           },
@@ -111,7 +112,7 @@ function renderG6(data: GraphData): void {
         id: `e-${index}`,
         source: edge.source,
         target: edge.target,
-        label: edge.kind === 'scope' ? undefined : edge.cross_subtree ? '跨维度' : undefined,
+        labelText: edge.kind === 'scope' ? undefined : edge.cross_subtree ? '跨维度' : undefined,
         style: {
           stroke: edge.marked === 'evidence' ? '#1c7c54' : '#a86a14',
           lineDash: edge.marked === 'evidence' ? undefined : [5, 4],
@@ -145,8 +146,11 @@ function renderG6(data: GraphData): void {
   })
 }
 
-watch(graph, (data) => {
-  if (data) renderG6(data)
+watch(graph, async (data) => {
+  if (!data) return
+  // 图容器在 v-if 内，等 DOM 挂载后再初始化 G6，否则容器 ref 仍为空。
+  await nextTick()
+  renderG6(data)
 })
 
 onBeforeUnmount(() => {

@@ -347,8 +347,6 @@ onMounted(() => {
 .page-head h2, .contract-head h3 { margin: 0; }
 .page-head p, .contract-head p { margin: 4px 0 0; color: var(--so-text-muted); font-size: 13px; }
 button, input, select { font: inherit; }
-button { padding: 7px 10px; border: 1px solid var(--so-border); border-radius: 6px; background: var(--so-surface); cursor: pointer; }
-button:disabled { cursor: wait; opacity: .65; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 .upload-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .upload-row { display: flex; align-items: flex-end; gap: 8px; }
@@ -359,7 +357,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .list-panel { padding: 12px; border-right: 1px solid var(--so-border); overflow: auto; }
 .search { display: flex; gap: 6px; margin-bottom: 10px; }
 .search input { min-width: 0; flex: 1; padding: 7px; border: 1px solid var(--so-border); border-radius: 6px; }
-.contract-item { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-top: 6px; text-align: left; }
+.contract-item { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-top: 6px; text-align: left; border: 1px solid var(--so-border); background: var(--so-surface); cursor: pointer; }
 .contract-item span, .contract-item small { color: var(--so-text-muted); }
 .contract-item small { margin-top: 4px; }
 .contract-item.active { border-color: var(--so-brand); background: rgba(47, 111, 237, .08); }

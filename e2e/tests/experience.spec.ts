@@ -48,7 +48,7 @@ test.describe('E3 经验治理闭环（真实后端 + 隔离治理库；增量�
     await expect(page.getByRole('button', { name: `发布 v${draft.version}` })).toBeVisible();
     await page.getByRole('button', { name: '编辑', exact: true }).click();
 
-    const scenarioInput = page.getByPlaceholder('一句话说明何时适用这张经验卡');
+    const scenarioInput = page.getByPlaceholder(/说明什么情况下适用/);
     await expect(scenarioInput).toBeVisible();
     const editedScenario = `E2E复核：${originalScenario}`;
     await scenarioInput.fill(editedScenario);

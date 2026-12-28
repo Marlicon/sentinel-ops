@@ -1300,7 +1300,7 @@ onMounted(() => {
           <thead>
             <tr>
               <th style="width: 22%">机制</th>
-              <th>一句话适用场景</th>
+              <th>适用场景</th>
               <th style="width: 19%">首选动作 / 成功率</th>
               <th style="width: 132px">来源数量</th>
               <th style="width: 82px">状态</th>
@@ -1585,7 +1585,7 @@ onMounted(() => {
               v-model="editScenario"
               class="so-textarea"
               rows="3"
-              placeholder="一句话说明何时适用这张经验卡"
+              placeholder="说明什么情况下适用，例如：新签客户集中上线，开通、初始化类工单变多时"
             />
           </FormField>
 
