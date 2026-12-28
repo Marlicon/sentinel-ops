@@ -53,19 +53,40 @@ flowchart LR
 
 以下截图使用合成数据：
 
+### 运营总览
+异常、待确认整改和关键指标总览。
+
 ![运营总览](docs/screenshots/02-dashboard.png)
 
-![Chat 诊断与整改草案审批](docs/screenshots/01-chat-approval.png)
+### 智能助手
+带着证据对话，生成可审批的整改草案。
 
-![整改跟踪与方案详情](docs/screenshots/04-remediation.png)
+![智能助手](docs/screenshots/01-chat-approval.png)
 
-![异常影响面：根因候选与证据链](docs/screenshots/07-impact.png)
+### 整改跟踪
+确认整改方案，跟踪派单与效果复核。
 
-![报告中心：月度运营报告与证据引用](docs/screenshots/05-reports.png)
+![整改跟踪](docs/screenshots/04-remediation.png)
 
-![合同库：条款定位、原文预览与人工校对](docs/screenshots/06-contracts.png)
+### 异常影响面
+沿业务链路看影响范围、根因候选和证据。
 
-![经验回流：适用场景、首选动作与审核发布](docs/screenshots/03-experience.png)
+![异常影响面](docs/screenshots/07-impact.png)
+
+### 报告中心
+生成运营报告，按证据引用导出 Word 或 Markdown。
+
+![报告中心](docs/screenshots/05-reports.png)
+
+### 合同库
+条款定位、原文预览和人工校对。
+
+![合同库](docs/screenshots/06-contracts.png)
+
+### 经验回流
+从处置结果沉淀经验卡，审核、发布和回滚。
+
+![经验回流](docs/screenshots/03-experience.png)
 
 ## 快速开始（lite）
 
