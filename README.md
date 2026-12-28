@@ -17,19 +17,26 @@
 
 ## 架构
 
-```text
-Vue 3 + TypeScript 控制台
-      │ REST / SSE（/api/v1/**、/mcp）
-      ▼
-FastAPI 应用（backend/app/）
-  ├─ Agent 运行时：LangGraph 状态图 + agent loop + Tool Hooks + HITL interrupt/恢复
-  ├─ 工具：指标/下钻、知识/证据/合同检索、query_database、generate_report、
-  │        search_experience、create_ticket_draft / 审批恢复
-  ├─ 领域与治理：经验回流库、整改台账/幂等、报告快照/导出、合同库、知识版本/灰度
-  ├─ 认证与安全：会话、CSRF、RBAC、租户范围、输入注入检测、限流/并发锁
-  └─ 存储：SQLite 运行库 + 冻结基线 + 向量/块级索引
-      ├─ lite / snapshot：读取 data/baseline_v2 数据包
-      └─ full / project_one：项目一 MySQL/Redis + 受限只读 sql-query
+```mermaid
+flowchart LR
+  U["浏览器 · Vue 3 + TypeScript"] -->|"REST / SSE"| A
+
+  subgraph APP["FastAPI · backend/app"]
+    direction TB
+    A["API 入口<br/>会话 · CSRF · RBAC · 租户范围"]
+    A --> R["任务路由<br/>knowledge / query / diagnose / compose"]
+    R --> AG["Agent 运行时<br/>LangGraph · tool loop · HITL interrupt"]
+    AG --> T["工具层<br/>指标 · 检索 · 证据回查 · 合同 · SQL · 报告 · 经验"]
+    T --> GOV["领域与治理<br/>经验库 · 整改台账 · 报告 · 知识版本"]
+    AG -->|"进入审批"| H["人工审批"]
+    H -->|"批准 / 拒绝"| AG
+  end
+
+  T --> DB[("SQLite 运行库<br/>会话 · checkpoint · 台账 · 报告 · 经验")]
+  GOV --> DB
+  T --> DATA[("v2 冻结数据<br/>语料 · 证据 · 向量 / 块级索引")]
+  AG -.->|"OpenAI 兼容 API"| LLM["LLM Provider"]
+  A -.->|"full：用户 token"| P1["Enterprise Ops Platform<br/>MySQL/Redis · sql-query"]
 ```
 
 | 目录 | 内容 |
@@ -41,6 +48,16 @@ FastAPI 应用（backend/app/）
 | `e2e/` | Playwright 浏览器 E2E |
 | `eval/` | 评测与实验脚本、结果报告 |
 | `scripts/` | 数据、经验卡、备份、校验、刷新脚本 |
+
+## 界面
+
+以下截图使用合成数据：
+
+![Chat 诊断与整改草案审批](docs/screenshots/01-chat-approval.png)
+
+![经验回流](docs/screenshots/03-experience.png)
+
+![运营总览](docs/screenshots/02-dashboard.png)
 
 ## 快速开始（lite）
 

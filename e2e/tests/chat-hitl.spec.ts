@@ -59,7 +59,7 @@ test.describe('E2 Chat → 证据 → 整改草案 → 人工审批 → 写回�
     const pending = await ticketByCase(page, 'CASE-208');
     expect(pending.status).toBe('PENDING_APPROVAL');
     expect(pending.plan_digest).toBeTruthy();
-    expect(pending.evidence_refs).toEqual(['service_ticket#TK-009468']);
+    expect(pending.evidence_refs).toEqual(['service_ticket#TK-010920']);
     const eventsBefore = await ticketEvents(page, pending.ticket_id);
     expect(eventsBefore.map((e: any) => e.action)).toEqual(['draft']);
 

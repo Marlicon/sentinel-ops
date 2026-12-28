@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
     "approve": {
         "case_id": "CASE-208",
-        "evidence_ref": "service_ticket#TK-009468",
+        "evidence_ref": "service_ticket#TK-010920",
         "root_cause_label": "ONBOARDING_WAVE",
     },
     "reject": {
