@@ -39,7 +39,7 @@ onMounted(async () => {
     <section class="login-layout">
       <div class="login-intro">
         <div class="login-brand">
-          <span class="brand-mark" aria-hidden="true">S</span>
+          <img class="brand-mark" src="/logo-mark.svg" width="26" height="26" alt="" aria-hidden="true" />
           <span>SentinelOps</span>
         </div>
         <h1>政企服务运营监控与优化平台</h1>
@@ -102,15 +102,11 @@ onMounted(async () => {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: var(--so-radius-sm);
-  background: var(--so-brand);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .login-intro h1 {

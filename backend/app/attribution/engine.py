@@ -22,6 +22,7 @@ from functools import lru_cache
 from app.common import data_paths
 from app.domain.agent import FrozenPlan, Hypothesis, JumpStep, ResultSummary, RetrievalHit
 from app.domain.anomaly import AnomalyEvent
+from app.domain.plan_details import enrich_plan
 from app.rag.retriever import reflect, retrieve
 from app.rag.store import GENERIC_KINDS, load_docs
 from app.tools import metrics
@@ -486,6 +487,7 @@ def build_frozen_plan(
         evidence_refs=list(dict.fromkeys(top.evidence_refs))[:6],
         impact=impact,
     )
+    plan = enrich_plan(plan)
     digest_src = f"{plan.case_id}|{plan.root_cause_label}|{plan.sop_ref}|{','.join(plan.actions)}"
     plan.digest = hashlib.sha256(digest_src.encode("utf-8")).hexdigest()[:16]
     return plan

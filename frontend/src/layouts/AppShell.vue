@@ -64,7 +64,7 @@ async function logout(): Promise<void> {
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">S</span>
+        <img class="brand-mark" src="/logo-mark.svg" width="26" height="26" alt="" aria-hidden="true" />
         <div class="brand-text">
           <span class="brand-name">SentinelOps</span>
           <span class="brand-sub">政企服务运营</span>
@@ -136,15 +136,11 @@ async function logout(): Promise<void> {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: var(--so-radius-sm);
-  background: var(--so-brand);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .brand-text {

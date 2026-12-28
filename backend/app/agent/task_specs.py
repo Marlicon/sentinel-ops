@@ -121,7 +121,12 @@ group_by 与 filters 只能用 region/industry/category/product/campaign，其�
 
 完成契约（四种结构化终态，判分只读它）：
 - ATTRIBUTE：证据充分且能给出机制与动作时，调用 create_ticket_draft 产出 FrozenPlan（case_id、root_cause_label=机制 ID、
-  owner_role、sop_ref、actions、evidence_refs、impact），成功后再用简体中文总结。不要用叙述代替草案。
+  root_cause_name、summary、owner_role、sop_ref、actions、action_steps、evidence_refs、impact、
+  expected_outcome、verification、precautions），成功后再用简体中文总结。不要用叙述代替草案。
+  草案除了根因和动作码，应尽量写清：root_cause_name 用中文机制名；summary 用 2–3 句说明现象、证据和处置思路；
+  action_steps 按执行顺序填写每个动作的 action_code、action_name、detail（具体做什么/怎么做）和 owner_role；
+  expected_outcome 写预期恢复效果；verification 写复核指标与时间；precautions 写 1–2 条风险或注意事项；
+  impact 写 metric、scope、受影响范围和严重程度。actions 与 action_steps 的 action_code 保持一致。
 - ABSTAIN：证据不足、无法确认主机制，且不需要用户补充时，最终回答只输出 JSON：
   {{"disposition":"ABSTAIN","reason":"简述证据缺口"}}
 - CLARIFY：缺少关键输入/对象/时间窗/范围，需向用户补充时，最终回答只输出 JSON：

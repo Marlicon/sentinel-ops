@@ -52,6 +52,33 @@ const jumpPath = computed(() => asArray(payload.value.jump_path))
 const steps = computed(() => asArray(payload.value.steps))
 const records = computed(() => asArray(payload.value.records))
 const actions = computed(() => (Array.isArray(payload.value.actions) ? (payload.value.actions as string[]) : []))
+const planSteps = computed<Record<string, unknown>[]>(() =>
+  Array.isArray(payload.value.action_steps) ? asArray(payload.value.action_steps) : [],
+)
+const planPrecautions = computed<string[]>(() =>
+  Array.isArray(payload.value.precautions) ? (payload.value.precautions as unknown[]).map((x) => text(x)).filter(Boolean) : [],
+)
+const planRootName = computed(() => text(payload.value.root_cause_name) || text(payload.value.root_cause_label))
+const planRootCode = computed(() => (text(payload.value.root_cause_name) ? text(payload.value.root_cause_label) : ''))
+
+function planImpactText(): string {
+  const impact = payload.value.impact && typeof payload.value.impact === 'object'
+    ? (payload.value.impact as Record<string, unknown>)
+    : {}
+  const summary = text(impact.summary)
+  if (summary) return summary
+  const parts: string[] = []
+  const scope = impact.scope && typeof impact.scope === 'object' ? (impact.scope as Record<string, unknown>) : {}
+  const scopeText = Object.values(scope).map((x) => text(x)).filter(Boolean).join(' / ')
+  if (scopeText) parts.push(`范围：${scopeText}`)
+  if (impact.affected_enterprises) parts.push(`涉及 ${text(impact.affected_enterprises)} 家企业`)
+  if (impact.affected_tickets) parts.push(`${text(impact.affected_tickets)} 条工单`)
+  if (impact.deviation_ratio !== undefined && impact.deviation_ratio !== null) {
+    const ratio = Number(impact.deviation_ratio)
+    if (Number.isFinite(ratio)) parts.push(`偏离 ${ratio.toFixed(1)} 倍`)
+  }
+  return parts.join('；')
+}
 
 function text(value: unknown): string {
   if (value === null || value === undefined) return ''
@@ -356,11 +383,39 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="artifact.type === 'plan'" class="card-body">
-      <p>根因：<strong>{{ text(payload.root_cause_label) }}</strong></p>
+      <p>
+        根因：<strong>{{ planRootName }}</strong>
+        <span v-if="planRootCode" class="plan-code mono">{{ planRootCode }}</span>
+      </p>
+      <p v-if="text(payload.summary)" class="plan-summary">{{ text(payload.summary) }}</p>
       <p class="muted">责任角色 {{ text(payload.owner_role) }} · SOP {{ text(payload.sop_ref) }}</p>
-      <ul v-if="actions.length" class="list">
+      <p v-if="planImpactText()" class="plan-impact"><span class="plan-label">影响范围</span>{{ planImpactText() }}</p>
+      <div v-if="planSteps.length" class="plan-steps">
+        <span class="plan-label">处置步骤</span>
+        <ol>
+          <li v-for="(step, index) in planSteps" :key="index">
+            <strong>{{ text(step.action_name) || text(step.action_code) }}</strong>
+            <span v-if="text(step.action_code) && text(step.action_name)" class="plan-code mono">{{ text(step.action_code) }}</span>
+            <div v-if="text(step.detail)" class="plan-step-detail">{{ text(step.detail) }}</div>
+            <div v-if="text(step.owner_role)" class="plan-step-owner">负责：{{ text(step.owner_role) }}</div>
+          </li>
+        </ol>
+      </div>
+      <ul v-else-if="actions.length" class="list">
         <li v-for="(action, index) in actions" :key="index">{{ action }}</li>
       </ul>
+      <p v-if="text(payload.expected_outcome)" class="plan-outcome">
+        <span class="plan-label">预期效果</span>{{ text(payload.expected_outcome) }}
+      </p>
+      <p v-if="text(payload.verification)" class="plan-outcome">
+        <span class="plan-label">验收方式</span>{{ text(payload.verification) }}
+      </p>
+      <div v-if="planPrecautions.length" class="plan-precaution">
+        <span class="plan-label">注意事项</span>
+        <ul>
+          <li v-for="(item, index) in planPrecautions" :key="index">{{ item }}</li>
+        </ul>
+      </div>
       <p class="ref">digest {{ text(payload.digest) }}</p>
       <div v-if="actionable" class="actions">
         <button class="btn btn--primary" @click="emit('approve')">批准并提交</button>
@@ -625,6 +680,68 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   background: rgba(217, 119, 6, 0.12);
   color: #b45309;
+}
+
+.plan-summary {
+  margin: 4px 0 6px;
+}
+
+.plan-code {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--so-text-muted);
+}
+
+.plan-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--so-bg);
+  color: var(--so-text-muted);
+  font-size: 11px;
+}
+
+.plan-impact,
+.plan-outcome {
+  margin: 8px 0 0;
+}
+
+.plan-steps {
+  margin-top: 8px;
+}
+
+.plan-steps ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.plan-steps li {
+  margin: 4px 0;
+}
+
+.plan-step-detail {
+  margin-top: 2px;
+  color: var(--so-text-muted);
+  font-size: 12px;
+}
+
+.plan-step-owner {
+  margin-top: 1px;
+  color: var(--so-text-muted);
+  font-size: 11px;
+}
+
+.plan-precaution {
+  margin-top: 8px;
+}
+
+.plan-precaution ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--so-text-muted);
+  font-size: 12px;
 }
 
 .actions {

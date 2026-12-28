@@ -315,6 +315,20 @@ export interface ActionTicket {
   owner_role: string
   sop_ref: string
   actions: string[]
+  plan?: {
+    root_cause_name?: string
+    summary?: string
+    action_steps?: Array<{
+      action_code?: string
+      action_name?: string
+      detail?: string
+      owner_role?: string
+    }>
+    expected_outcome?: string
+    verification?: string
+    precautions?: string[]
+    impact?: Record<string, unknown>
+  }
   evidence_refs: string[]
   impact: Record<string, unknown>
   status: string

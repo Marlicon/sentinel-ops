@@ -13,6 +13,7 @@ from app.actions import store
 from app.common.errors import new_trace_id
 from app.config import settings
 from app.domain.agent import FrozenPlan
+from app.domain.plan_details import enrich_plan
 from app.governance.rectification import effectiveness
 from app.services import data_source
 
@@ -54,7 +55,8 @@ class RecordOutcomeArgs(BaseModel):
 def create_ticket_draft(args: CreateDraftArgs) -> dict:
     """A 类 #7：只产出草案，不落库；幂等键默认服务端 digest。"""
     # 服务端覆盖模型提交的 digest：批准闸门靠它做一致性校验，不能由模型决定
-    args = args.model_copy(update={"plan": args.plan.model_copy(update={"digest": plan_digest(args.plan)})})
+    plan = enrich_plan(args.plan, category=args.category)
+    args = args.model_copy(update={"plan": plan.model_copy(update={"digest": plan_digest(plan)})})
     draft = store.create_draft(
         args.plan,
         case_id=args.case_id,

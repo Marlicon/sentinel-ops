@@ -128,6 +128,23 @@ function dueText(ticket: ActionTicket): string {
   return due ? due.replace('T', ' ').slice(0, 16) : '—'
 }
 
+function planRootName(ticket: ActionTicket): string {
+  return ticket.plan?.root_cause_name || ticket.root_cause_label
+}
+
+function planImpactText(ticket: ActionTicket): string {
+  const impact = (ticket.plan?.impact ?? ticket.impact ?? {}) as Record<string, unknown>
+  const summary = typeof impact.summary === 'string' ? impact.summary : ''
+  if (summary) return summary
+  const parts: string[] = []
+  const scope = impact.scope && typeof impact.scope === 'object' ? (impact.scope as Record<string, unknown>) : {}
+  const scopeText = Object.values(scope).filter(Boolean).map(String).join(' / ')
+  if (scopeText) parts.push(`范围：${scopeText}`)
+  if (impact.affected_enterprises) parts.push(`涉及 ${String(impact.affected_enterprises)} 家企业`)
+  if (impact.affected_tickets) parts.push(`${String(impact.affected_tickets)} 条工单`)
+  return parts.join('；')
+}
+
 function businessText(): string {
   if (!business.value) return '读取中…'
   if (business.value.available && business.value.business) {
@@ -481,15 +498,35 @@ onMounted(async () => {
             <h3>方案内容</h3>
             <StatusTag domain="ticket" :status="selected.status" />
           </div>
-          <p class="detail-line"><span>根因</span><strong>{{ selected.root_cause_label }}</strong></p>
+          <p class="detail-line"><span>根因</span><strong>{{ planRootName(selected) }}</strong></p>
+          <p v-if="selected.plan?.summary" class="detail-line"><span>方案说明</span>{{ selected.plan.summary }}</p>
           <p class="detail-line">
             <span>责任人</span>{{ roleLabel(selected.owner_role) }}
             <span class="inline-gap">期望完成</span>{{ dueText(selected) }}
             <span class="inline-gap">（{{ countdown(selected) }}）</span>
           </p>
-          <ol class="action-list">
+          <p v-if="planImpactText(selected)" class="detail-line"><span>影响范围</span>{{ planImpactText(selected) }}</p>
+          <div v-if="selected.plan?.action_steps?.length" class="plan-steps">
+            <span class="detail-key">处置步骤</span>
+            <ol>
+              <li v-for="(step, index) in selected.plan.action_steps" :key="index">
+                <strong>{{ step.action_name || step.action_code }}</strong>
+                <p v-if="step.detail">{{ step.detail }}</p>
+                <span v-if="step.owner_role" class="plan-step-owner">负责：{{ step.owner_role }}</span>
+              </li>
+            </ol>
+          </div>
+          <ol v-else class="action-list">
             <li v-for="(action, index) in selected.actions" :key="index">{{ action }}</li>
           </ol>
+          <p v-if="selected.plan?.expected_outcome" class="detail-line"><span>预期效果</span>{{ selected.plan.expected_outcome }}</p>
+          <p v-if="selected.plan?.verification" class="detail-line"><span>验收方式</span>{{ selected.plan.verification }}</p>
+          <div v-if="selected.plan?.precautions?.length" class="plan-precautions">
+            <span class="detail-key">注意事项</span>
+            <ul>
+              <li v-for="(item, index) in selected.plan.precautions" :key="index">{{ item }}</li>
+            </ul>
+          </div>
           <div v-if="selected.status === 'PENDING_APPROVAL' || selected.status === 'APPROVED'" class="confirm-box">
             <FormField label="确认备注（可选）">
               <input v-model="approveNote" class="so-input" placeholder="例如：按方案执行" />
@@ -767,6 +804,43 @@ onMounted(async () => {
   padding-left: 18px;
   font-size: 13px;
   line-height: 1.7;
+}
+
+.detail-key {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--so-text-weak);
+  font-size: 12px;
+}
+
+.plan-steps ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.plan-steps li {
+  margin: 4px 0;
+}
+
+.plan-steps p {
+  margin: 2px 0;
+  color: var(--so-text-muted);
+  font-size: 12px;
+}
+
+.plan-step-owner {
+  color: var(--so-text-weak);
+  font-size: 11px;
+}
+
+.plan-precautions ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--so-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .confirm-box {

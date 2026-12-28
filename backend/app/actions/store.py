@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS rectification_ticket (
     actions_json TEXT,
     evidence_refs_json TEXT,
     impact_json TEXT,
+    plan_json TEXT,
     status TEXT NOT NULL,
     actor TEXT,
     approval_note TEXT,
@@ -82,6 +83,8 @@ def _connect() -> sqlite3.Connection:
             conn.execute(
                 f"ALTER TABLE {table} ADD COLUMN tenant TEXT NOT NULL DEFAULT 'platform'"
             )
+        if table == "rectification_ticket" and "plan_json" not in columns:
+            conn.execute("ALTER TABLE rectification_ticket ADD COLUMN plan_json TEXT")
     conn.commit()
     return conn
 
@@ -93,7 +96,7 @@ def _scope(tenant: str | None) -> str | None:
 
 def _row_to_dict(row: sqlite3.Row) -> dict:
     item = dict(row)
-    for key in ("actions_json", "evidence_refs_json", "impact_json"):
+    for key in ("actions_json", "evidence_refs_json", "impact_json", "plan_json"):
         if item.get(key):
             item[key.removesuffix("_json")] = json.loads(item[key])
     return item
@@ -132,14 +135,15 @@ def create_draft(
         conn.execute(
             "INSERT INTO rectification_ticket("
             "ticket_id, plan_digest, idempotency_key, case_id, session_id, root_cause_label, "
-            "owner_role, sop_ref, actions_json, evidence_refs_json, impact_json, status, created_at"
-            ", tenant) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "owner_role, sop_ref, actions_json, evidence_refs_json, impact_json, plan_json, status, created_at"
+            ", tenant) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 ticket_id, plan.digest, key, case_id, session_id, plan.root_cause_label,
                 plan.owner_role, plan.sop_ref,
                 json.dumps(plan.actions, ensure_ascii=False),
                 json.dumps(plan.evidence_refs, ensure_ascii=False),
                 json.dumps({**plan.impact, "category": category}, ensure_ascii=False),
+                json.dumps(plan.model_dump(), ensure_ascii=False),
                 "PENDING_APPROVAL", _now(), effective_tenant,
             ),
         )

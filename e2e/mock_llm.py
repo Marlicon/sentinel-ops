@@ -28,8 +28,8 @@ SCENARIOS = {
         "root_cause_label": "ONBOARDING_WAVE",
     },
     "reject": {
-        "case_id": "CASE-209",
-        "evidence_ref": "service_ticket#TK-009469",
+        "case_id": "CASE-297",
+        "evidence_ref": "service_ticket#TK-009491",
         "root_cause_label": "ONBOARDING_WAVE",
     },
 }
@@ -78,11 +78,39 @@ def plan_for(scenario: str) -> dict:
     return {
         "case_id": sc["case_id"],
         "root_cause_label": sc["root_cause_label"],
+        "root_cause_name": "新签客户集中上线",
+        "summary": (
+            "近窗新签合同和新客户集中上线，开通、初始化类工单明显增多。"
+            "结合工单与合同记录，属于集中上线带来的实施支持压力，未见系统故障或固件异常迹象。"
+        ),
         "owner_role": "service-ops",
         "sop_ref": "SOP-ONBOARDING",
         "actions": ["ACT_ONBOARDING_ENGINEER_ASSIST"],
+        "action_steps": [
+            {
+                "action_code": "ACT_ONBOARDING_ENGINEER_ASSIST",
+                "action_name": "增派实施顾问支持集中上线",
+                "detail": (
+                    "从实施团队临时增派 2 名顾问，优先处理仍待开通或初始化配置的新签客户；"
+                    "按企业拆分工单并指定跟进人，临近上线期限的客户先处理。"
+                ),
+                "owner_role": "service-ops",
+            }
+        ],
         "evidence_refs": [sc["evidence_ref"]],
-        "impact": {"category": "IOT"},
+        "impact": {
+            "category": "IOT",
+            "metric": "ticket_count",
+            "scope": {"region": "西南", "industry": "医疗"},
+            "affected_enterprises": 2,
+            "summary": "西南医疗行业新签客户集中上线，开通/初始化类工单在近窗明显增多。",
+        },
+        "expected_outcome": "开通/初始化类工单在 3–5 天内回落到基线附近，新签客户按期完成上线，观察期内不新增超期工单。",
+        "verification": "按日跟踪 ticket_count 与开通类工单未关闭量；连续 3 天回到基线 ±20% 内且新签企业上线完成率达到 90% 后关闭。",
+        "precautions": [
+            "先按新签合同清单核对企业与上线日期，避免把存量客户的常规咨询算进增量。",
+            "增派顾问前确认工单归属，避免和实施团队、客服原有队列重复派工。",
+        ],
         "digest": "",
     }
 
@@ -187,7 +215,11 @@ class Handler(BaseHTTPRequestHandler):
             }, ensure_ascii=False)
             call_id = f"call_e2e_{scenario}_2"
         else:
-            content = "根因：ONBOARDING_WAVE。已生成整改草案，等待人工批准。"
+            content = (
+                "看了一下，主要是最近新签客户集中上线，开通和初始化类工单跟着多了起来，"
+                "属于实施支持压力，不像系统故障。我按“增派实施顾问支持集中上线”拟了份整改草案，"
+                "具体步骤和验收方式都写在下面，你看下要不要批准。"
+            )
             if stream:
                 events = [
                     _chunk({"role": "assistant", "content": content}),

@@ -101,7 +101,7 @@ test.describe('E2 Chat → 证据 → 整改草案 → 人工审批 → 写回�
 
     // 刷新持久化：重新加载会话，仍是已批准（无待批按钮/审批锁），结论可见
     await page.reload();
-    await openConversationIfNeeded(page, /根因：ONBOARDING_WAVE/);
+    await openConversationIfNeeded(page, /根因：新签客户集中上线|根因：ONBOARDING_WAVE/);
     await expect(page.getByRole('button', { name: '批准并提交' })).toHaveCount(0);
     await expect(page.locator('.approval-lock')).toHaveCount(0);
   });
@@ -118,14 +118,14 @@ test.describe('E2 Chat → 证据 → 整改草案 → 人工审批 → 写回�
     await input.press('Enter');
     await expect(page.getByRole('button', { name: '批准并提交' })).toBeVisible({ timeout: 50_000 });
 
-    const pending = await ticketByCase(page, 'CASE-209');
+    const pending = await ticketByCase(page, 'CASE-297');
     expect(pending.status).toBe('PENDING_APPROVAL');
-    expect(pending.evidence_refs).toEqual(['service_ticket#TK-009469']);
+    expect(pending.evidence_refs).toEqual(['service_ticket#TK-009491']);
 
     await page.getByRole('button', { name: '拒绝', exact: true }).click();
     await expect(page.getByRole('button', { name: '拒绝', exact: true })).toHaveCount(0, { timeout: 30_000 });
 
-    const rejected = await pollTicket(page, 'CASE-209', 'REJECTED');
+    const rejected = await pollTicket(page, 'CASE-297', 'REJECTED');
     const actions = (await ticketEvents(page, rejected.ticket_id)).map((e: any) => e.action);
     expect(actions).toEqual(['draft', 'rejected']);
     expect(actions).not.toContain('approved');
@@ -137,7 +137,7 @@ test.describe('E2 Chat → 证据 → 整改草案 → 人工审批 → 写回�
     await openConversationIfNeeded(page, /人工审批：已拒绝，草案作废。/);
     await expect(page.getByText(/人工审批：已拒绝，草案作废。/)).toBeVisible();
     await expect(page.getByRole('button', { name: '批准并提交' })).toHaveCount(0);
-    const after = await ticketByCase(page, 'CASE-209');
+    const after = await ticketByCase(page, 'CASE-297');
     expect(after.status).toBe('REJECTED');
   });
 });

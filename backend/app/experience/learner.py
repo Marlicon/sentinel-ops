@@ -690,6 +690,25 @@ def _build_sources(
 # 单卡生成
 # ---------------------------------------------------------------------------
 
+# 一句话适用场景：按机制人工写，避免统一模板和英文指标 ID（前端列表直接展示）
+_SCENARIO_BY_MECHANISM: dict[str, str] = {
+    "FW_RELEASE_REGRESSION": "某个固件版本发布后，同产品、同版本的升级异常工单集中冒出来，并伴随未关闭工单上涨时。",
+    "ONBOARDING_WAVE": "新签合同和新客户集中上线，开通、初始化类工单一下子增多时。",
+    "CARE_CALLBACK_WAVE": "回访、关怀或满意度调查集中开展，带来一波工单增量时。",
+    "ASSIGNEE_CAPACITY_OVERFLOW": "少数客服名下积压和超期工单一起升高，问题集中在个别人或小组时。",
+    "PRIORITY_MIX_SHIFT": "高优先级/紧急工单占比明显升高，超期开始分散到多个客服时。",
+    "CATEGORY_PROCESS_BOTTLENECK": "某一类工单的超期和积压一起升高，处理记录里反复出现审批、跨组等待时。",
+    "RESOLUTION_QUALITY_DECLINE": "满意度下降，低分评价集中在没修好、重复报障上时。",
+    "EXPECTATION_GAP_AFTER_CHANGE": "发布或活动之后满意度下滑，低分评价在说预期不一致、宣传不符时。",
+    "BACKLOG_WAIT_PENALTY": "满意度下降，低分评价集中在等待过久、迟迟未处理，相关工单已超期或积压时。",
+    "CAMPAIGN_END_WITHOUT_RENEWAL": "某期营销活动结束后订单量明显走低，且没有新活动接上时。",
+    "PROMO_TRAFFIC_SPILLOVER": "促销活动期间订单和咨询工单一起冲高，工单多与活动开通、权益咨询有关时。",
+    "LEAD_CHANNEL_DROUGHT": "某个线索来源的线索量和转化同时走低，订单随之下滑时。",
+    "CONTRACT_EXPIRY_WAVE": "未来 30 天内到期的合同金额在窗口里明显抬升，需要提前安排续约时。",
+    "NON_RENEWAL_AT_RISK": "一批合同在窗口开始前已经到期，之后 30 天没有形成续约时。",
+    "CONTRACT_TERMINATION_WAVE": "窗口内集中出现一批提前终止的合同，有效合同金额随之回落时。",
+}
+
 
 def build_card_content(
     mechanism: dict[str, Any],
@@ -709,10 +728,8 @@ def build_card_content(
 
     title = title_for_mechanism(mechanism)
     metric_ids = _metric_ids_for(mechanism, events)
-    metrics_text = " / ".join(metric_ids) if metric_ids else "主指标"
-    applicable_scenario = (
-        f"当 {metrics_text} 出现异常、现象指向“{title}”时，"
-        "可先按诊断提示核验，再参考单因证据充分的推荐动作。"
+    applicable_scenario = _SCENARIO_BY_MECHANISM.get(
+        mechanism_id, f"当{title}相关的指标出现异常时，可先按诊断提示核验。"
     )
 
     diagnosis_hints = build_diagnosis_hints(mechanism, events)

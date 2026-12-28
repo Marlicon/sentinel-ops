@@ -128,6 +128,15 @@ class JumpStep(BaseModel):
     from_subtree: str | None = None
 
 
+class PlanAction(BaseModel):
+    """整改方案中的单步动作说明（与 actions 中的 action_code 对应）。"""
+
+    action_code: str
+    action_name: str = ""
+    detail: str = ""
+    owner_role: str = ""
+
+
 class FrozenPlan(BaseModel):
     """不可变整改草案（HITL）：digest 用于批准一致性校验。"""
 
@@ -135,9 +144,15 @@ class FrozenPlan(BaseModel):
     root_cause_label: str
     owner_role: str
     sop_ref: str
+    root_cause_name: str = ""
+    summary: str = ""
     actions: list[str] = Field(default_factory=list)
+    action_steps: list[PlanAction] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     impact: dict[str, Any] = Field(default_factory=dict)
+    expected_outcome: str = ""
+    verification: str = ""
+    precautions: list[str] = Field(default_factory=list)
     digest: str = ""
 
 
